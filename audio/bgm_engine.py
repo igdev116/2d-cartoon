@@ -11,59 +11,156 @@ import soundfile as sf
 
 from audio.config import BGM_RAW_PATH, GM, SAMPLE_RATE, ensure_stereo, render_midi_to_wav
 
-# C Major Progression: I - V - vi - IV and I - IV - V - I
+# Major Progressions in C (transposed cleanly via KEY_OFFSETS)
 # Bass roots (MIDI) and triad voicings
 CHORD_PROG_A = [
-    (36, [60, 64, 67]),  # C
-    (43, [59, 62, 67]),  # G
-    (45, [60, 64, 69]),  # Am
-    (41, [60, 65, 69]),  # F
+    (36, [60, 64, 67]),  # I  (C)
+    (43, [59, 62, 67]),  # V  (G)
+    (45, [60, 64, 69]),  # vi (Am)
+    (41, [60, 65, 69]),  # IV (F)
 ]
 CHORD_PROG_B = [
-    (36, [60, 64, 67]),  # C
-    (41, [60, 65, 69]),  # F
-    (43, [59, 62, 67]),  # G
-    (36, [60, 64, 67]),  # C
+    (36, [60, 64, 67]),  # I  (C)
+    (41, [60, 65, 69]),  # IV (F)
+    (43, [59, 62, 67]),  # V  (G)
+    (36, [60, 64, 67]),  # I  (C)
 ]
+CHORD_PROG_C = [
+    (36, [60, 64, 67]),  # I  (C)
+    (45, [60, 64, 69]),  # vi (Am)
+    (41, [60, 65, 69]),  # IV (F)
+    (43, [59, 62, 67]),  # V  (G)
+]
+CHORD_PROG_D = [
+    (36, [60, 64, 67]),  # I  (C)
+    (38, [62, 65, 69]),  # ii (Dm)
+    (43, [59, 62, 67]),  # V  (G)
+    (36, [60, 64, 67]),  # I  (C)
+]
+PROGRESSION_PAIRS = [
+    (CHORD_PROG_A, CHORD_PROG_B),
+    (CHORD_PROG_C, CHORD_PROG_B),
+    (CHORD_PROG_A, CHORD_PROG_D),
+    (CHORD_PROG_C, CHORD_PROG_D),
+]
+
+# Semitone offsets from C Major (triads kept in warm mid-register; bass folded into C2..B2)
+KEY_OFFSETS: dict[str, int] = {
+    "C": 0,
+    "D": 2,
+    "Eb": 3,
+    "E": 4,
+    "F": 5,
+    "G": -5,
+    "A": -3,
+    "Bb": -2,
+}
+
+# Per-episode instrument palettes (all GM programs defined in audio/config.py)
+MOOD_INSTRUMENTS: dict[str, dict[str, str]] = {
+    "playful_folk": {
+        "bass": "electric_bass_finger",
+        "lead": "pizzicato_strings",
+        "accent": "marimba",
+        "comp": "acoustic_guitar_nylon",
+    },
+    "bright_country": {
+        "bass": "acoustic_bass",
+        "lead": "marimba",
+        "accent": "pizzicato_strings",
+        "comp": "acoustic_guitar_nylon",
+    },
+    "groovy_cheeky": {
+        "bass": "electric_bass_finger",
+        "lead": "clavinet",
+        "accent": "vibraphone",
+        "comp": "pizzicato_strings",
+    },
+}
+
+DEFAULT_BGM_CONFIG: dict[str, Any] = {
+    "bpm": 118.0,
+    "key": "C",
+    "mood": "playful_folk",
+    "seed": 1,
+    "sections": None,
+}
+
+
+def resolve_bgm_config(bgm_config: dict[str, Any] | None = None) -> dict[str, Any]:
+    """Merge optional per-episode BGM_CONFIG with safe defaults."""
+    cfg = dict(DEFAULT_BGM_CONFIG)
+    if bgm_config:
+        cfg.update(bgm_config)
+    cfg["bpm"] = float(cfg.get("bpm", 118.0))
+    key = str(cfg.get("key", "C"))
+    cfg["key"] = key if key in KEY_OFFSETS else "C"
+    mood = str(cfg.get("mood", "playful_folk"))
+    cfg["mood"] = mood if mood in MOOD_INSTRUMENTS else "playful_folk"
+    cfg["seed"] = max(1, int(cfg.get("seed", 1)))
+    return cfg
 
 
 def generate_bgm_midi(
     duration: float,
     midi_path: Path,
     bpm: float = 118.0,
+    key: str = "C",
+    mood: str = "playful_folk",
+    seed: int = 1,
+    sections: list[float] | tuple[float, ...] | None = None,
 ) -> Path:
-    """Create a multi-instrument playful 4/4 C-Major MIDI with an ending sting."""
+    """Create a multi-instrument playful 4/4 MIDI with per-episode key/mood/seed & ending sting."""
     pm = pretty_midi.PrettyMIDI(initial_tempo=bpm)
     beat = 60.0 / bpm
     bar_dur = 4.0 * beat
     sting_start = max(bar_dur, duration - 0.85)
     total_bars = int(np.ceil(sting_start / bar_dur))
 
-    bass = pretty_midi.Instrument(program=GM["electric_bass_finger"], name="Bass")
-    pizz = pretty_midi.Instrument(program=GM["pizzicato_strings"], name="Pizzicato")
-    marimba = pretty_midi.Instrument(program=GM["marimba"], name="Marimba")
-    guitar = pretty_midi.Instrument(program=GM["acoustic_guitar_nylon"], name="Guitar")
+    semi_offset = KEY_OFFSETS.get(key, 0)
+    inst_map = MOOD_INSTRUMENTS.get(mood, MOOD_INSTRUMENTS["playful_folk"])
+    seed_idx = max(0, int(seed) - 1)
+    prog_a, prog_b = PROGRESSION_PAIRS[seed_idx % len(PROGRESSION_PAIRS)]
+
+    if sections and len(sections) >= 4:
+        s_hook, s_mid1, s_mid2, s_payoff = (float(sections[0]), float(sections[1]), float(sections[2]), float(sections[3]))
+    else:
+        s_hook = min(4.0, duration * 0.08)
+        s_mid1 = duration * 0.35
+        s_mid2 = duration * 0.63
+        s_payoff = duration * 0.80
+
+    bass = pretty_midi.Instrument(program=GM[inst_map["bass"]], name="Bass")
+    lead = pretty_midi.Instrument(program=GM[inst_map["lead"]], name="Lead")
+    accent = pretty_midi.Instrument(program=GM[inst_map["accent"]], name="Accent")
+    comp = pretty_midi.Instrument(program=GM[inst_map["comp"]], name="Comp")
     drums = pretty_midi.Instrument(program=0, is_drum=True, name="Drums")
+
+    lead_vel_scale = 0.84 if inst_map["lead"] == "clavinet" else 1.0
+    accent_vel_scale = 0.90 if inst_map["accent"] == "vibraphone" else 1.0
+    comp_vel_scale = 0.88 if inst_map["comp"] == "pizzicato_strings" else 1.0
 
     for bar_idx in range(total_bars):
         bar_t = bar_idx * bar_dur
         if bar_t >= sting_start - 0.15:
             break
 
-        prog = CHORD_PROG_A if (bar_idx // 4) % 2 == 0 else CHORD_PROG_B
-        root, triad = prog[bar_idx % 4]
+        prog = prog_a if (bar_idx // 4) % 2 == 0 else prog_b
+        base_root, base_triad = prog[bar_idx % 4]
+        root = base_root if semi_offset == 0 else 36 + ((base_root - 36 + semi_offset) % 12)
+        triad = [p + semi_offset for p in base_triad]
 
         # Section-aware arrangement (non-repetitive, airy hook)
-        is_hook = bar_t < 4.0
-        is_daytime = 4.0 <= bar_t < 24.0
-        is_night = 24.0 <= bar_t < 42.6
-        is_payoff = 42.6 <= bar_t < 53.8
-        is_ending_bars = bar_t >= max(4.0, sting_start - 2.0 * bar_dur)
+        is_hook = bar_t < s_hook
+        is_daytime = s_hook <= bar_t < s_mid1
+        is_night = s_mid1 <= bar_t < s_mid2
+        is_payoff = s_mid2 <= bar_t < s_payoff
+        is_ending_bars = bar_t >= max(s_hook, sting_start - 2.0 * bar_dur)
 
-        # 1. Warm bouncy staccato bassline (simpler in hook)
+        # 1. Warm bouncy staccato bassline (simpler in hook; subtle rhythm shift when seed is even)
         if is_hook:
             bass_pattern = [(0.0, 0, 82), (1.5, 7, 74), (2.5, 0, 78)]
-        elif bar_idx % 2 == 0:
+        elif (bar_idx + seed_idx) % 2 == 0:
             bass_pattern = [(0.0, 0, 86), (1.0, 7, 72), (1.5, 0, 80), (2.5, 7, 74), (3.5, 12, 76)]
         else:
             bass_pattern = [(0.0, 0, 88), (0.75, 12, 70), (1.5, 7, 78), (2.0, 0, 82), (3.0, 7, 74)]
@@ -75,40 +172,48 @@ def generate_bgm_midi(
             t1 = min(t0 + 0.24 * beat, sting_start - 0.02)
             bass.notes.append(pretty_midi.Note(velocity=vel, pitch=root + semi, start=t0, end=t1))
 
-        # 2. Sparse syncopated Pizzicato Strings (2-3 plucks/bar; rests in hook & night)
-        if is_daytime or is_payoff or (bar_t >= 53.8):
-            pizz_beats = [0.5, 2.5] if bar_idx % 2 == 0 else [1.5, 2.75, 3.5]
-            for idx, b_off in enumerate(pizz_beats):
+        # 2. Sparse syncopated Lead voice (2-3 plucks/bar; rests in hook & middle section)
+        if is_daytime or is_payoff or (bar_t >= s_payoff):
+            if seed_idx % 2 == 0:
+                lead_beats = [0.5, 2.5] if bar_idx % 2 == 0 else [1.5, 2.75, 3.5]
+            else:
+                lead_beats = [0.5, 1.75, 3.0] if bar_idx % 2 == 0 else [1.0, 2.5]
+            for idx, b_off in enumerate(lead_beats):
                 t0 = bar_t + b_off * beat
                 if t0 >= sting_start - 0.05:
                     continue
-                note_pitch = triad[idx % len(triad)]
-                vel = 68 if idx % 2 == 0 else 58
-                pizz.notes.append(
+                note_pitch = triad[(idx + seed_idx) % len(triad)]
+                vel = int((68 if idx % 2 == 0 else 58) * lead_vel_scale)
+                lead.notes.append(
                     pretty_midi.Note(velocity=vel, pitch=note_pitch, start=t0, end=min(t0 + 0.22 * beat, sting_start))
                 )
 
-        # 3. Gentle Marimba accents (only in Night Harvest for intrigue)
+        # 3. Gentle Accent voice (middle intrigue / build-up section)
         if is_night:
-            marimba_beats = [1.0, 2.5] if bar_idx % 2 == 0 else [0.5, 2.0, 3.5]
-            for idx, b_off in enumerate(marimba_beats):
+            if seed_idx % 2 == 0:
+                accent_beats = [1.0, 2.5] if bar_idx % 2 == 0 else [0.5, 2.0, 3.5]
+            else:
+                accent_beats = [0.5, 2.25] if bar_idx % 2 == 0 else [1.0, 2.5, 3.5]
+            for idx, b_off in enumerate(accent_beats):
                 t0 = bar_t + b_off * beat
                 if t0 >= sting_start - 0.05:
                     continue
-                pitch = triad[(idx + bar_idx) % len(triad)] + 12
-                marimba.notes.append(
-                    pretty_midi.Note(velocity=62, pitch=pitch, start=t0, end=min(t0 + 0.20 * beat, sting_start))
+                pitch = triad[(idx + bar_idx + seed_idx) % len(triad)] + 12
+                vel = int(62 * accent_vel_scale)
+                accent.notes.append(
+                    pretty_midi.Note(velocity=vel, pitch=pitch, start=t0, end=min(t0 + 0.20 * beat, sting_start))
                 )
 
-        # 4. Light off-beat nylon guitar comping (every 2nd bar in Daytime & Payoff)
+        # 4. Light off-beat Comping (every 2nd bar in Daytime & Payoff)
         if (is_daytime or is_payoff) and bar_idx % 2 == 1:
             for b_off in (1.5, 3.5):
                 t0 = bar_t + b_off * beat
                 if t0 >= sting_start - 0.05:
                     continue
+                vel = int(48 * comp_vel_scale)
                 for p in triad:
-                    guitar.notes.append(
-                        pretty_midi.Note(velocity=48, pitch=p, start=t0, end=min(t0 + 0.18 * beat, sting_start))
+                    comp.notes.append(
+                        pretty_midi.Note(velocity=vel, pitch=p, start=t0, end=min(t0 + 0.18 * beat, sting_start))
                     )
 
         # 5. Light groove drums (minimal Kick+Hat in hook, drops out in last 2 bars)
@@ -134,15 +239,17 @@ def generate_bgm_midi(
                     elif step % 2 == 0:
                         drums.notes.append(pretty_midi.Note(velocity=48, pitch=42, start=t0, end=t1))
 
-    # Ending Sting in final ~0.85s: drums stop, crisp final C-major chord
+    # Ending Sting in final ~0.85s: drums stop, crisp final tonic major chord
     sting_t = min(sting_start, max(0.5, duration - 0.80))
-    bass.notes.append(pretty_midi.Note(velocity=92, pitch=36, start=sting_t, end=sting_t + 0.55))
+    sting_root = 36 if semi_offset == 0 else 36 + (semi_offset % 12)
+    bass.notes.append(pretty_midi.Note(velocity=92, pitch=sting_root, start=sting_t, end=sting_t + 0.55))
     for p in (60, 64, 67, 72):
-        pizz.notes.append(pretty_midi.Note(velocity=88, pitch=p, start=sting_t, end=sting_t + 0.45))
-        marimba.notes.append(pretty_midi.Note(velocity=84, pitch=p, start=sting_t, end=sting_t + 0.40))
+        tp = p + semi_offset
+        lead.notes.append(pretty_midi.Note(velocity=int(88 * lead_vel_scale), pitch=tp, start=sting_t, end=sting_t + 0.45))
+        accent.notes.append(pretty_midi.Note(velocity=int(84 * accent_vel_scale), pitch=tp, start=sting_t, end=sting_t + 0.40))
     drums.notes.append(pretty_midi.Note(velocity=82, pitch=37, start=sting_t, end=sting_t + 0.10))
 
-    pm.instruments.extend([bass, pizz, marimba, guitar, drums])
+    pm.instruments.extend([bass, lead, accent, comp, drums])
     midi_path.parent.mkdir(parents=True, exist_ok=True)
     pm.write(str(midi_path))
     return midi_path
@@ -217,11 +324,21 @@ def build_bgm_track(
     sr: int = SAMPLE_RATE,
     midi_path: Path | None = None,
     bgm_raw_path: Path | None = None,
+    bgm_config: dict[str, Any] | None = None,
 ) -> np.ndarray:
     """Generate MIDI BGM, render via FluidSynth, and apply Tape-Stop & Dropouts."""
+    cfg = resolve_bgm_config(bgm_config)
     mid_out = midi_path or Path("build/bgm_raw.mid")
     wav_out = bgm_raw_path or BGM_RAW_PATH
-    generate_bgm_midi(duration, mid_out, bpm=118.0)
+    generate_bgm_midi(
+        duration,
+        mid_out,
+        bpm=cfg["bpm"],
+        key=cfg["key"],
+        mood=cfg["mood"],
+        seed=cfg["seed"],
+        sections=cfg.get("sections"),
+    )
     render_midi_to_wav(mid_out, wav_out, sf2_path, sample_rate=sr, gain=0.75)
 
     raw_audio, raw_sr = sf.read(wav_out, dtype="float32")

@@ -9,6 +9,14 @@
       "topic": "Vuông tôm rừng đước & con nước rằm/ba mươi",
       "status": "done",
       "path": "projects/1"
+    },
+    {
+      "id": 2,
+      "slug": "kien-vang-giu-vuon-cam",
+      "title": "Vườn cam miền Tây: muốn sạch sâu, ông bà lại rước kiến vàng",
+      "topic": "Nuôi kiến vàng thiên địch & bắc cầu dây giữ vườn cam miền Tây",
+      "status": "done",
+      "path": "projects/2"
     }
   ],
   "existing_topics": [

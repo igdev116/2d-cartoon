@@ -33,13 +33,14 @@ Kiến trúc **Shared Core + Multi-Project (`projects/{N}`)** giúp tái sử d�
 1. Đọc [story_dna.md](./references/story_dna.md) và [brand_caption.md](./references/brand_caption.md).
 2. Đề xuất **1 ý tưởng xuất sắc nhất** (kèm 2 ý tưởng dự phòng ngắn 1 dòng).
 3. Viết hoàn chỉnh:
-   - **Script lời thoại chuẩn** (~62–68 giây, ~230–265 từ, tách đúng 16–22 câu rõ nhịp TTS, không lỗi chính tả) đặt trong code block copy sạch.
-   - **Gói đăng bài `#OngBaMinh`** (5 phần: Tiêu đề, Mô tả 2–3 câu, Câu hỏi tương tác, Disclaimer + Nguồn, `#OngBaMinh` + 4 hashtag).
+   - **Script lời thoại chuẩn** (~62–68 giây, ~230–265 từ, tách đúng 16–22 câu rõ nhịp TTS, không lỗi chính tả) đặt trong code block copy sạch, kèm **1 dòng gợi ý giọng đọc TTS** (vùng miền phù hợp câu chuyện & tốc độ chuẩn `~3.6–4.0 từ/giây`) ngay bên dưới.
+   - **Gói đăng bài `#OngBaMinh`** đặt gọn trong **đúng 1 code block `text` duy nhất để copy phát một** (gộp liền mạch 5 ý: câu mở đầu, mô tả 2–3 câu, câu hỏi tương tác, disclaimer + nguồn, `#OngBaMinh` + 4 hashtag — **KHÔNG ghi các nhãn `Tiêu đề:`, `Mô tả:`, `Câu hỏi tương tác:`, `Disclaimer:`, `Hashtag:`**).
 4. Tạo thư mục `projects/{N}/` (`input/`, `build/`, `data/`, `scenes/`, `audio/`, `qa/`, `output/`):
    - Lưu `projects/{N}/data/script.md`
    - Lưu `projects/{N}/data/scenes.json` (`[{ "sceneKey": "...", "text": "..." }, ...]`)
    - Thêm entry `{"id": N, "slug": "...", "title": "...", "topic": "...", "status": "draft", "path": "projects/{N}"}` vào `projects/index.json`.
-5. **DỪNG LẠI HOÀN TOÀN.** Báo user bỏ file giọng đọc vào `projects/{N}/input/voice.mp3` (hoặc chỉnh sửa script nếu muốn) rồi xác nhận tiếp tục.
+5. **DỪNG LẠI HOÀN TOÀN.** Báo user bỏ file giọng đọc vào `projects/{N}/input/voice.mp3` (hoặc chỉnh sửa script / chọn ý tưởng dự phòng nếu muốn) rồi xác nhận tiếp tục.
+   *(Nếu user chọn ý tưởng dự phòng hoặc đổi chủ đề ở Gate 1, **ghi đè trực tiếp vào chính `projects/{N}`** và cập nhật lại entry `id: N` trong `projects/index.json` — tuyệt đối không tăng lên `N+1` gây rác thư mục rỗng.)*
 
 ---
 
@@ -52,8 +53,8 @@ Kiến trúc **Shared Core + Multi-Project (`projects/{N}`)** giúp tái sử d�
    - `projects/{N}/scenes/timeline.js` (kế thừa `BaseTimeline` từ `../../../src/engine/timeline_core.js`, định nghĩa `buildTitleBeats`)
    - `projects/{N}/scenes/props_custom.js` *(tùy chọn — chỉ tạo nếu có đạo cụ/HUD riêng)*
    - `projects/{N}/scenes/director.js` (import từ `../../../src/...` và `./camera.js`)
-   - `projects/{N}/scenes/qa_points.json` (tối đa 16 mốc đỉnh hành động chia 2 sheets)
-   - `projects/{N}/audio/cue_sheet.py` (import `SfxCue, find_word_time` từ `audio.cue_sheet`, khai báo đầy đủ SFX 3 cấp + Comedy Tape-Stop/Dropout)
+   - `projects/{N}/scenes/qa_points.json` (tối đa 16 mốc chia 2 sheets; **bắt buộc dành 3–4 frame liên tiếp dạng mini-burst cách nhau `0.15s–0.25s`** cho 1 hành động vật lý chính để soi độ giật ease-out, hoặc 1 cú pan camera dài để soi mượt không hard-cut)
+   - `projects/{N}/audio/cue_sheet.py` (import `SfxCue, find_word_time` từ `audio.cue_sheet`, khai báo `BGM_CONFIG` với `key`/`mood`/`seed` riêng + đầy đủ SFX 3 cấp + Comedy Tape-Stop/Dropout)
 
 ---
 

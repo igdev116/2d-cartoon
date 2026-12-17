@@ -8,6 +8,15 @@ from typing import Any
 
 from audio.cue_sheet import SfxCue, find_word_time
 
+# Per-episode BGM configuration (bpm, key, mood, seed, optional section boundaries)
+BGM_CONFIG: dict[str, Any] = {
+    "bpm": 118,
+    "key": "C",
+    "mood": "playful_folk",
+    "seed": 1,
+    "sections": [4.0, 24.0, 42.6, 53.8],
+}
+
 # Episode-specific voice micro-gap splices (removed in reverse order, re-padded at breath pause)
 VOICE_SPLICES: list[tuple[float, float]] = [
     (50.155, 50.250),  # tighten "con / nước" micro-gap (95ms)

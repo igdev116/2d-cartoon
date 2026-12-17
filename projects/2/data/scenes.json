@@ -1,0 +1,74 @@
+[
+  {
+    "sceneKey": "hook_sprayer",
+    "text": "Ông vác bình thuốc ra vườn cam, bà giật phắt lại liền!"
+  },
+  {
+    "sceneKey": "hook_nest",
+    "text": "Muốn trái sạch, vỏ bóng, ông bà mình đâu có xịt, mà rước kiến vàng về nuôi."
+  },
+  {
+    "sceneKey": "setup_orchard",
+    "text": "Nhìn vườn cam miền Tây, tán nào cũng có ổ lá kết tròn, nối dây giăng qua mương."
+  },
+  {
+    "sceneKey": "setup_army",
+    "text": "Đó là doanh trại của đội quân sáu chân hung dữ."
+  },
+  {
+    "sceneKey": "mech_patrol",
+    "text": "Kiến vàng đi tuần suốt ngày, thấy sâu vẽ bùa hay bọ xít là lao ra xử gọn."
+  },
+  {
+    "sceneKey": "mech_psyllid",
+    "text": "Rầy chổng cánh gây vàng lá chết cây cũng không thoát nổi."
+  },
+  {
+    "sceneKey": "mech_black_ant",
+    "text": "Tụi kiến hôi bảo kê rệp sáp cũng bị rượt chạy mất dép."
+  },
+  {
+    "sceneKey": "mech_shiny_orange",
+    "text": "Nhờ vậy vỏ cam sáng bóng, múi ngọt đậm mà đỡ hẳn thuốc sâu."
+  },
+  {
+    "sceneKey": "tech_bridge",
+    "text": "Kiến ngại bò xuống đất, ông căng dây làm cầu vượt nối tán cho chúng đi tuần."
+  },
+  {
+    "sceneKey": "tech_bait",
+    "text": "Mùa mưa ít sâu, bà treo thêm miếng cá giữ chân đội quân."
+  },
+  {
+    "sceneKey": "twist_intro",
+    "text": "Nhưng nuôi kiến phải rành nết chúng, làm ẩu là bể chuyện ngay!"
+  },
+  {
+    "sceneKey": "twist_war",
+    "text": "Ông gom ổ kiến lạ về ghép thêm, ai dè hai đàn khác mùi cắn nhau tơi bời!"
+  },
+  {
+    "sceneKey": "twist_pesticide",
+    "text": "Còn lỡ xịt thuốc hóa học một phát là kiến chết ráo trước cả sâu."
+  },
+  {
+    "sceneKey": "twist_harvest",
+    "text": "Tới mùa hái trái, ông hí hửng leo lên mà quên bôi dầu gió cổ tay."
+  },
+  {
+    "sceneKey": "twist_bite",
+    "text": "Cả đàn tưởng ăn trộm, tuôn xuống cắn ông nhảy tưng tưng rớt tủm xuống mương!"
+  },
+  {
+    "sceneKey": "twist_reaction",
+    "text": "Sạch sâu thiệt, nhưng chủ vườn cũng phải nể mặt vệ sĩ."
+  },
+  {
+    "sceneKey": "outro_cycle",
+    "text": "Ông bắc cầu, bà treo mồi, kiến giữ trái, còn cây trả cam ngọt."
+  },
+  {
+    "sceneKey": "outro_loop",
+    "text": "Bởi vậy cứ tới mùa sâu, hễ mà..."
+  }
+]

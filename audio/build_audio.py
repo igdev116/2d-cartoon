@@ -9,7 +9,7 @@ import subprocess
 from pathlib import Path
 from typing import Any
 
-from audio.bgm_engine import build_bgm_track
+from audio.bgm_engine import build_bgm_track, resolve_bgm_config
 from audio.config import SAMPLE_RATE, resolve_project_paths, resolve_soundfont
 from audio.mixer import mix_and_master
 
@@ -74,6 +74,7 @@ def main() -> None:
     duration, twist_events, sfx_cues = cue_mod.build_cue_sheet(paths["timestamps"])
     voice_splices = getattr(cue_mod, "VOICE_SPLICES", None)
     voice_pad_at = getattr(cue_mod, "VOICE_PAD_AT", None)
+    bgm_cfg = resolve_bgm_config(getattr(cue_mod, "BGM_CONFIG", None))
 
     bgm_track = build_bgm_track(
         duration=duration,
@@ -82,6 +83,7 @@ def main() -> None:
         sr=SAMPLE_RATE,
         midi_path=paths["bgm_mid"],
         bgm_raw_path=paths["bgm_raw"],
+        bgm_config=bgm_cfg,
     )
 
     stats = mix_and_master(
@@ -99,6 +101,7 @@ def main() -> None:
 
     print(f"=== HYBRID PYTHON AUDIO REPORT ({args.project}) ===")
     print(f"SoundFont      : {sf2_path} ({sf2_path.stat().st_size / (1024*1024):.1f} MB)")
+    print(f"BGM Config     : {bgm_cfg['bpm']:.0f} BPM | Key {bgm_cfg['key']} | Mood {bgm_cfg['mood']} | Seed {bgm_cfg['seed']}")
     print(f"Duration       : {stats['duration_s']:.3f} s @ {SAMPLE_RATE} Hz")
     print(f"Voice Loudness : {stats['voice_lufs']:.2f} LUFS (target -14.0 LUFS)")
     print(f"BGM Under Voice: {stats['bgm_voiced_db']:.2f} dB (target -15 to -17 dB)")
