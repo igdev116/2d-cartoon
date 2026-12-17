@@ -221,16 +221,27 @@ export function drawOrchardFrontCutaway(ctx, theme, time, splash = null) {
     ctx.stroke();
     ctx.globalAlpha = 1;
 
-    // White foam ring if Ông is bobbing in Ditch #2
+    // Delicate translucent water ripple rings around Ông's waist (alpha 0.65, NO black outline — zero swim-ring feel!)
     if (ditch === DITCH_2 && splash && splash.bobRing) {
-      const rx = 38 + Math.sin(time * 5.2) * 4;
-      ctx.fillStyle = "rgba(255,255,255,0.85)";
-      ctx.strokeStyle = OUTLINE;
-      ctx.lineWidth = 2.0;
+      const p1 = (time * 1.15) % 1;
+      const p2 = (time * 1.15 + 0.5) % 1;
+      ctx.save();
+      ctx.fillStyle = "rgba(225, 248, 255, 0.24)";
       ctx.beginPath();
-      ctx.ellipse(splash.x, waterY + 2, rx, 7, 0, 0, Math.PI * 2);
+      ctx.ellipse(splash.x, waterY + 2, 26 + Math.sin(time * 4.2) * 2.5, 4.2, 0, 0, Math.PI * 2);
       ctx.fill();
-      ctx.stroke();
+
+      for (const [rp, baseW] of [[p1, 2.0], [p2, 1.6]]) {
+        const rx = lerp(24, 52, rp);
+        const ry = lerp(3.8, 7.2, rp);
+        const alpha = 0.65 * (1 - rp) * Math.min(1, rp * 5);
+        ctx.strokeStyle = `rgba(255, 255, 255, ${alpha.toFixed(3)})`;
+        ctx.lineWidth = baseW;
+        ctx.beginPath();
+        ctx.ellipse(splash.x, waterY + 2.5, rx, ry, 0, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      ctx.restore();
     }
   }
 
@@ -1334,19 +1345,48 @@ export function drawFightCloud(ctx, x, y, time, intensity = 1.0) {
 }
 
 /**
- * Gentle monsoon rain streaks overlay (tech_bait).
+ * Gentle monsoon rain streaks + soft overcast storm clouds rolling across upper sky (tech_bait).
  */
 export function drawRainOverlay(ctx, time, rainMix) {
   if (rainMix <= 0.01) return;
   ctx.save();
-  ctx.fillStyle = `rgba(55, 86, 118, ${0.14 * rainMix})`;
+
+  // Soft cool rain overcast veil (light touch — main weather grading via applyMoodTint("cool", 0.35))
+  ctx.fillStyle = `rgba(55, 86, 118, ${(0.06 * rainMix).toFixed(3)})`;
   ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
 
-  ctx.strokeStyle = `rgba(210, 238, 255, ${0.58 * rainMix})`;
+  // Overcast rain clouds gliding in across top sky (completely blanketing the top-right Sun spot!)
+  ctx.save();
+  ctx.globalAlpha = clamp(rainMix * 0.92, 0, 0.92);
+  const stormClouds = [
+    { x: 120, y: 74, s: 1.45, col: "#7A8FA3" },
+    { x: 355, y: 58, s: 1.6, col: "#6E8499" },
+    { x: 615, y: 78, s: 1.55, col: "#758B9F" },
+  ];
+  for (const sc of stormClouds) {
+    const cx = sc.x + Math.sin(time * 0.4 + sc.x) * 14;
+    const cy = sc.y - (1 - rainMix) * 48;
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.scale(sc.s, sc.s);
+    ctx.fillStyle = sc.col;
+    ctx.beginPath();
+    ctx.moveTo(-64, 20);
+    ctx.bezierCurveTo(-72, 18, -70, -6, -46, -10);
+    ctx.bezierCurveTo(-36, -34, 4, -36, 18, -14);
+    ctx.bezierCurveTo(44, -18, 66, -2, 60, 20);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+  ctx.restore();
+
+  // Soft slanted rain streaks
+  ctx.strokeStyle = `rgba(216, 240, 255, ${(0.62 * rainMix).toFixed(3)})`;
   ctx.lineWidth = 2.0;
   ctx.lineCap = "round";
   const rng = mulberry32(4411);
-  for (let i = 0; i < 55; i++) {
+  for (let i = 0; i < 62; i++) {
     const bx = rng() * (CANVAS_W + 220);
     const by = rng() * CANVAS_H;
     const speed = 520 + rng() * 240;
@@ -1357,6 +1397,89 @@ export function drawRainOverlay(ctx, time, rainMix) {
     ctx.lineTo(x - 8, y + 26);
     ctx.stroke();
   }
+  ctx.restore();
+}
+
+/**
+ * Curved comic motion-blur speed lines trailing behind Ông during his parabolic ditch tumble!
+ */
+export function drawParabolicMotionLines(ctx, x, y, alpha = 1) {
+  if (alpha <= 0.02) return;
+  ctx.save();
+  ctx.globalAlpha = alpha * 0.72;
+  ctx.strokeStyle = "#FFFFFF";
+  ctx.lineWidth = 3.2;
+  ctx.lineCap = "round";
+  for (const [dx, dy, len] of [[34, -95, 42], [48, -62, 50], [30, -34, 38]]) {
+    ctx.beginPath();
+    ctx.moveTo(x + dx, y + dy);
+    ctx.quadraticCurveTo(x + dx + len * 0.55, y + dy - 10, x + dx + len, y + dy + 6);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+/**
+ * Compact circular callout badge showing the saluting hero weaver ant ("VỆ SĨ!")
+ * pointing down to the proportional real-scale ant patrol squad on the fence — zero scale mismatch!
+ */
+export function drawHeroAntBadge(ctx, cx, cy, targetX, targetY, time, popScale = 1) {
+  if (popScale <= 0.02) return;
+  ctx.save();
+
+  // Subtle dashed callout pointer from badge to the real-scale ants on the fence/branch
+  ctx.strokeStyle = OUTLINE;
+  ctx.lineWidth = 2.4;
+  ctx.setLineDash([5, 4]);
+  ctx.beginPath();
+  ctx.moveTo(cx, cy + 44 * popScale);
+  ctx.lineTo(targetX, targetY);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  ctx.translate(cx, cy);
+  ctx.scale(popScale, popScale);
+
+  // Soft badge shadow
+  ctx.fillStyle = "rgba(35, 31, 32, 0.18)";
+  ctx.beginPath();
+  ctx.arc(3, 5, 48, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Warm cream-gold medallion
+  ctx.fillStyle = "#FFF7DC";
+  ctx.strokeStyle = OUTLINE;
+  ctx.lineWidth = 3.2;
+  ctx.beginPath();
+  ctx.arc(0, 0, 46, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+
+  // Inner golden rim
+  ctx.strokeStyle = "#E8B43C";
+  ctx.lineWidth = 4.0;
+  ctx.beginPath();
+  ctx.arc(0, 0, 41, 0, Math.PI * 2);
+  ctx.stroke();
+
+  // Cute saluting hero weaver ant neatly framed inside badge
+  drawWeaverAnt(ctx, 2, -2, 1.48, -1, time, { salute: true, speed: 6 });
+
+  // Crisp compact ribbon pill under medallion
+  ctx.fillStyle = "#FFD95A";
+  ctx.strokeStyle = OUTLINE;
+  ctx.lineWidth = 2.4;
+  ctx.beginPath();
+  ctx.roundRect(-38, 30, 76, 24, 10);
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.fillStyle = "#231F20";
+  ctx.font = "900 14px 'Nunito', 'Arial Rounded MT Bold', sans-serif";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText("VỆ SĨ!", 0, 42.5);
+
   ctx.restore();
 }
 
@@ -1573,14 +1696,14 @@ function drawTinySandal(ctx, x, y, rot, scale = 1.6) {
 
 function drawPillBadge(ctx, cx, cy, text, bg = "#FFFFFF", textColor = "#231F20") {
   ctx.save();
-  ctx.font = "900 18px 'Nunito', 'Arial Rounded MT Bold', sans-serif";
-  const w = Math.max(150, ctx.measureText(text).width + 34);
-  const h = 34;
+  ctx.font = "900 22px 'Nunito', 'Arial Rounded MT Bold', sans-serif";
+  const w = Math.max(185, ctx.measureText(text).width + 42);
+  const h = 42;
   ctx.fillStyle = bg;
   ctx.strokeStyle = OUTLINE;
-  ctx.lineWidth = 2.6;
+  ctx.lineWidth = 2.8;
   ctx.beginPath();
-  ctx.roundRect(cx - w / 2, cy - h / 2, w, h, 14);
+  ctx.roundRect(cx - w / 2, cy - h / 2, w, h, 18);
   ctx.fill();
   ctx.stroke();
   ctx.fillStyle = textColor;
@@ -1970,30 +2093,31 @@ export function drawPesticideThoughtBubble(ctx, time, progress, openScale) {
  * Screen-space 4-Node Circular Ecosystem Diagram for outro_cycle
  * (exact visual language of style_bible.jpg CYCLE DIAGRAM, positioned cleanly in the upper sky!).
  */
-export function drawCycleDiagramHUD(ctx, time, revealTimes, closeScale = 1) {
-  if (closeScale <= 0.02) return;
+export function drawCycleDiagramHUD(ctx, time, revealTimes, closeScale = 1, closeAlpha = 1) {
+  if (closeScale <= 0.02 || closeAlpha <= 0.01) return;
 
   const R = 54;
   const nodes = [
-    { x: 205, y: 248, label: "ÔNG BẮC CẦU", t0: revealTimes[0], bg: "#FFEBA8", type: "bridge" },
-    { x: 515, y: 248, label: "BÀ TREO MỒI", t0: revealTimes[1], bg: "#D4F1FF", type: "fish" },
-    { x: 515, y: 416, label: "KIẾN GIỮ TRÁI", t0: revealTimes[2], bg: "#FFD6A5", type: "ant" },
-    { x: 205, y: 416, label: "CÂY TRẢ CAM NGỌT", t0: revealTimes[3], bg: "#D7F5B8", type: "orange" },
+    { x: 192, y: 248, label: "ÔNG BẮC CẦU", t0: revealTimes[0], bg: "#FFEBA8", type: "bridge" },
+    { x: 528, y: 248, label: "BÀ TREO MỒI", t0: revealTimes[1], bg: "#D4F1FF", type: "fish" },
+    { x: 528, y: 422, label: "KIẾN GIỮ TRÁI", t0: revealTimes[2], bg: "#FFD6A5", type: "ant" },
+    { x: 192, y: 422, label: "CÂY TRẢ CAM NGỌT", t0: revealTimes[3], bg: "#D7F5B8", type: "orange" },
   ];
 
   ctx.save();
+  ctx.globalAlpha *= clamp(closeAlpha, 0, 1);
   if (closeScale < 0.999) {
-    ctx.translate(CANVAS_W / 2, 332);
+    ctx.translate(CANVAS_W / 2, 335);
     ctx.scale(closeScale, closeScale);
-    ctx.translate(-CANVAS_W / 2, -332);
+    ctx.translate(-CANVAS_W / 2, -335);
   }
 
   // Curved golden arrows connecting nodes clockwise (draw behind nodes)
   const arrows = [
-    { x0: 272, y0: 235, cx: 360, cy: 204, x1: 448, y1: 235, t0: revealTimes[1] },
-    { x0: 528, y0: 310, cx: 554, cy: 332, x1: 528, y1: 354, t0: revealTimes[2] },
-    { x0: 448, y0: 428, cx: 360, cy: 458, x1: 272, y1: 428, t0: revealTimes[3] },
-    { x0: 192, y0: 354, cx: 166, cy: 332, x1: 192, y1: 310, t0: revealTimes[3] + 0.35 },
+    { x0: 262, y0: 235, cx: 360, cy: 202, x1: 458, y1: 235, t0: revealTimes[1] },
+    { x0: 540, y0: 312, cx: 566, cy: 335, x1: 540, y1: 358, t0: revealTimes[2] },
+    { x0: 458, y0: 436, cx: 360, cy: 468, x1: 262, y1: 436, t0: revealTimes[3] },
+    { x0: 180, y0: 358, cx: 154, cy: 335, x1: 180, y1: 312, t0: revealTimes[3] + 0.35 },
   ];
 
   for (const ar of arrows) {
@@ -2108,15 +2232,15 @@ export function drawCycleDiagramHUD(ctx, time, revealTimes, closeScale = 1) {
     }
     ctx.restore();
 
-    // Crisp yellow-stroke badge right under each circle
-    ctx.font = "900 16px 'Nunito', 'Arial Rounded MT Bold', sans-serif";
+    // Crisp yellow-stroke badge right under each circle (+25% larger for mobile readability!)
+    ctx.font = "900 20px 'Nunito', 'Arial Rounded MT Bold', sans-serif";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    ctx.lineWidth = 5.5;
+    ctx.lineWidth = 6.2;
     ctx.strokeStyle = OUTLINE;
-    ctx.strokeText(n.label, 0, R + 13);
+    ctx.strokeText(n.label, 0, R + 16);
     ctx.fillStyle = "#FFE156";
-    ctx.fillText(n.label, 0, R + 13);
+    ctx.fillText(n.label, 0, R + 16);
 
     ctx.restore();
   }

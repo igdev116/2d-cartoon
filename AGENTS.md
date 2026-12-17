@@ -8,7 +8,7 @@ description: Tự động nén ảnh/video hoặc trích frame nhẹ qua compres
 
 ## Quy trình tự động khi người dùng nhắc tới ảnh hoặc video
 
-Khi người dùng đề cập tên hoặc đường dẫn file ảnh/video trong chat, tự động chạy `/Users/minhhunghuynh/Documents/2d-cartoon/compress_media.sh` trước, sau đó chỉ đọc file đã nén trong `debug_media/`:
+Khi người dùng đề cập tên hoặc đường dẫn file ảnh/video trong chat, tự động chạy `./compress_media.sh` trước, sau đó chỉ đọc file đã nén trong `debug_media/`:
 
 1. **Lỗi bố cục/chữ/UI tại một thời điểm trong video**:
    - Chạy `./compress_media.sh --at <sec> <video>` và chỉ đọc file `debug_media/<name>_at_<sec>s.jpg`.

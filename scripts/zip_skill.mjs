@@ -25,6 +25,14 @@ if (mode === "skill") {
   const outZip = path.join(DIST_DIR, "ong-ba-minh-workspace.zip");
   if (fs.existsSync(outZip)) fs.unlinkSync(outZip);
 
+  const projectEntries = fs.existsSync(path.join(ROOT, "projects"))
+    ? fs
+        .readdirSync(path.join(ROOT, "projects"), { withFileTypes: true })
+        .filter((d) => d.isDirectory() && /^\d+$/.test(d.name))
+        .sort((a, b) => Number(a.name) - Number(b.name))
+        .flatMap((d) => [`projects/${d.name}/data`, `projects/${d.name}/scenes`, `projects/${d.name}/audio`])
+    : [];
+
   const include = [
     ".agents/skills/create-video",
     "src",
@@ -32,10 +40,10 @@ if (mode === "skill") {
     "scripts",
     "assets/fonts",
     "projects/index.json",
-    "projects/1/data",
-    "projects/1/scenes",
-    "projects/1/audio",
+    ...projectEntries,
     "package.json",
+    "requirements.txt",
+    "README.md",
     "compress_media.sh",
     "AGENTS.md",
     "PROJECT_STRUCTURE.md",

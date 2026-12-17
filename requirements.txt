@@ -1,0 +1,7 @@
+# 100% Python Hybrid Audio Engine dependencies (.venv_audio, Python 3.12+)
+numpy>=2.0.0
+scipy>=1.14.0
+soundfile>=0.12.1
+mido>=1.3.2
+pretty_midi>=0.2.10
+pedalboard>=0.9.16

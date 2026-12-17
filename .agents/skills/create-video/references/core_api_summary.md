@@ -11,7 +11,7 @@
 
 ## 2A. Universal Assets (Dùng Cho Mọi Tập)
 - `assets/world.js`:
-  - `drawSkyAndCelestial(ctx, theme, time, cam)`, `drawHills(ctx, theme, cam)`
+  - `drawSkyAndCelestial(ctx, theme, time, cam, {sunAlpha=1, overcast=0})`, `drawHills(ctx, theme, cam)`
   - `drawHutBack(ctx, theme, {lanternGlow})`, `drawHutFront(ctx, {showNet, netDrop, netSettle, basketLeftVisible, basketRightVisible, basketLeftScale, basketRightScale, time})`
   - `drawWoodenSign(ctx, x, y, text, style)` *(`"wood" | "bubble_cream" | "bubble_blue" | "yellow_arrow"`)*
 - `assets/characters.js`:

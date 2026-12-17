@@ -337,7 +337,15 @@ export function getOngHandPos(ong) {
 }
 
 export function drawGrandfather(ctx, x, footY, time, opts = {}) {
-  const { pose = "idle", expression = "happy", facing = 1, isSpeaking = false, hat = false } = opts;
+  const {
+    pose = "idle",
+    expression = "happy",
+    facing = 1,
+    isSpeaking = false,
+    hat = false,
+    bodyTilt = 0,
+    noShadow = false,
+  } = opts;
   const breath = Math.sin(time * 2.5) * 1.4;
   const blink = (time % 3.6) > 3.46;
   const lean =
@@ -349,17 +357,26 @@ export function drawGrandfather(ctx, x, footY, time, opts = {}) {
           ? 0.22
           : pose === "set_net"
             ? 0.18
-            : pose === "flashlight"
-              ? 0.14
-              : 0;
+            : pose === "climb"
+              ? 0.16
+              : pose === "flashlight"
+                ? 0.14
+                : 0;
   const walkBob = pose === "walk" ? -Math.abs(Math.sin(time * 14)) * 4.5 : 0;
 
-  // Soft warm-charcoal ground contact shadow
-  drawContactShadow(ctx, x, footY + 1, pose === "pull_rope" ? 34 : 26, 7, 0.22);
+  // Soft warm-charcoal ground contact shadow (skipped when airborne, climbing, or submerged)
+  if (!noShadow && pose !== "fall" && pose !== "climb") {
+    drawContactShadow(ctx, x, footY + 1, pose === "pull_rope" ? 34 : 26, 7, 0.22);
+  }
 
   ctx.save();
   ctx.translate(x, footY + walkBob);
   ctx.scale(facing, 1);
+  if (bodyTilt) {
+    ctx.translate(0, -76);
+    ctx.rotate(bodyTilt);
+    ctx.translate(0, 76);
+  }
   ctx.strokeStyle = OUTLINE;
   ctx.lineWidth = STROKE_W;
   ctx.lineCap = "round";
@@ -408,6 +425,73 @@ export function drawGrandfather(ctx, x, footY, time, opts = {}) {
 
     drawSimpleSandal(ctx, -29, -10, 17.5, 9.5, ONG_SANDAL);
     drawSimpleSandal(ctx, 11, -10, 18.5, 9.5, ONG_SANDAL);
+  } else if (pose === "climb") {
+    // Alternating rung-stepping climbing legs (one knee raised onto upper rung, other pressing lower rung)
+    const step = Math.sin(time * 9.0);
+    for (const [lx, lift, isBack] of [
+      [-6, Math.max(0, step), true],
+      [6, Math.max(0, -step), false],
+    ]) {
+      ctx.save();
+      ctx.translate(lx, -52);
+      const hipAng = -0.12 - lift * 0.62;
+      const kneeAng = 0.22 + lift * 0.95;
+      ctx.rotate(hipAng);
+      ctx.fillStyle = ONG_SHORTS;
+      ctx.beginPath();
+      ctx.roundRect(-8, -2, 16, 25, 5);
+      ctx.fill();
+      if (isBack) {
+        ctx.save();
+        ctx.clip();
+        ctx.fillStyle = CEL_SHADOW;
+        ctx.fillRect(-10, -4, 20, 30);
+        ctx.restore();
+      }
+      ctx.stroke();
+      ctx.translate(0, 21);
+      ctx.rotate(kneeAng);
+      ctx.fillStyle = isBack ? SKIN_SHADE : SKIN;
+      ctx.beginPath();
+      ctx.roundRect(-4.5, 0, 9, 24, 4.5);
+      ctx.fill();
+      ctx.stroke();
+      drawSimpleSandal(ctx, -6, 20, 17, 9, ONG_SANDAL);
+      ctx.restore();
+    }
+  } else if (pose === "fall") {
+    // Frantic mid-air kicking & tucked knees (parabolic fall comedy physics!)
+    const kickA = Math.sin(time * 24);
+    const kickB = Math.sin(time * 24 + Math.PI * 0.85);
+    for (const [lx, hipA, kneeA, isBack] of [
+      [-7, -0.45 + kickA * 0.42, 0.72 + kickA * 0.35, true],
+      [7, -0.35 + kickB * 0.48, 0.85 - kickB * 0.32, false],
+    ]) {
+      ctx.save();
+      ctx.translate(lx, -52);
+      ctx.rotate(hipA);
+      ctx.fillStyle = ONG_SHORTS;
+      ctx.beginPath();
+      ctx.roundRect(-8, -2, 16, 25, 5);
+      ctx.fill();
+      if (isBack) {
+        ctx.save();
+        ctx.clip();
+        ctx.fillStyle = CEL_SHADOW;
+        ctx.fillRect(-10, -4, 20, 30);
+        ctx.restore();
+      }
+      ctx.stroke();
+      ctx.translate(0, 20);
+      ctx.rotate(kneeA);
+      ctx.fillStyle = isBack ? SKIN_SHADE : SKIN;
+      ctx.beginPath();
+      ctx.roundRect(-4.5, 0, 9, 24, 4.5);
+      ctx.fill();
+      ctx.stroke();
+      drawSimpleSandal(ctx, -6, 20, 17, 9, ONG_SANDAL);
+      ctx.restore();
+    }
   } else if (pose === "walk") {
     const stride = Math.sin(time * 14) * 0.40;
     for (const [lx, ang, isBack] of [
@@ -577,6 +661,17 @@ export function drawGrandfather(ctx, x, footY, time, opts = {}) {
     const tug = Math.sin(time * 9) * 1.5;
     // Near arm ALSO reaching firmly FORWARD along same rope axis!
     drawBentArm(ctx, -14, -95, 10, -76 + tug, 30, -82 + tug, ONG_SHIRT, false);
+  } else if (pose === "climb") {
+    // Alternating climbing hands reaching forward & up onto bamboo ladder rungs
+    const reach = Math.sin(time * 9.0) * 16;
+    drawBentArm(ctx, -16, -96, 8, -108 - reach * 0.5, 24, -122 - reach, ONG_SHIRT, false);
+    drawBentArm(ctx, 14, -96, 28, -94 + reach * 0.5, 32, -108 + reach, ONG_SHIRT, false);
+  } else if (pose === "fall") {
+    // Wildly windmilling flailing panic arms in mid-air!
+    const f1 = Math.sin(time * 26) * 14;
+    const f2 = Math.cos(time * 24) * 14;
+    drawBentArm(ctx, -18, -96, -38, -110 + f1 * 0.5, -44, -138 + f1, ONG_SHIRT, false);
+    drawBentArm(ctx, 18, -96, 40, -104 + f2 * 0.5, 48, -132 - f2, ONG_SHIRT, false);
   } else if (pose === "panic" || pose === "cheer") {
     const wave = Math.sin(time * (pose === "panic" ? 13 : 8)) * 4;
     // Softly curved elbows raised naturally (never stiff straight sticks!)
@@ -603,7 +698,74 @@ export function drawGrandfather(ctx, x, footY, time, opts = {}) {
     } else if (pose === "flashlight") {
       leftAngle = 0.2;
       rightAngle = -0.95;
-    } else if (pose === "walk") {
+    } else if (pose === "climb") {
+    // Alternating rung-stepping climbing legs (one knee raised onto upper rung, other pressing lower rung)
+    const step = Math.sin(time * 9.0);
+    for (const [lx, lift, isBack] of [
+      [-6, Math.max(0, step), true],
+      [6, Math.max(0, -step), false],
+    ]) {
+      ctx.save();
+      ctx.translate(lx, -52);
+      const hipAng = -0.12 - lift * 0.62;
+      const kneeAng = 0.22 + lift * 0.95;
+      ctx.rotate(hipAng);
+      ctx.fillStyle = ONG_SHORTS;
+      ctx.beginPath();
+      ctx.roundRect(-8, -2, 16, 25, 5);
+      ctx.fill();
+      if (isBack) {
+        ctx.save();
+        ctx.clip();
+        ctx.fillStyle = CEL_SHADOW;
+        ctx.fillRect(-10, -4, 20, 30);
+        ctx.restore();
+      }
+      ctx.stroke();
+      ctx.translate(0, 21);
+      ctx.rotate(kneeAng);
+      ctx.fillStyle = isBack ? SKIN_SHADE : SKIN;
+      ctx.beginPath();
+      ctx.roundRect(-4.5, 0, 9, 24, 4.5);
+      ctx.fill();
+      ctx.stroke();
+      drawSimpleSandal(ctx, -6, 20, 17, 9, ONG_SANDAL);
+      ctx.restore();
+    }
+  } else if (pose === "fall") {
+    // Frantic mid-air kicking & tucked knees (parabolic fall comedy physics!)
+    const kickA = Math.sin(time * 24);
+    const kickB = Math.sin(time * 24 + Math.PI * 0.85);
+    for (const [lx, hipA, kneeA, isBack] of [
+      [-7, -0.45 + kickA * 0.42, 0.72 + kickA * 0.35, true],
+      [7, -0.35 + kickB * 0.48, 0.85 - kickB * 0.32, false],
+    ]) {
+      ctx.save();
+      ctx.translate(lx, -52);
+      ctx.rotate(hipA);
+      ctx.fillStyle = ONG_SHORTS;
+      ctx.beginPath();
+      ctx.roundRect(-8, -2, 16, 25, 5);
+      ctx.fill();
+      if (isBack) {
+        ctx.save();
+        ctx.clip();
+        ctx.fillStyle = CEL_SHADOW;
+        ctx.fillRect(-10, -4, 20, 30);
+        ctx.restore();
+      }
+      ctx.stroke();
+      ctx.translate(0, 20);
+      ctx.rotate(kneeA);
+      ctx.fillStyle = isBack ? SKIN_SHADE : SKIN;
+      ctx.beginPath();
+      ctx.roundRect(-4.5, 0, 9, 24, 4.5);
+      ctx.fill();
+      ctx.stroke();
+      drawSimpleSandal(ctx, -6, 20, 17, 9, ONG_SANDAL);
+      ctx.restore();
+    }
+  } else if (pose === "walk") {
       const sw = Math.sin(time * 14) * 0.42;
       leftAngle = 0.12 + sw;
       rightAngle = -0.12 - sw;

@@ -17,7 +17,7 @@ Kiến trúc **Shared Core + Multi-Project (`projects/{N}`)** giúp tái sử d�
 2. **Đọc đúng file ở đúng bước** — không đọc trước toàn bộ `references/` hay mở source lớn trong `src/`/`audio/`.
 3. **Media Budget (`AGENTS.md`):** KHÔNG BAO GIỜ đọc trực tiếp ảnh > 500 KB, `.mp4`, `.wav`, `.mp3`. Mọi ảnh QA xuất từ `render_qa.mjs` đã nén `< 500 KB` (nếu chụp lẻ phải nén qua `./compress_media.sh` trước).
 4. **macOS Runtime Rules:**
-   - Whisper: `scripts/build_timestamps.mjs` luôn chạy `/opt/homebrew/bin/whisper-cli -ng -mc 0`.
+   - Whisper: `scripts/build_timestamps.mjs` tự dò `whisper-cli` và luôn chạy cờ `-ng -mc 0` (tránh crash Metal & vòng lặp hallucination).
    - Audio: luôn dùng `.venv_audio/bin/python -m audio.build_audio --project projects/{N}`.
    - Chrome Playwright (`render_qa.mjs`, `render_full.mjs`): cần quyền truy cập `127.0.0.1` (chạy ngoài sandbox nếu sandbox chặn loopback).
 

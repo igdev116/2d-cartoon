@@ -27,8 +27,12 @@ for (let i = 0; i < 160; i++) {
   });
 }
 
-export function drawSkyAndCelestial(ctx, theme, time, cam) {
-  // 3-stop atmospheric sky gradient (cool slate-blue -> pale aqua -> warm cream horizon)
+export function drawSkyAndCelestial(ctx, theme, time, cam, opts = {}) {
+  const { sunAlpha = 1, overcast = 0 } = opts;
+  const ov = Math.max(0, Math.min(1, overcast));
+  const effSunAlpha = Math.max(0, Math.min(1, sunAlpha * (1 - ov)));
+
+  // 3-stop atmospheric sky gradient (bright sunlit sky -> cool overcast tint when ov > 0)
   const grad = ctx.createLinearGradient(0, 0, 0, CANVAS_H * 0.66);
   grad.addColorStop(0, theme.skyTop);
   grad.addColorStop(0.52, theme.skyMid || theme.skyBottom);
@@ -36,36 +40,49 @@ export function drawSkyAndCelestial(ctx, theme, time, cam) {
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
 
-  // Soft glowing Sun or Moon in top-right safe area (NO black outline)
+  if (ov > 0.01) {
+    ctx.save();
+    const ovGrad = ctx.createLinearGradient(0, 0, 0, CANVAS_H * 0.68);
+    ovGrad.addColorStop(0, `rgba(74, 94, 114, ${(0.44 * ov).toFixed(3)})`);
+    ovGrad.addColorStop(1, `rgba(128, 144, 158, ${(0.28 * ov).toFixed(3)})`);
+    ctx.fillStyle = ovGrad;
+    ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
+    ctx.restore();
+  }
+
+  // Soft glowing Sun or Moon in top-right safe area (NO black outline; fades cleanly when overcast/raining)
   const cx = 642;
   const cy = 92;
-  ctx.save();
-  const haloR = theme.nightMix > 0.4 ? 86 : 96;
-  const haloAlpha = theme.nightMix > 0.4 ? 0.36 * theme.nightMix : 0.38 * (1 - theme.nightMix * 0.5);
-  const g = ctx.createRadialGradient(cx, cy, 22, cx, cy, haloR);
-  g.addColorStop(0, theme.nightMix > 0.4 ? `rgba(252,239,181,${haloAlpha})` : `rgba(252,228,148,${haloAlpha})`);
-  g.addColorStop(0.55, theme.nightMix > 0.4 ? `rgba(252,239,181,${haloAlpha * 0.35})` : `rgba(252,228,148,${haloAlpha * 0.32})`);
-  g.addColorStop(1, "rgba(252,228,148,0)");
-  ctx.fillStyle = g;
-  ctx.beginPath();
-  ctx.arc(cx, cy, haloR, 0, Math.PI * 2);
-  ctx.fill();
-
-  ctx.fillStyle = theme.celestial;
-  ctx.beginPath();
-  ctx.arc(cx, cy, 33, 0, Math.PI * 2);
-  ctx.fill();
-
-  if (theme.nightMix > 0.45) {
-    ctx.fillStyle = "rgba(180,165,110,0.42)";
+  if (effSunAlpha > 0.01) {
+    ctx.save();
+    ctx.globalAlpha *= effSunAlpha;
+    const haloR = theme.nightMix > 0.4 ? 86 : 96;
+    const haloAlpha = theme.nightMix > 0.4 ? 0.36 * theme.nightMix : 0.38 * (1 - theme.nightMix * 0.5);
+    const g = ctx.createRadialGradient(cx, cy, 22, cx, cy, haloR);
+    g.addColorStop(0, theme.nightMix > 0.4 ? `rgba(252,239,181,${haloAlpha})` : `rgba(252,228,148,${haloAlpha})`);
+    g.addColorStop(0.55, theme.nightMix > 0.4 ? `rgba(252,239,181,${haloAlpha * 0.35})` : `rgba(252,228,148,${haloAlpha * 0.32})`);
+    g.addColorStop(1, "rgba(252,228,148,0)");
+    ctx.fillStyle = g;
     ctx.beginPath();
-    ctx.arc(cx - 10, cy - 6, 6.5, 0, Math.PI * 2);
-    ctx.arc(cx + 11, cy + 9, 4.5, 0, Math.PI * 2);
+    ctx.arc(cx, cy, haloR, 0, Math.PI * 2);
     ctx.fill();
-  }
-  ctx.restore();
 
-  // Drifting warm cream clouds (NO black outline — pure atmospheric background)
+    ctx.fillStyle = theme.celestial;
+    ctx.beginPath();
+    ctx.arc(cx, cy, 33, 0, Math.PI * 2);
+    ctx.fill();
+
+    if (theme.nightMix > 0.45) {
+      ctx.fillStyle = "rgba(180,165,110,0.42)";
+      ctx.beginPath();
+      ctx.arc(cx - 10, cy - 6, 6.5, 0, Math.PI * 2);
+      ctx.arc(cx + 11, cy + 9, 4.5, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  // Drifting clouds (NO black outline; shifts smoothly to storm-grey under overcast)
   const clouds = [
     { x: 140, y: 120, s: 1.0 },
     { x: 420, y: 88, s: 0.78 },
@@ -74,11 +91,11 @@ export function drawSkyAndCelestial(ctx, theme, time, cam) {
   ];
   for (const c of clouds) {
     const px = ((c.x - cam.x * 0.15 + time * 8) % (CANVAS_W + 260)) - 130;
-    drawCloud(ctx, px, c.y, c.s, theme.cloud);
+    drawCloud(ctx, px, c.y, c.s, theme.cloud, ov);
   }
 }
 
-function drawCloud(ctx, x, y, s, fill) {
+function drawCloud(ctx, x, y, s, fill, overcast = 0) {
   ctx.save();
   ctx.translate(x, y);
   ctx.scale(s, s);
@@ -91,10 +108,14 @@ function drawCloud(ctx, x, y, s, fill) {
   ctx.closePath();
   ctx.fill();
 
-  // Soft warm underside shading without any outline
+  // Soft warm underside shading (+ cool slate glaze when overcast > 0, no outline)
   ctx.save();
   ctx.clip();
-  ctx.fillStyle = "rgba(44, 34, 30, 0.06)";
+  if (overcast > 0.01) {
+    ctx.fillStyle = `rgba(98, 112, 126, ${(0.55 * overcast).toFixed(3)})`;
+    ctx.fillRect(-60, -34, 120, 56);
+  }
+  ctx.fillStyle = `rgba(44, 34, 30, ${(0.06 + 0.08 * overcast).toFixed(3)})`;
   ctx.fillRect(-60, 8, 120, 14);
   ctx.restore();
   ctx.restore();

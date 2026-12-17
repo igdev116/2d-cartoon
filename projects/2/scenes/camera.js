@@ -17,10 +17,10 @@ export const CAMERA_TRACKS = [
       [0.0, 455, 620, 1.18],
       [1.65, 445, 615, 1.28],
       [2.75, 470, 610, 1.22],
-      // Hook Nest — Glide to glossy oranges & woven weaver-ant nest on Tree 1
-      [3.7, 625, 550, 1.38],
-      [5.75, 690, 480, 1.54],
-      [6.95, 705, 475, 1.58],
+      // Hook Nest — Glide to glossy oranges & woven weaver-ant nest on Tree 1 (camY raised so subtitle sits cleanly on pure brown soil!)
+      [3.7, 625, 608, 1.36],
+      [5.75, 685, 586, 1.42],
+      [6.95, 700, 582, 1.44],
       // Hồi 2: Unified Wide Orchard Cutaway (Tree 1 + Ditch 1 + Sky-Bridge 1 + Tree 2)
       [7.45, 1015, 615, 0.78],
       [10.2, 1135, 595, 0.84],

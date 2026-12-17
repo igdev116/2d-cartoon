@@ -5,10 +5,9 @@ Tài liệu tự cấp (self-contained) đúc kết công thức kể chuyện, 
 ## 1. Bản Sắc Thương Hiệu & Dàn Nhân Vật Xuyên Suốt
 - **Tư tưởng lõi:** *Khoa học & Trí tuệ Nông nghiệp Dân gian Việt Nam* — thuận tự nhiên, tuần hoàn khép kín (*"không bỏ đi thứ gì, món này thừa thì món kia dùng"*), kết hợp cảnh báo thực tế khi con người tham lam hoặc phá vỡ cân bằng sinh thái.
 - **Tuyến nhân vật cố định:**
-  1. **Ông (lão nông):** Tóc bạc hói đỉnh (đầu trần đồng nhất cả video, trừ khi kịch bản bắt buộc đổi đạo cụ), áo xanh xám + khăn/cổ áo đỏ. Thường là người tò mò, nôn nóng hoặc thử nghiệm dẫn tới cú twist hài.
-  2. **Bà (bà lão):** Tóc búi bạc, áo bà ba tím + bông tai vàng. Trầm tĩnh, nắm mẹo dân gian, ra tay giải quyết sự cố.
-  3. **Thanh niên / Người trẻ** *(khi có chuyện bỏ phố về quê / con cháu hỗ trợ)*: Đeo kính, áo gile cam, khăn đỏ.
-  4. **Bác nông dân / Thợ / Hàng xóm:** Áo nâu, đội nón lá.
+  1. **Ông (lão nông):** Tóc bạc hói đỉnh với 2 chỏm tóc tròn xù (đầu trần đồng nhất cả video, trừ khi kịch bản bắt buộc đội nón `hat: true`), **mặt trơn không râu ria, không phụ kiện**, mặc **áo sơ mi đi biển vàng nắng họa tiết lá nhiệt đới mảng lớn + quần short navy**. Thường là người tò mò, nôn nóng hoặc thử nghiệm dẫn tới cú twist hài.
+  2. **Bà (bà lão):** Tóc búi bạc gọn (không phụ kiện), mặc **áo bà ba truyền thống trơn đỏ san hô tươi + quần dài ống mềm xám than**. Trầm tĩnh, nắm mẹo dân gian, ra tay giải quyết sự cố.
+  3. **Nhân vật phụ** *(hàng xóm, thương lái, cháu nhỏ, kỹ sư... — random diện mạo/trang phục theo chủ đề trong `projects/{N}/scenes/props_custom.js`)*: Chỉ xuất hiện khi cốt truyện cần, giữ chung tỷ lệ phom bầu bĩnh & nét nâu than `#2C221E`.
 
 ## 2. Công Thức Kể Chuyện 5 Hồi (`62–68s`, `230–265 từ`, `16–22 câu`)
 1. **Hồi 1 — Hook 3 giây đầu (Nghịch lý / Con số gây tò mò):**

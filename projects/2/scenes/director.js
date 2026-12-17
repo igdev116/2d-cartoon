@@ -3,6 +3,7 @@ import {
   OUTLINE,
   STROKE_W,
   getTheme,
+  applyMoodTint,
 } from "../../../src/theme/palette.js";
 import {
   clamp,
@@ -10,6 +11,7 @@ import {
   smoothstep,
   easeOutCubic,
   easeOutQuart,
+  easeInOutCubic,
   easeOutBack,
   dampedSettle,
 } from "../../../src/engine/math.js";
@@ -42,6 +44,8 @@ import {
   drawFruitBasket,
   drawFightCloud,
   drawRainOverlay,
+  drawParabolicMotionLines,
+  drawHeroAntBadge,
   drawMagnifyingHUD,
   drawPesticideThoughtBubble,
   drawCycleDiagramHUD,
@@ -62,8 +66,11 @@ function computeCharacterStates(time, sceneKey, isSpeaking) {
     facing: 1,
     isSpeaking,
     hat: false,
+    bodyTilt: 0,
+    noShadow: false,
     visible: true,
     inDitch: false,
+    isFalling: false,
   };
   let ba = {
     x: 345,
@@ -172,68 +179,93 @@ function computeCharacterStates(time, sceneKey, isSpeaking) {
     ba.facing = 1;
     ba.pose = "idle";
   } else if (sceneKey === "twist_harvest") {
-    // 46.94..50.93s: Ông enthusiastically climbs bamboo ladder on Tree 3, oblivious to forgotten oil bottle!
-    const climbP = clamp((time - 47.45) / 1.95, 0, 1);
-    const ec = easeOutCubic(climbP);
-    ong.x = lerp(2052, 2102, ec);
-    ong.y = lerp(GROUND_Y, 578, ec);
-    ong.pose = climbP > 0.02 && climbP < 0.96 ? "walk" : "cheer";
-    ong.expression = "happy";
-    ong.facing = 1;
-
+    // 46.94..50.93s: Ông approaches ladder then climbs smoothly rung-by-rung along exact bamboo ladder angle!
     ba.x = 1705;
     ba.facing = 1;
     ba.pose = "idle";
+
+    if (time < 47.95) {
+      // Approach foot of bamboo ladder cleanly
+      const appP = clamp((time - 46.94) / 0.85, 0, 1);
+      ong.x = lerp(2055, 2046, easeOutCubic(appP));
+      ong.y = GROUND_Y;
+      ong.pose = appP < 0.9 ? "walk" : "idle";
+      ong.expression = "happy";
+      ong.facing = 1;
+    } else {
+      // Smooth 5-step rung-by-rung progression along exact ladder slope (2050, 742) -> (2102, 582)
+      const rawClimb = clamp((time - 47.95) / 1.85, 0, 1);
+      const steps = 5;
+      const scaled = rawClimb * steps;
+      const stepIdx = Math.min(steps - 1, Math.floor(scaled));
+      const stepFrac = smoothstep(0.12, 0.88, scaled - stepIdx);
+      const u = rawClimb >= 1 ? 1 : (stepIdx + stepFrac) / steps;
+
+      ong.x = lerp(2050, 2102, u);
+      ong.y = lerp(GROUND_Y, 582, u);
+      ong.pose = rawClimb < 0.98 ? "climb" : "cheer";
+      ong.noShadow = u > 0.04;
+      ong.expression = "happy";
+      ong.facing = 1;
+    }
   } else if (sceneKey === "twist_bite") {
-    // 50.93..54.66s: Ants swarm -> Ông leaps off ladder, hops frantically left, crashes TỦM! into Ditch #2!
+    // 50.93..54.66s: Ants swarm -> Ông scrambles off ladder onto bank -> crisp parabolic fall with flailing limbs -> TỦM!
     ba.x = 1705;
     ba.facing = 1;
     ba.pose = time > 52.8 ? "panic" : "idle";
     ba.expression = time > 53.75 ? "happy" : "panic";
 
-    if (time < 52.82) {
-      // Still on ladder getting swarmed & bitten!
-      const shakeX = time > 52.45 ? Math.sin(time * 55) * 6 : 0;
+    if (time < 52.8) {
+      // On ladder top getting swarmed & bitten!
+      const shakeX = time > 52.4 ? Math.sin(time * 55) * 5.5 : 0;
       ong.x = 2102 + shakeX;
-      ong.y = 578;
-      ong.pose = time > 52.2 ? "panic" : "idle";
+      ong.y = 582;
+      ong.pose = time > 52.15 ? "panic" : "idle";
+      ong.noShadow = true;
       ong.expression = time > 51.9 ? "panic" : "happy";
       ong.facing = time > 52.4 ? -1 : 1;
-    } else if (time < 53.46) {
-      // Frantic multi-bounce comic hop off ladder leftward across right bank!
-      const hp = clamp((time - 52.82) / 0.64, 0, 1);
-      ong.x = lerp(2095, 1962, hp);
-      // 2 crisp high panic hops descending from ladder height to bank then leaping!
-      const baseFoot = lerp(635, GROUND_Y, clamp(hp * 1.4, 0, 1));
-      const hopArc = Math.abs(Math.sin(hp * Math.PI * 2.5)) * 58;
+    } else if (time < 53.26) {
+      // Quick scramble down & frantic bounce across right bank toward ditch lip (2102 -> 2005)
+      const hp = clamp((time - 52.8) / 0.46, 0, 1);
+      ong.x = lerp(2102, 2005, hp);
+      const baseFoot = lerp(612, GROUND_Y, easeOutCubic(clamp(hp * 1.45, 0, 1)));
+      const hopArc = Math.abs(Math.sin(hp * Math.PI * 2.0)) * 38;
       ong.y = baseFoot - hopArc;
-      ong.pose = "panic";
+      ong.pose = hopArc > 14 ? "fall" : "panic";
+      ong.bodyTilt = hopArc > 14 ? -0.18 : 0;
+      ong.noShadow = hopArc > 14;
       ong.expression = "panic";
       ong.facing = -1;
-    } else if (time < 53.74) {
-      // Crisp parabolic gravity plunge into Ditch #2! (53.46 -> 53.74s: y=690 -> apex 672 -> entry 810 -> 855)
-      const fp = clamp((time - 53.46) / 0.28, 0, 1);
-      ong.x = lerp(1962, 1885, fp);
-      ong.y = 690 - 155 * fp + 320 * fp * fp;
-      ong.pose = "panic";
+    } else if (time < 53.72) {
+      // Wide parabolic mid-air launch & plunge cleanly OUT OVER Ditch #2 (2005 -> 1885) with flailing limbs!
+      const fp = clamp((time - 53.26) / 0.46, 0, 1);
+      ong.x = lerp(2005, 1885, fp);
+      ong.y = 735 - 245 * fp + 355 * fp * fp;
+      ong.pose = "fall";
+      // Dynamic tumbling pitch: tilts back at launch, pitches forward into dive!
+      ong.bodyTilt = lerp(-0.34, 0.36, easeInOutCubic(fp));
+      ong.noShadow = true;
+      ong.isFalling = fp > 0.08 && fp < 0.88;
       ong.expression = "panic";
       ong.facing = -1;
-      ong.inDitch = fp > 0.72;
+      ong.inDitch = fp > 0.8;
     } else {
-      // Submerged waist-deep in Ditch #2 bobbing gently!
-      const settle = dampedSettle(time - 53.74, 3.4, 4.2) * 26;
+      // Submerged waist-deep in Ditch #2 bobbing gently (no floating underwater shadow!)
+      const settle = dampedSettle(time - 53.72, 3.4, 4.2) * 24;
       ong.x = 1885;
-      ong.y = 860 + settle + Math.sin(time * 4.2) * 3.5;
+      ong.y = 858 + settle + Math.sin(time * 4.2) * 3.2;
       ong.pose = "panic";
+      ong.noShadow = true;
       ong.expression = "sad";
       ong.facing = -1;
       ong.inDitch = true;
     }
   } else if (sceneKey === "twist_reaction") {
-    // 54.70..57.42s: Soaked Ông sheepishly respects hero ant on branch; Bà chuckles on bank holding basket
+    // 54.70..57.42s: Soaked Ông sheepishly respects proportional ant squad; Bà chuckles on bank holding basket
     ong.x = 1885;
-    ong.y = 858 + Math.sin(time * 3.6) * 3.2;
+    ong.y = 856 + Math.sin(time * 3.6) * 3.0;
     ong.pose = "idle";
+    ong.noShadow = true;
     ong.expression = time > 56.5 ? "happy" : "sad";
     ong.facing = 1;
     ong.inDitch = true;
@@ -280,9 +312,9 @@ export function renderScene(ctx, state) {
   const { time, segment, subtitle, isSpeaking, title } = state;
   const sceneKey = segment ? segment.sceneKey : "hook_sprayer";
 
-  // Subtle cozy monsoon rain overcast ONLY during tech_bait (31.70..34.85s)
+  // Subtle cozy monsoon rain overcast ONLY during tech_bait (31.65..35.05s) — Sun fades completely to alpha 0!
   const rainMix =
-    smoothstep(31.7, 32.35, time) * (1 - smoothstep(34.55, 35.15, time));
+    smoothstep(31.65, 32.1, time) * (1 - smoothstep(34.55, 35.1, time));
   const theme = getTheme(rainMix * 0.22);
 
   // Continuous 1-track camera + targeted comic impact shakes
@@ -291,16 +323,16 @@ export function renderScene(ctx, state) {
     cam.shake = 5.5 * (1 - (time - 1.78) / 0.34);
   } else if (time >= 42.1 && time <= 43.35) {
     cam.shake = 6.5;
-  } else if (time >= 53.68 && time <= 54.12) {
-    cam.shake = 8.5 * (1 - (time - 53.68) / 0.44);
+  } else if (time >= 53.66 && time <= 54.12) {
+    cam.shake = 8.5 * (1 - (time - 53.66) / 0.46);
   }
 
   const { ong, ba } = computeCharacterStates(time, sceneKey, isSpeaking);
 
   // ==========================================================================
-  // SCREEN-SPACE SKY & SUN (MUST BE DRAWN BEFORE applyCamera!)
+  // SCREEN-SPACE SKY & SUN (MUST BE DRAWN BEFORE applyCamera; Sun hidden in rain!)
   // ==========================================================================
-  drawSkyAndCelestial(ctx, theme, time, cam);
+  drawSkyAndCelestial(ctx, theme, time, cam, { sunAlpha: 1 - rainMix });
 
   // ==========================================================================
   // WORLD SPACE (Unified 2D Cutaway Orchard)
@@ -424,21 +456,16 @@ export function renderScene(ctx, state) {
     drawWindOilBottle(ctx, 2005, GROUND_Y - 6, time, highlightOil);
   }
 
-  // Extra heroic weaver ant saluting proudly on low overhanging twig during twist_reaction!
+  // Proportional real-scale weaver ant patrol squad on right bank fence + crisp "VỆ SĨ!" callout badge (twist_reaction!)
   if (sceneKey === "twist_reaction") {
-    ctx.save();
-    ctx.strokeStyle = OUTLINE;
-    ctx.lineWidth = 5.5;
-    ctx.lineCap = "round";
-    ctx.beginPath();
-    ctx.moveTo(2050, 622);
-    ctx.quadraticCurveTo(2005, 636, 1958, 634);
-    ctx.stroke();
-    ctx.strokeStyle = "#8C5835";
-    ctx.lineWidth = 2.6;
-    ctx.stroke();
-    drawWeaverAnt(ctx, 1972, 622, 1.85, -1, time, { salute: true, speed: 6 });
-    ctx.restore();
+    // 4 tiny proportional ants marching guard on right bank bamboo fence top rail
+    for (let i = 0; i < 4; i++) {
+      const fx = 2048 + i * 24 + Math.sin(time * 2.2 + i) * 3;
+      drawWeaverAnt(ctx, fx, GROUND_Y - 62, 0.78, -1, time, { phase: i * 1.1, speed: 12 });
+    }
+    const popP = easeOutBack(clamp((time - 55.1) / 0.35, 0, 1), 1.45);
+    const outP = 1 - easeOutQuart(clamp((time - 57.15) / 0.26, 0, 1));
+    drawHeroAntBadge(ctx, 1985, 560, 2060, GROUND_Y - 68, time, popP * outP);
   }
 
   // Layer 4: Characters (Ông & Bà)
@@ -456,6 +483,10 @@ export function renderScene(ctx, state) {
     const snatchP = sceneKey === "hook_sprayer" ? clamp((time - 1.72) / 0.3, 0, 1) : 0;
     if ((sceneKey === "hook_sprayer" && snatchP < 0.15) || sceneKey === "outro_loop") {
       drawSprayer(ctx, ong.x - 16, ong.y - 82, { scale: 0.92, angle: -0.08 });
+    }
+
+    if (ong.isFalling) {
+      drawParabolicMotionLines(ctx, ong.x, ong.y, 1);
     }
 
     drawGrandfather(ctx, ong.x, ong.y, time, ong);
@@ -549,30 +580,36 @@ export function renderScene(ctx, state) {
   // Layer 6: Foreground Water Rim, Dynamic TỦM! Splash Plume & Deep Cutaway Earth
   const splashState = {
     x: 1885,
-    impactT: time >= 53.68 ? time - 53.68 : -1,
+    impactT: time >= 53.66 ? time - 53.66 : -1,
     bobRing: ong.inDitch && time >= 53.85,
   };
   drawOrchardFrontCutaway(ctx, theme, time, splashState);
 
-  // Wooden orchard sign planted cleanly beside Tree 1 (never clipped at left edge, hidden when matching Top Title shows!)
+  // Wooden orchard sign planted cleanly on grass top beside Tree 1 (wide brown-soil margin above subtitle!)
   if (time >= 3.0 && (time < 7.0 || time > 11.7)) {
-    drawWoodenSign(ctx, 755, GROUND_Y - 6, "VƯỜN CAM", "wood");
+    drawWoodenSign(ctx, 756, GROUND_Y - 12, "VƯỜN CAM", "wood");
   }
 
   ctx.restore();
 
   // ==========================================================================
-  // SCREEN-SPACE OVERLAYS, HUDS & TYPOGRAPHY
+  // SCREEN-SPACE OVERLAYS, MOOD TINT, HUDS & TYPOGRAPHY
   // ==========================================================================
 
-  // Soft monsoon rain overlay during tech_bait
-  drawRainOverlay(ctx, time, rainMix);
+  // Soft monsoon rain + overcast clouds + cool weather mood tint (applyMoodTint "cool", 0.35!)
+  if (rainMix > 0.01) {
+    drawRainOverlay(ctx, time, rainMix);
+    applyMoodTint(ctx, "cool", 0.35 * rainMix);
+  }
 
-  // Magnifying Glass HUD (14.36..28.12s across the 4 mech_* scenes)
+  // Magnifying Glass HUD (14.32..28.18s) with soft hud_dim backdrop separating HUD from Ông & Bà behind it!
   if (time >= 14.32 && time <= 28.18) {
     const openP = easeOutBack(clamp((time - 14.32) / 0.34, 0, 1), 1.45);
     const closeP = 1 - easeOutQuart(clamp((time - 27.88) / 0.28, 0, 1));
     const hudScale = openP * closeP;
+    const dimAlpha = clamp((time - 14.32) / 0.28, 0, 1) * closeP;
+
+    applyMoodTint(ctx, "hud_dim", 0.85 * dimAlpha);
 
     let hudMode = "patrol";
     let modeT = 0;
@@ -600,11 +637,16 @@ export function renderScene(ctx, state) {
     drawPesticideThoughtBubble(ctx, time, prog, openP * closeP);
   }
 
-  // 4-Node Circular Ecosystem Diagram in upper sky during outro_cycle (57.66..61.64s)
-  if (time >= 57.62 && time <= 61.66) {
-    const closeP = 1 - easeOutQuart(clamp((time - 61.36) / 0.28, 0, 1));
+  // 4-Node Circular Ecosystem Diagram during outro_cycle with gentle hud_dim & smooth shrink+fade into 01:02!
+  if (time >= 57.62 && time <= 61.82) {
+    const inAlpha = smoothstep(57.62, 57.92, time);
+    const outT = smoothstep(61.25, 61.8, time);
+    const closeAlpha = inAlpha * (1 - outT);
+    const closeScale = lerp(1.0, 0.82, easeInOutCubic(outT));
+
+    applyMoodTint(ctx, "hud_dim", 0.45 * closeAlpha);
     // Exact word timestamps from timestamps.json: Ông@57.66, bà@58.49, kiến@59.32, cây@60.60
-    drawCycleDiagramHUD(ctx, time, [57.66, 58.49, 59.32, 60.35], closeP);
+    drawCycleDiagramHUD(ctx, time, [57.66, 58.49, 59.32, 60.35], closeScale, closeAlpha);
   }
 
   // Top Kinetic Title & Bottom Subtitle

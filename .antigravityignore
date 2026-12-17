@@ -16,9 +16,3 @@ out/
 # Cho phép đọc file đã nén nhẹ trong thư mục debug_media (nếu cần)
 !debug_media/
 !debug_media/**
-
-out/
-
-# Cho phép đọc file đã nén nhẹ trong thư mục debug_media (nếu cần)
-!debug_media/
-!debug_media/**

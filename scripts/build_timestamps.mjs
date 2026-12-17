@@ -52,8 +52,20 @@ if (!skipWhisper || !fs.existsSync(voiceTight)) {
 // 2. Run whisper-cli offline on CPU (-ng avoids Metal crash; -mc 0 prevents hallucination loops)
 if (!skipWhisper || !fs.existsSync(whisperJson)) {
   const modelPath = path.join(ROOT, "tools/models/ggml-large-v3-turbo-q5_0.bin");
+  if (!fs.existsSync(modelPath)) {
+    throw new Error(
+      `Missing Whisper model: ${modelPath}\n` +
+        `Download: curl -fL https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-large-v3-turbo-q5_0.bin -o tools/models/ggml-large-v3-turbo-q5_0.bin`
+    );
+  }
+  const whisperCandidates = [
+    process.env.WHISPER_CLI,
+    "/opt/homebrew/bin/whisper-cli",
+    "/usr/local/bin/whisper-cli",
+  ].filter(Boolean);
+  const whisperBin = whisperCandidates.find((p) => fs.existsSync(p)) || "whisper-cli";
   execSync(
-    `/opt/homebrew/bin/whisper-cli -ng -mc 0 -m "${modelPath}" -l vi -ojf -of "${whisperPrefix}" "${voice16k}"`,
+    `"${whisperBin}" -ng -mc 0 -m "${modelPath}" -l vi -ojf -of "${whisperPrefix}" "${voice16k}"`,
     { stdio: ["ignore", "ignore", "pipe"] }
   );
 }
