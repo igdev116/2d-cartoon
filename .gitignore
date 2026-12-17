@@ -1,0 +1,44 @@
+# === OS & Editor ===
+.DS_Store
+*.log
+.vscode/
+.idea/
+
+# === Dependencies & Virtual Environments ===
+node_modules/
+.venv_audio/
+__pycache__/
+*.py[cod]
+
+# === Heavy Sample / Reference Media & Scratch Docs (NOT for GitHub) ===
+example-videos/
+example-videos-stories.txt
+ex1.mp4
+voice.mp3
+input/
+feedback.md
+prompt.txt
+skill-plan.md
+titles.txt
+_archive/
+
+# === Large Models & SoundFonts (Exceed GitHub limits / re-downloadable) ===
+# Whisper model (~547 MB)
+tools/models/*.bin
+# SoundFont (~31 MB) — curl -fL https://github.com/mrbumpy409/GeneralUser-GS/raw/main/GeneralUser-GS.sf2 -o assets/soundfonts/GeneralUser_GS.sf2
+assets/soundfonts/*.sf2
+
+# === Generated Build, QA, Output & Dist Packages ===
+build/
+output/
+qa_frames/
+debug_media/
+dist/
+*.zip
+
+# === Per-Episode Heavy Media (Keep scripts/scenes/data/audio code in Git!) ===
+projects/*/input/*.mp3
+projects/*/input/*.wav
+projects/*/build/
+projects/*/output/
+projects/*/qa/

@@ -1,0 +1,16 @@
+{
+  "name": "vuong-tom-rung-duoc-motion",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Deterministic 2D motion graphics engine + 100% Python audio for #OngBaMinh",
+  "scripts": {
+    "qa": "node scripts/render_qa.mjs --project projects/1",
+    "render": "node scripts/render_full.mjs --project projects/1",
+    "lint": ".venv_audio/bin/python scripts/qa_lint.py --project projects/1",
+    "zip": "node scripts/zip_skill.mjs",
+    "zip:workspace": "node scripts/zip_skill.mjs --workspace"
+  },
+  "dependencies": {
+    "playwright-core": "^1.50.0"
+  }
+}

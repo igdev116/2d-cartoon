@@ -1,0 +1,31 @@
+{
+  "brand": "Ông Bà Mình",
+  "hashtag": "#OngBaMinh",
+  "projects": [
+    {
+      "id": 1,
+      "slug": "xo-vuong-mien-tay",
+      "title": "Xổ vuông miền Tây: mở cái cống, tôm cua tự chui vô lưới",
+      "topic": "Vuông tôm rừng đước & con nước rằm/ba mươi",
+      "status": "done",
+      "path": "projects/1"
+    }
+  ],
+  "existing_topics": [
+    "Lặt lá mai nở đúng sáng mùng 1 Tết",
+    "Trồng sầu riêng miền Tây — nửa đêm cầm chổi làm mai cho hoa",
+    "Mười hai tấn lá đước rụng mỗi năm thành tôm rừng Cà Mau",
+    "Ruộng bậc thang & giữ rừng trên đỉnh núi",
+    "Vòng tuần hoàn đống rơm: rơm → nấm → trùn → gà → lúa",
+    "Rượu đế → hèm nuôi heo → hầm biogas ra lửa",
+    "Cây dừa Bến Tre không bỏ thứ gì & đuông dừa",
+    "Mùa nước nổi miền Tây: lúa nổi 5m, cá linh, phù sa",
+    "Tát đìa bắt cá ngày giáp Tết & cả xóm bắt hôi",
+    "Bỏ phố về quê nuôi vịt đẻ trứng & gà mái ấp hộ",
+    "Xổ vuông miền Tây: mở cái cống, tôm cua tự chui vô lưới",
+    "Dâu – tằm – cá – bùn: làm ruộng 3 năm không bằng nuôi tằm 1 lứa",
+    "Nghề đậu phụ lời nằm ở con heo & hầm biogas",
+    "Nuôi vịt trong ruộng lúa diệt ốc bươu vàng & cỏ",
+    "Vườn – ao – chuồng (VAC) bắt đầu từ một cái hố"
+  ]
+}

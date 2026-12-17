@@ -1,0 +1,24 @@
+# Chặn file video/audio/PDF nặng và thư mục render
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.webm
+*.wav
+*.mp3
+*.m4a
+*.flac
+*.pdf
+renders/
+output/
+out/
+
+# Cho phép đọc file đã nén nhẹ trong thư mục debug_media (nếu cần)
+!debug_media/
+!debug_media/**
+
+out/
+
+# Cho phép đọc file đã nén nhẹ trong thư mục debug_media (nếu cần)
+!debug_media/
+!debug_media/**
