@@ -12,73 +12,114 @@ export const SAFE_ZONE = {
   rightPad: 620,
 };
 
-export const OUTLINE = "#231F20";
-export const STROKE_W = 2.8;
+// Modern Sunlit Editorial line & shading tokens
+export const OUTLINE = "#2C221E";
+export const STROKE_W = 2.7;
+export const CREAM_WHITE = "#FAF5EA";
+export const CONTACT_SHADOW = "rgba(44, 34, 30, 0.20)";
+export const CEL_SHADOW = "rgba(44, 34, 30, 0.13)";
 
 export const PALETTE_DAY = {
-  skyTop: "#A7DAF4",
-  skyBottom: "#CBE9F8",
-  celestial: "#FCE078",
-  cloud: "#FFFFFF",
-  hillBack: "#96C7A3",
-  hillFront: "#68A87A",
-  grass: "#92C852",
-  grassDark: "#6FA63B",
-  soilTop: "#9E5E33",
-  soilMid: "#AD6B3B",
-  soilBlotchDark: "#94572C",
-  soilBlotchLight: "#BD7B4A",
-  soilWall: "#6E4A32",
-  pebbleLight: "#C9BFB6",
-  pebbleDark: "#8E8076",
-  waterPond: "#58B4DF",
-  waterPondDeep: "#3C9AC7",
-  waterRiver: "#58B4DF",
-  waterRiverDeep: "#3C9AC7",
-  concreteLight: "#C7C5BE",
-  concreteDark: "#6E6C68",
-  wood: "#C9964D",
-  woodDark: "#8F6534",
-  mangroveLeafLight: "#87CB64",
-  mangroveLeafMid: "#57A652",
-  mangroveLeafDark: "#3F8745",
-  mangrovePropagule: "#99C952",
-  mangroveBark: "#9A5B37",
-  hutRoof: "#CCA856",
-  hutRoofDark: "#A68438",
+  // 3-stop sunlit sky (bright cerulean -> clear aqua -> warm cream horizon)
+  skyTop: "#64C5F0",
+  skyMid: "#AEE5FA",
+  skyHorizon: "#F7F5E8",
+  skyBottom: "#F7F5E8",
+  celestial: "#FFE066",
+  cloud: "#FFFCF5",
+
+  // 2-layer vibrant atmospheric hills (no black outline)
+  hillBack: "#9AD9B5",
+  hillFront: "#65C184",
+
+  // 2-tone lively vegetation & warm sunlit accents
+  foliageBack: "#45965C",
+  foliageFront: "#6FD165",
+  accentGold: "#FFBD38",
+  accentCoral: "#FF7547",
+  grass: "#86D14D",
+  grassDark: "#5CA836",
+
+  // 3-layer warm terracotta cutaway soil (bright & inviting, dark enough at bottom for crisp white subs)
+  soilTop: "#8C5636",
+  soilMid: "#B57245",
+  soilDeep: "#7D4A2B",
+  soilBlotchDark: "#995D36",
+  soilBlotchLight: "#C9895B",
+  soilWall: "#6E442A",
+  pebbleLight: "#D6A882",
+  pebbleDark: "#8F5A38",
+
+  // Sparkling turquoise-cerulean water
+  waterPond: "#3EC4DF",
+  waterPondDeep: "#1E8EB0",
+  waterRiver: "#3EC4DF",
+  waterRiverDeep: "#1E8EB0",
+  waterMurky: "#9C7E56",
+  waterSheen: "#DCF9FF",
+
+  // Structures & Mangrove Pack (harmonized bright sunlit editorial)
+  concreteLight: "#D9D4C9",
+  concreteDark: "#857E75",
+  wood: "#D49B4E",
+  woodDark: "#96672E",
+  mangroveLeafLight: "#7DD662",
+  mangroveLeafMid: "#5BC05A",
+  mangroveLeafDark: "#3F944A",
+  mangrovePropagule: "#9CD452",
+  mangroveBark: "#9E5E3A",
+  hutRoof: "#DFB256",
+  hutRoofDark: "#B28636",
+  creamWhite: "#FAF5EA",
 };
 
 export const PALETTE_NIGHT = {
-  skyTop: "#4B647D",
-  skyBottom: "#6E8194",
-  celestial: "#FCEFB5",
-  cloud: "#8E9BA8",
-  hillBack: "#5B7864",
-  hillFront: "#42614E",
-  grass: "#587D3A",
-  grassDark: "#41612A",
-  soilTop: "#7A4928",
-  soilMid: "#8D5630",
-  soilBlotchDark: "#784624",
-  soilBlotchLight: "#9E633B",
-  soilWall: "#543826",
-  pebbleLight: "#A1978F",
-  pebbleDark: "#70645C",
-  waterPond: "#3E92B8",
-  waterPondDeep: "#2B6D8C",
-  waterRiver: "#3E92B8",
-  waterRiverDeep: "#2B6D8C",
-  concreteLight: "#9E9D97",
-  concreteDark: "#545350",
-  wood: "#9E753C",
-  woodDark: "#6E4E28",
-  mangroveLeafLight: "#618F4C",
-  mangroveLeafMid: "#3E733C",
-  mangroveLeafDark: "#2C5930",
-  mangrovePropagule: "#71943D",
-  mangroveBark: "#704228",
-  hutRoof: "#9B7E3E",
-  hutRoofDark: "#7D622E",
+  // Crisp luminous indigo night (modern & lively, not muddy grey)
+  skyTop: "#3A547A",
+  skyMid: "#5B789E",
+  skyHorizon: "#7E97B5",
+  skyBottom: "#7E97B5",
+  celestial: "#FFF3B0",
+  cloud: "#A4B6CC",
+
+  hillBack: "#597E78",
+  hillFront: "#3E6B5C",
+
+  foliageBack: "#2E5F47",
+  foliageFront: "#468256",
+  accentGold: "#D9A33E",
+  accentCoral: "#D66640",
+  grass: "#588A46",
+  grassDark: "#3C6630",
+
+  soilTop: "#633D26",
+  soilMid: "#7E4E30",
+  soilDeep: "#52301C",
+  soilBlotchDark: "#6A4025",
+  soilBlotchLight: "#96613E",
+  soilWall: "#4E301D",
+  pebbleLight: "#997358",
+  pebbleDark: "#694128",
+
+  waterPond: "#2E8EAD",
+  waterPondDeep: "#1A5F7A",
+  waterRiver: "#2E8EAD",
+  waterRiverDeep: "#1A5F7A",
+  waterMurky: "#6E583D",
+  waterSheen: "#9CD5E3",
+
+  concreteLight: "#A8A39B",
+  concreteDark: "#645F59",
+  wood: "#A6773C",
+  woodDark: "#734F24",
+  mangroveLeafLight: "#58914B",
+  mangroveLeafMid: "#437D47",
+  mangroveLeafDark: "#2E6036",
+  mangrovePropagule: "#749E44",
+  mangroveBark: "#78462C",
+  hutRoof: "#AD8B43",
+  hutRoofDark: "#87692E",
+  creamWhite: "#D6D1C7",
 };
 
 export function hexToRgb(hex) {
@@ -104,4 +145,40 @@ export function getTheme(nightMix) {
   }
   out.nightMix = nightMix;
   return out;
+}
+
+/**
+ * Draw a soft warm-charcoal ground contact shadow ellipse beneath characters or grounded props.
+ */
+export function drawContactShadow(ctx, x, y, rx, ry = rx * 0.28, alpha = 0.20) {
+  ctx.save();
+  ctx.fillStyle = `rgba(44, 34, 30, ${alpha})`;
+  ctx.beginPath();
+  ctx.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+}
+
+/**
+ * Apply subtle screen-space mood color grading or HUD backdrop dimming.
+ * mood: "warm" | "danger" | "polluted" | "cool" | "hud_dim"
+ */
+export function applyMoodTint(ctx, mood, intensity = 1) {
+  const k = Math.max(0, Math.min(1, intensity));
+  if (k <= 0.005 || !mood) return;
+  ctx.save();
+  if (mood === "warm") {
+    ctx.fillStyle = `rgba(255, 175, 72, ${(0.15 * k).toFixed(3)})`;
+  } else if (mood === "danger" || mood === "polluted") {
+    ctx.fillStyle = `rgba(68, 58, 48, ${(0.22 * k).toFixed(3)})`;
+  } else if (mood === "cool") {
+    ctx.fillStyle = `rgba(40, 74, 108, ${(0.18 * k).toFixed(3)})`;
+  } else if (mood === "hud_dim") {
+    ctx.fillStyle = `rgba(20, 28, 34, ${(0.28 * k).toFixed(3)})`;
+  } else {
+    ctx.restore();
+    return;
+  }
+  ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
+  ctx.restore();
 }

@@ -187,7 +187,7 @@ export function drawOrchardFrontCutaway(ctx, theme, time, splash = null) {
   for (const ditch of [DITCH_1, DITCH_2]) {
     const { x0, x1, waterY, bedY } = ditch;
     // Translucent front water wash over submerged feet/body
-    ctx.fillStyle = "rgba(88, 180, 223, 0.45)";
+    ctx.fillStyle = "rgba(62, 196, 223, 0.45)";
     ctx.beginPath();
     ctx.moveTo(x0, waterY);
     for (let x = x0; x <= x1; x += 22) {
@@ -199,15 +199,27 @@ export function drawOrchardFrontCutaway(ctx, theme, time, splash = null) {
     ctx.closePath();
     ctx.fill();
 
-    // Crisp dark outline on water surface
-    ctx.strokeStyle = OUTLINE;
-    ctx.lineWidth = STROKE_W;
+    // Soft bright-aqua surface sheen & tonal waterline (no harsh black bar across liquid!)
+    ctx.strokeStyle = theme.waterSheen || "#DCF9FF";
+    ctx.lineWidth = 3.0;
+    ctx.globalAlpha = 0.72;
+    ctx.beginPath();
+    ctx.moveTo(x0 + 4, waterY + 2);
+    for (let x = x0 + 14; x <= x1 - 4; x += 20) {
+      ctx.lineTo(x, waterY + 2 + Math.sin(x * 0.065 + time * 3.2) * 2.2);
+    }
+    ctx.stroke();
+
+    ctx.strokeStyle = theme.waterPondDeep;
+    ctx.lineWidth = 2.0;
+    ctx.globalAlpha = 0.65;
     ctx.beginPath();
     ctx.moveTo(x0 + 2, waterY);
     for (let x = x0 + 12; x <= x1 - 2; x += 20) {
       ctx.lineTo(x, waterY + Math.sin(x * 0.065 + time * 3.2) * 2.2);
     }
     ctx.stroke();
+    ctx.globalAlpha = 1;
 
     // White foam ring if Ông is bobbing in Ditch #2
     if (ditch === DITCH_2 && splash && splash.bobRing) {
@@ -272,9 +284,13 @@ export function drawOrchardFrontCutaway(ctx, theme, time, splash = null) {
     }
   }
 
-  // Deep continuous cutaway soil mass (from GROUND_Y down to CANVAS_H + 1150 -> ZERO sky leak!)
+  // Deep continuous 3-layer cutaway soil mass (darkens cleanly into subtitle zone -> ZERO sky leak!)
   const deepBottom = CANVAS_H + 1150;
-  ctx.fillStyle = theme.soilMid;
+  const soilGrad = ctx.createLinearGradient(0, GROUND_Y, 0, GROUND_Y + 420);
+  soilGrad.addColorStop(0, theme.soilMid);
+  soilGrad.addColorStop(0.55, theme.soilMid);
+  soilGrad.addColorStop(1, theme.soilDeep || theme.soilTop);
+  ctx.fillStyle = soilGrad;
   ctx.beginPath();
   ctx.moveTo(-1200, GROUND_Y);
   ctx.lineTo(DITCH_1.x0, GROUND_Y);
@@ -291,27 +307,26 @@ export function drawOrchardFrontCutaway(ctx, theme, time, splash = null) {
   ctx.closePath();
   ctx.fill();
 
-  // Clip organic soil texture & pebbles strictly inside soil cross-section
+  // Clip organic soil texture & pebbles strictly inside soil cross-section (NO black outlines on pebbles!)
   ctx.save();
   ctx.clip();
   // Rich darker topsoil band under raised beds
   ctx.fillStyle = theme.soilTop;
-  ctx.fillRect(-1200, GROUND_Y, 5000, 32);
+  ctx.fillRect(-1200, GROUND_Y, 5000, 28);
 
   for (const b of SOIL_BLOTCHES) {
     ctx.fillStyle = b.dark ? theme.soilBlotchDark : theme.soilBlotchLight;
+    ctx.globalAlpha = 0.62;
     ctx.beginPath();
     ctx.ellipse(b.x, b.y, b.rx, b.ry, 0, 0, Math.PI * 2);
     ctx.fill();
   }
-  ctx.strokeStyle = OUTLINE;
-  ctx.lineWidth = 2.0;
+  ctx.globalAlpha = 1;
   for (const p of SOIL_PEBBLES) {
     ctx.fillStyle = p.light ? theme.pebbleLight : theme.pebbleDark;
     ctx.beginPath();
     ctx.ellipse(p.x, p.y, p.rx, p.ry, p.rot, 0, Math.PI * 2);
     ctx.fill();
-    ctx.stroke();
   }
   ctx.restore();
 

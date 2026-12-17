@@ -47,7 +47,7 @@ Kiến trúc **Shared Core + Multi-Project (`projects/{N}`)** giúp tái sử d�
 ## Bước 2 — Đồng Bộ Voice & Code Phần Riêng Tập `{N}`
 1. Chạy `node scripts/build_timestamps.mjs --project projects/{N}` để tự động cắt khoảng lặng `> 0.18s`, chạy `whisper-cli -ng -mc 0`, và sinh `projects/{N}/data/timestamps.json`.
 2. Đọc đúng 1 lần [core_api_summary.md](./references/core_api_summary.md) và [anti_bugs.md](./references/anti_bugs.md).
-   - **Chỉ khi tập mới cần vẽ đạo cụ / sinh vật / HUD hoàn toàn mới** chưa có trong `src/assets/`: mở xem đúng 1 lần tấm [style_bible.jpg](./resources/style_bible.jpg) (`177 KB`) để giữ tuyệt đối tỷ lệ nét vẽ, độ bầu bĩnh và màu sắc đồng nhất.
+   - **Chỉ khi tập mới cần vẽ đạo cụ / sinh vật / HUD hoàn toàn mới** chưa có trong `src/assets/`: mở xem đúng 1 lần tấm [style_bible.jpg](./resources/style_bible.jpg) (`241 KB`) để giữ tuyệt đối tỷ lệ nét vẽ, độ bầu bĩnh và màu sắc đồng nhất.
 3. Không sửa Shared Core (`src/`, `audio/` trừ khi nâng cấp chung có chủ đích). Chỉ tạo/viết các file riêng của tập `{N}`:
    - `projects/{N}/scenes/camera.js` (dùng `evaluateTrack` từ `../../../src/engine/camera_core.js`)
    - `projects/{N}/scenes/timeline.js` (kế thừa `BaseTimeline` từ `../../../src/engine/timeline_core.js`, định nghĩa `buildTitleBeats`)

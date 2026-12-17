@@ -3,7 +3,7 @@
 Đường dẫn import từ `projects/{N}/scenes/*.js` dùng prefix `../../../src/`.
 
 ## 1. Theme & Engine (`src/theme/`, `src/engine/`)
-- `theme/palette.js`: `CANVAS_W (720)`, `CANVAS_H (1280)`, `WORLD_W (2600)`, `GROUND_Y (740)`, `POND_BED_Y (930)`, `RIVER_BED_Y (950)`, `SAFE_ZONE`, `OUTLINE ("#231F20")`, `STROKE_W (2.8)`, `getTheme(nightMix: 0..1)`
+- `theme/palette.js`: `CANVAS_W (720)`, `CANVAS_H (1280)`, `WORLD_W (2600)`, `GROUND_Y (740)`, `POND_BED_Y (930)`, `RIVER_BED_Y (950)`, `SAFE_ZONE`, `OUTLINE ("#2C221E")`, `STROKE_W (2.7)`, `CREAM_WHITE ("#FAF5EA")`, `CONTACT_SHADOW`, `CEL_SHADOW`, `getTheme(nightMix: 0..1)` *(gồm `skyTop/skyMid/skyHorizon`, `hillBack/hillFront`, `foliageBack/foliageFront`, `accentGold/accentCoral`, `soilTop/soilMid/soilDeep`, `waterPond/waterPondDeep/waterMurky/waterSheen`)*, `drawContactShadow(ctx, x, y, rx, ry?, alpha=0.22)`, `applyMoodTint(ctx, mood, intensity=1)` *(`"warm" | "danger" | "polluted" | "cool" | "hud_dim"`)*
 - `engine/math.js`: `clamp(v, min, max)`, `lerp(a, b, t)`, `smoothstep(e0, e1, x)`, `easeOutCubic(t)`, `easeOutQuart(t)`, `easeOutExpo(t)`, `easeInOutCubic(t)`, `easeOutBack(t, overshoot=1.7)`, `dampedSettle(v, freq=2.5, decay=6.0)`, `mulberry32(seed)`
 - `engine/camera_core.js`: `evaluateTrack(tracks, time) -> {x, y, zoom, shake: 0}`, `applyCamera(ctx, cam, time)` *(muốn rung máy, gán `cam.shake = px` trực tiếp trong `director.js`)*
 - `engine/timeline_core.js`: `BaseTimeline(data, buildTitleBeatsFn)`, `getWordTime(seg, keyword, fallbackFrac=0.5)`, `buildSubtitleChunks(seg, fps, chunkSize=4)`

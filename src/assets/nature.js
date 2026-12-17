@@ -1,4 +1,4 @@
-import { WORLD_W, POND_BED_Y, RIVER_BED_Y, OUTLINE, STROKE_W } from "../theme/palette.js";
+import { WORLD_W, POND_BED_Y, RIVER_BED_Y, OUTLINE, STROKE_W, CREAM_WHITE } from "../theme/palette.js";
 import { mulberry32, easeOutBack, clamp } from "../engine/math.js";
 
 const TREE_SPECS = [
@@ -74,7 +74,7 @@ export function drawMangroveFrontRoots(ctx, theme, opts) {
       // Subtle water tint glaze over lower submerged half
       ctx.save();
       ctx.clip();
-      ctx.fillStyle = "rgba(88, 180, 223, 0.24)";
+      ctx.fillStyle = "rgba(67, 155, 176, 0.28)";
       ctx.fillRect(rx - 30, -135, 80, 140);
       ctx.restore();
     }
@@ -358,7 +358,7 @@ export function drawWaterfallArc(ctx, theme, time, flowDir, flowStrength, pondTo
     const endY = Math.min(riverTop + 12, 910);
     const grad = ctx.createLinearGradient(1790, 795, 1895, endY);
     grad.addColorStop(0, theme.waterPond);
-    grad.addColorStop(1, "#BCEEFF");
+    grad.addColorStop(1, theme.waterSheen || "#C7EAEB");
     ctx.fillStyle = grad;
     ctx.beginPath();
     ctx.moveTo(1790, 792);
@@ -369,7 +369,7 @@ export function drawWaterfallArc(ctx, theme, time, flowDir, flowStrength, pondTo
     ctx.fill();
     ctx.stroke();
 
-    ctx.strokeStyle = "#FFFFFF";
+    ctx.strokeStyle = theme.waterSheen || "#C7EAEB";
     ctx.lineWidth = 3;
     ctx.lineCap = "round";
     for (let i = 0; i < 6; i++) {
@@ -385,7 +385,7 @@ export function drawWaterfallArc(ctx, theme, time, flowDir, flowStrength, pondTo
     const endY = Math.min(pondTop + 12, 900);
     const grad = ctx.createLinearGradient(1484, 795, 1385, endY);
     grad.addColorStop(0, theme.waterRiver);
-    grad.addColorStop(1, "#BCEEFF");
+    grad.addColorStop(1, theme.waterSheen || "#C7EAEB");
     ctx.fillStyle = grad;
     ctx.beginPath();
     ctx.moveTo(1484, 792);
@@ -396,7 +396,7 @@ export function drawWaterfallArc(ctx, theme, time, flowDir, flowStrength, pondTo
     ctx.fill();
     ctx.stroke();
 
-    ctx.strokeStyle = "#FFFFFF";
+    ctx.strokeStyle = theme.waterSheen || "#C7EAEB";
     ctx.lineWidth = 3;
     ctx.lineCap = "round";
     for (let i = 0; i < 5; i++) {
@@ -417,9 +417,9 @@ export function drawRiverFoam(ctx, time, flowDir, flowStrength, pondTop, riverTo
   const cx = flowDir > 0 ? 1865 : 1425;
   const surfaceY = flowDir > 0 ? riverTop : pondTop;
   ctx.save();
-  ctx.fillStyle = "#FFFFFF";
+  ctx.fillStyle = CREAM_WHITE;
   ctx.strokeStyle = OUTLINE;
-  ctx.lineWidth = 2.2;
+  ctx.lineWidth = 2.0;
   const count = Math.round(14 * flowStrength);
   for (let i = 0; i < count; i++) {
     const ox = Math.sin(time * 9 + i * 1.7) * 46;
@@ -441,7 +441,7 @@ function drawWaterBody(ctx, x1, x2, topY, bedY, colorTop, colorDeep, time, phase
   grad.addColorStop(1, colorDeep);
 
   ctx.fillStyle = grad;
-  ctx.globalAlpha = 0.85;
+  ctx.globalAlpha = 0.84;
   ctx.beginPath();
   ctx.moveTo(x1, bedY);
   ctx.lineTo(x1, topY);
@@ -453,10 +453,33 @@ function drawWaterBody(ctx, x1, x2, topY, bedY, colorTop, colorDeep, time, phase
   ctx.closePath();
   ctx.fill();
 
+  // Soft depth shadow along bed floor & inner banks
+  ctx.save();
+  ctx.clip();
+  const bedGrad = ctx.createLinearGradient(0, bedY - 36, 0, bedY);
+  bedGrad.addColorStop(0, "rgba(18, 42, 52, 0)");
+  bedGrad.addColorStop(1, "rgba(18, 42, 52, 0.28)");
+  ctx.fillStyle = bedGrad;
+  ctx.fillRect(x1, bedY - 36, x2 - x1, 40);
+  ctx.restore();
+
+  // Soft bright-aqua surface sheen & ripples (NO black outline!)
+  ctx.globalAlpha = 0.72;
+  ctx.strokeStyle = "#DCF9FF";
+  ctx.lineWidth = 3.2;
+  ctx.lineCap = "round";
+  ctx.beginPath();
+  for (let x = x1 + 6; x <= x2 - 6; x += 24) {
+    const wy = topY + 2.5 + Math.sin(x * 0.03 + time * 3.2 + phase) * 3.5;
+    if (x === x1 + 6) ctx.moveTo(x, wy);
+    else ctx.lineTo(x, wy);
+  }
+  ctx.stroke();
+
   if (withRipples) {
-    ctx.globalAlpha = 0.85;
-    ctx.strokeStyle = "#FFFFFF";
-    ctx.lineWidth = 3;
+    ctx.globalAlpha = 0.68;
+    ctx.strokeStyle = "#DCF9FF";
+    ctx.lineWidth = 2.6;
     ctx.lineCap = "round";
     for (let rx = x1 + 90; rx < x2 - 80; rx += 170) {
       const ry = topY + 34 + ((rx * 13) % 42);
@@ -469,9 +492,10 @@ function drawWaterBody(ctx, x1, x2, topY, bedY, colorTop, colorDeep, time, phase
     }
   }
 
-  ctx.globalAlpha = 1;
-  ctx.strokeStyle = OUTLINE;
-  ctx.lineWidth = 2.5;
+  // Subtle tonal waterline edge (no harsh pure black stroke on liquid surface)
+  ctx.globalAlpha = 0.65;
+  ctx.strokeStyle = colorDeep;
+  ctx.lineWidth = 2.2;
   ctx.beginPath();
   for (let x = x1; x <= x2; x += 24) {
     const wy = topY + Math.sin(x * 0.03 + time * 3.2 + phase) * 3.5;
@@ -484,9 +508,9 @@ function drawWaterBody(ctx, x1, x2, topY, bedY, colorTop, colorDeep, time, phase
 
 function drawFoam(ctx, cx, cy, time, strength) {
   ctx.save();
-  ctx.fillStyle = "#FFFFFF";
+  ctx.fillStyle = CREAM_WHITE;
   ctx.strokeStyle = OUTLINE;
-  ctx.lineWidth = 2.2;
+  ctx.lineWidth = 2.0;
   const count = Math.round(18 * strength);
   for (let i = 0; i < count; i++) {
     const ox = Math.sin(time * 9 + i * 1.7) * 52;

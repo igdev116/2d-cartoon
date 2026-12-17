@@ -28,35 +28,36 @@ for (let i = 0; i < 160; i++) {
 }
 
 export function drawSkyAndCelestial(ctx, theme, time, cam) {
-  const grad = ctx.createLinearGradient(0, 0, 0, CANVAS_H * 0.65);
+  // 3-stop atmospheric sky gradient (cool slate-blue -> pale aqua -> warm cream horizon)
+  const grad = ctx.createLinearGradient(0, 0, 0, CANVAS_H * 0.66);
   grad.addColorStop(0, theme.skyTop);
-  grad.addColorStop(1, theme.skyBottom);
+  grad.addColorStop(0.52, theme.skyMid || theme.skyBottom);
+  grad.addColorStop(1, theme.skyHorizon || theme.skyBottom);
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
 
-  // Sun or Moon in top-right safe area
+  // Soft glowing Sun or Moon in top-right safe area (NO black outline)
   const cx = 642;
   const cy = 92;
   ctx.save();
-  if (theme.nightMix > 0.4) {
-    const g = ctx.createRadialGradient(cx, cy, 20, cx, cy, 80);
-    g.addColorStop(0, `rgba(252,239,181,${0.35 * theme.nightMix})`);
-    g.addColorStop(1, "rgba(252,239,181,0)");
-    ctx.fillStyle = g;
-    ctx.beginPath();
-    ctx.arc(cx, cy, 80, 0, Math.PI * 2);
-    ctx.fill();
-  }
+  const haloR = theme.nightMix > 0.4 ? 86 : 96;
+  const haloAlpha = theme.nightMix > 0.4 ? 0.36 * theme.nightMix : 0.38 * (1 - theme.nightMix * 0.5);
+  const g = ctx.createRadialGradient(cx, cy, 22, cx, cy, haloR);
+  g.addColorStop(0, theme.nightMix > 0.4 ? `rgba(252,239,181,${haloAlpha})` : `rgba(252,228,148,${haloAlpha})`);
+  g.addColorStop(0.55, theme.nightMix > 0.4 ? `rgba(252,239,181,${haloAlpha * 0.35})` : `rgba(252,228,148,${haloAlpha * 0.32})`);
+  g.addColorStop(1, "rgba(252,228,148,0)");
+  ctx.fillStyle = g;
+  ctx.beginPath();
+  ctx.arc(cx, cy, haloR, 0, Math.PI * 2);
+  ctx.fill();
+
   ctx.fillStyle = theme.celestial;
-  ctx.strokeStyle = OUTLINE;
-  ctx.lineWidth = STROKE_W;
   ctx.beginPath();
   ctx.arc(cx, cy, 33, 0, Math.PI * 2);
   ctx.fill();
-  ctx.stroke();
 
   if (theme.nightMix > 0.45) {
-    ctx.fillStyle = "rgba(180,165,110,0.45)";
+    ctx.fillStyle = "rgba(180,165,110,0.42)";
     ctx.beginPath();
     ctx.arc(cx - 10, cy - 6, 6.5, 0, Math.PI * 2);
     ctx.arc(cx + 11, cy + 9, 4.5, 0, Math.PI * 2);
@@ -64,7 +65,7 @@ export function drawSkyAndCelestial(ctx, theme, time, cam) {
   }
   ctx.restore();
 
-  // Drifting clouds
+  // Drifting warm cream clouds (NO black outline — pure atmospheric background)
   const clouds = [
     { x: 140, y: 120, s: 1.0 },
     { x: 420, y: 88, s: 0.78 },
@@ -82,8 +83,6 @@ function drawCloud(ctx, x, y, s, fill) {
   ctx.translate(x, y);
   ctx.scale(s, s);
   ctx.fillStyle = fill;
-  ctx.strokeStyle = OUTLINE;
-  ctx.lineWidth = STROKE_W;
   ctx.beginPath();
   ctx.moveTo(-48, 16);
   ctx.bezierCurveTo(-56, 16, -56, -4, -36, -6);
@@ -91,60 +90,91 @@ function drawCloud(ctx, x, y, s, fill) {
   ctx.bezierCurveTo(32, -14, 48, 0, 44, 16);
   ctx.closePath();
   ctx.fill();
-  ctx.stroke();
+
+  // Soft warm underside shading without any outline
+  ctx.save();
+  ctx.clip();
+  ctx.fillStyle = "rgba(44, 34, 30, 0.06)";
+  ctx.fillRect(-60, 8, 120, 14);
+  ctx.restore();
   ctx.restore();
 }
 
 export function drawHills(ctx, theme, cam) {
-  // Smooth bezier dome hills matching ex1.mp4
-  const drawDomeLayer = (yBase, step, minH, maxH, color, parallax, seed) => {
+  // 2-layer atmospheric perspective hills (NO black outlines!)
+  const drawDomeLayer = (yBase, step, minH, maxH, color, parallax, seed, withTreeSilhouette = false) => {
     const rngH = mulberry32(seed);
     ctx.save();
     ctx.fillStyle = color;
-    ctx.strokeStyle = OUTLINE;
-    ctx.lineWidth = STROKE_W;
     ctx.beginPath();
     const offset = -cam.x * parallax;
-    ctx.moveTo(-240, yBase + 40);
+    ctx.moveTo(-240, yBase + 46);
     let x = -240;
     ctx.lineTo(x, yBase);
+    const peaks = [];
     while (x < WORLD_W + 240) {
       const w = step * (0.75 + rngH() * 0.55);
       const h = minH + rngH() * (maxH - minH);
-      ctx.quadraticCurveTo(x + w * 0.5 + offset * 0.04, yBase - h * 1.45, x + w, yBase);
+      const cx = x + w * 0.5 + offset * 0.04;
+      const cy = yBase - h * 1.45;
+      ctx.quadraticCurveTo(cx, cy, x + w, yBase);
+      if (withTreeSilhouette && rngH() > 0.32) {
+        peaks.push({ x: x + w * (0.28 + rngH() * 0.44), y: yBase - h * 0.58, r: 10 + rngH() * 14, clusters: 2 + Math.floor(rngH() * 3) });
+      }
       x += w;
     }
-    ctx.lineTo(WORLD_W + 240, yBase + 40);
+    ctx.lineTo(WORLD_W + 240, yBase + 46);
     ctx.closePath();
     ctx.fill();
-    ctx.stroke();
+
+    // Soft distant canopy clusters / bamboo silhouettes along near ridge (tonal, no ink outline)
+    if (withTreeSilhouette && peaks.length > 0) {
+      ctx.fillStyle = theme.foliageBack || color;
+      ctx.globalAlpha = 0.42;
+      for (const p of peaks) {
+        for (let k = 0; k < p.clusters; k++) {
+          const ox = (k - (p.clusters - 1) * 0.5) * p.r * 0.95;
+          const oy = Math.abs(k - 1) * 3;
+          ctx.beginPath();
+          ctx.arc(p.x + ox, p.y + oy, p.r * (0.75 + (k % 2) * 0.28), 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+      ctx.globalAlpha = 1;
+    }
     ctx.restore();
   };
 
-  drawDomeLayer(GROUND_Y - 34, 155, 42, 84, theme.hillBack, 0.07, 101);
-  drawDomeLayer(GROUND_Y - 26, 118, 28, 62, theme.hillFront, 0.03, 202);
+  drawDomeLayer(GROUND_Y - 34, 165, 44, 88, theme.hillBack, 0.07, 101, false);
+  drawDomeLayer(GROUND_Y - 26, 122, 30, 64, theme.hillFront, 0.03, 202, true);
 
-  // Continuous background meadow strip behind pond & river
+  // Continuous background meadow strip behind pond & river (tonal edge, no thick black outline)
   ctx.save();
   ctx.fillStyle = theme.grass;
-  ctx.strokeStyle = OUTLINE;
-  ctx.lineWidth = STROKE_W;
-  ctx.fillRect(-100, GROUND_Y - 34, WORLD_W + 200, 36);
-  ctx.strokeRect(-100, GROUND_Y - 34, WORLD_W + 200, 36);
-
-  // Seeded organic grass tufts along background meadow
-  const rngG = mulberry32(777);
+  ctx.fillRect(-100, GROUND_Y - 34, WORLD_W + 200, 38);
+  ctx.strokeStyle = theme.grassDark;
   ctx.lineWidth = 1.8;
+  ctx.beginPath();
+  ctx.moveTo(-100, GROUND_Y - 34);
+  ctx.lineTo(WORLD_W + 100, GROUND_Y - 34);
+  ctx.stroke();
+
+  // Seeded organic grass tufts along background meadow (tonal grassDark, no black ink)
+  const rngG = mulberry32(777);
+  ctx.strokeStyle = theme.grassDark;
+  ctx.lineCap = "round";
+  ctx.lineWidth = 2.0;
   for (let i = 0; i < 65; i++) {
     const gx = 30 + rngG() * (WORLD_W - 60);
     const ty = GROUND_Y - 8 - rngG() * 10;
+    const hScale = 0.78 + rngG() * 0.48;
     ctx.beginPath();
     ctx.moveTo(gx, ty);
-    ctx.lineTo(gx - 5, ty - 11);
+    ctx.lineTo(gx - 5 * hScale, ty - 11 * hScale);
     ctx.moveTo(gx, ty);
-    ctx.lineTo(gx + 1, ty - 13);
+    ctx.lineTo(gx + 1 * hScale, ty - 13 * hScale);
     ctx.moveTo(gx, ty);
-    ctx.lineTo(gx + 6, ty - 10);
+    ctx.lineTo(gx + 6 * hScale, ty - 10 * hScale);
     ctx.stroke();
   }
   ctx.restore();
@@ -188,48 +218,62 @@ export function drawSoilForeground(ctx, theme) {
   ctx.lineCap = "round";
   ctx.lineJoin = "round";
 
-  // Foreground earth cross-section below beds
-  ctx.fillStyle = theme.soilMid;
-  ctx.strokeStyle = OUTLINE;
-  ctx.lineWidth = STROKE_W;
-  ctx.beginPath();
-  ctx.moveTo(-100, GROUND_Y);
-  ctx.lineTo(640, GROUND_Y);
-  ctx.lineTo(660, POND_BED_Y);
-  // Subtle curved muddy pond bed mound
-  ctx.quadraticCurveTo(1075, POND_BED_Y - 18, 1490, POND_BED_Y);
-  ctx.lineTo(1490, GROUND_Y);
-  ctx.lineTo(1790, GROUND_Y);
-  ctx.lineTo(1810, RIVER_BED_Y);
-  ctx.lineTo(WORLD_W + 100, RIVER_BED_Y);
-  ctx.lineTo(WORLD_W + 100, CANVAS_H + 900);
-  ctx.lineTo(-100, CANVAS_H + 900);
-  ctx.closePath();
+  // 3-layer organic cutaway soil gradient (mid clay -> deep dark bottom behind subtitles)
+  const traceSoilPath = () => {
+    ctx.beginPath();
+    ctx.moveTo(-100, GROUND_Y);
+    ctx.lineTo(640, GROUND_Y);
+    ctx.lineTo(660, POND_BED_Y);
+    // Subtle curved muddy pond bed mound
+    ctx.quadraticCurveTo(1075, POND_BED_Y - 18, 1490, POND_BED_Y);
+    ctx.lineTo(1490, GROUND_Y);
+    ctx.lineTo(1790, GROUND_Y);
+    ctx.lineTo(1810, RIVER_BED_Y);
+    ctx.lineTo(WORLD_W + 100, RIVER_BED_Y);
+    ctx.lineTo(WORLD_W + 100, CANVAS_H + 900);
+    ctx.lineTo(-100, CANVAS_H + 900);
+    ctx.closePath();
+  };
+
+  const soilGrad = ctx.createLinearGradient(0, GROUND_Y, 0, GROUND_Y + 420);
+  soilGrad.addColorStop(0, theme.soilMid);
+  soilGrad.addColorStop(0.58, theme.soilMid);
+  soilGrad.addColorStop(1, theme.soilDeep || theme.soilTop);
+  ctx.fillStyle = soilGrad;
+  traceSoilPath();
   ctx.fill();
 
-  // Clip to soil region and draw organic blotches + pebbles
+  // Clip to soil region and draw moist topsoil stratum + organic blotches & tonal pebbles (NO black outline!)
   ctx.save();
   ctx.clip();
+
+  // Layer 1: Moist darker topsoil / mud lip (~24px below ground & basin beds)
+  ctx.fillStyle = theme.soilTop;
+  ctx.fillRect(-100, GROUND_Y - 2, 750, 26);
+  ctx.fillRect(1485, GROUND_Y - 2, 315, 26);
+  ctx.fillRect(635, POND_BED_Y - 22, 865, 44);
+  ctx.fillRect(1790, RIVER_BED_Y - 8, WORLD_W - 1680, 32);
+
   for (const b of SOIL_BLOTCHES) {
     ctx.fillStyle = b.dark ? theme.soilBlotchDark : theme.soilBlotchLight;
+    ctx.globalAlpha = 0.62;
     ctx.beginPath();
     ctx.ellipse(b.x, b.y, b.rx, b.ry, b.rot, 0, Math.PI * 2);
     ctx.fill();
   }
+  ctx.globalAlpha = 1;
   for (const p of PEBBLES) {
     ctx.fillStyle = p.light ? theme.pebbleLight : theme.pebbleDark;
-    ctx.strokeStyle = OUTLINE;
-    ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.ellipse(p.x, p.y, p.rx, p.ry, 0, 0, Math.PI * 2);
     ctx.fill();
-    ctx.stroke();
   }
   ctx.restore();
 
-  // Re-stroke soil border cleanly
+  // Re-stroke outer cutaway soil contour cleanly
   ctx.strokeStyle = OUTLINE;
   ctx.lineWidth = STROKE_W;
+  traceSoilPath();
   ctx.stroke();
 
   // Zigzag grass overhang teeth on Hut bank & Sluice bank
