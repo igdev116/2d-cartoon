@@ -220,7 +220,19 @@ function drawSimpleSandal(ctx, x, y, w, h, strapColor) {
  * Draw an articulated curved arm (shoulder -> elbow -> hand) with seamless rounded sleeve.
  * Used for both short-sleeve (Ông) and long-sleeve áo bà ba (Bà)!
  */
-function drawBentArm(ctx, sx, sy, ex, ey, hx, hy, sleeveColor, longSleeve = false) {
+export function drawBentArm(ctx, sx, sy, ex, ey, hx, hy, sleeveColor, longSleeve = false, maxArmLen = 64) {
+  // Rigging Safety Clamp: prevent anatomical rubber-arm stretching across the screen!
+  const dx = hx - sx;
+  const dy = hy - sy;
+  const dist = Math.hypot(dx, dy);
+  if (dist > maxArmLen && dist > 1e-3) {
+    const ratio = maxArmLen / dist;
+    hx = sx + dx * ratio;
+    hy = sy + dy * ratio;
+    ex = sx + (ex - sx) * ratio;
+    ey = sy + (ey - sy) * ratio;
+  }
+
   ctx.save();
   ctx.lineCap = "round";
   ctx.lineJoin = "round";
@@ -332,8 +344,18 @@ function drawSwingArm(ctx, sx, sy, angle, sleeveColor, longSleeve = false) {
 }
 
 export function getOngHandPos(ong) {
-  // Exact world coordinates of Ông's twin forward gripping hands during pull_rope
-  return { x: ong.x + 28 * (ong.facing || 1), y: ong.y - 88 };
+  // Exact world coordinates of Ông's forward gripping hand (`hold_tool` vs `pull_rope`)
+  const f = ong.facing || 1;
+  if (ong.pose === "hold_tool") {
+    return { x: ong.x + 36 * f, y: ong.y - 82 };
+  }
+  return { x: ong.x + 28 * f, y: ong.y - 88 };
+}
+
+export function getBaHandPos(ba) {
+  // Exact world coordinates of Bà's forward gripping hand (`hold_tool`, ladle, bag, broom, basket...)
+  const f = ba.facing || 1;
+  return { x: ba.x + 34 * f, y: ba.y - 80 };
 }
 
 export function drawGrandfather(ctx, x, footY, time, opts = {}) {
@@ -359,13 +381,15 @@ export function drawGrandfather(ctx, x, footY, time, opts = {}) {
             ? 0.18
             : pose === "climb"
               ? 0.16
-              : pose === "flashlight"
-                ? 0.14
-                : 0;
+              : pose === "shovel"
+                ? 0.18 + Math.sin(time * 9) * 0.1
+                : pose === "flashlight"
+                  ? 0.14
+                  : 0;
   const walkBob = pose === "walk" ? -Math.abs(Math.sin(time * 14)) * 4.5 : 0;
 
-  // Soft warm-charcoal ground contact shadow (skipped when airborne, climbing, or submerged)
-  if (!noShadow && pose !== "fall" && pose !== "climb") {
+  // Soft warm-charcoal ground contact shadow (skipped when airborne, climbing, sitting on bridge, or submerged)
+  if (!noShadow && pose !== "fall" && pose !== "climb" && pose !== "sit_bridge") {
     drawContactShadow(ctx, x, footY + 1, pose === "pull_rope" ? 34 : 26, 7, 0.22);
   }
 
@@ -490,6 +514,31 @@ export function drawGrandfather(ctx, x, footY, time, opts = {}) {
       ctx.fill();
       ctx.stroke();
       drawSimpleSandal(ctx, -6, 20, 17, 9, ONG_SANDAL);
+      ctx.restore();
+    }
+  } else if (pose === "sit_bridge") {
+    // Relaxed seated posture right on a wooden bridge/deck with legs gently swinging over the water!
+    const swingA = Math.sin(time * 2.2) * 0.14;
+    const swingB = Math.sin(time * 2.2 + 1.4) * 0.14;
+    // Lower pelvis cleanly onto bridge deck (footY = bridge plank top)
+    ctx.translate(0, 36);
+    for (const [lx, sw, isBack] of [[-7, swingA, true], [7, swingB, false]]) {
+      ctx.save();
+      ctx.translate(lx, -42);
+      ctx.fillStyle = ONG_SHORTS;
+      ctx.beginPath();
+      ctx.roundRect(-8, -4, 18, 22, 6);
+      ctx.fill();
+      ctx.stroke();
+      // Dangling calf & sandal hanging below bridge plank
+      ctx.translate(4, 12);
+      ctx.rotate(sw);
+      ctx.fillStyle = isBack ? SKIN_SHADE : SKIN;
+      ctx.beginPath();
+      ctx.roundRect(-4.5, 0, 9, 26, 4.5);
+      ctx.fill();
+      ctx.stroke();
+      drawSimpleSandal(ctx, -6, 22, 17, 9, ONG_SANDAL);
       ctx.restore();
     }
   } else if (pose === "walk") {
@@ -657,10 +706,45 @@ export function drawGrandfather(ctx, x, footY, time, opts = {}) {
   ctx.stroke();
 
   // Front Arm(s) — natural bent elbows for panic/cheer/sad/pull_rope!
-  if (pose === "pull_rope") {
+  if (pose === "custom_arms") {
+    // Foreground custom articulated arms drawn over kitchen stations/tools by scene prop layer
+  } else if (pose === "pull_rope") {
     const tug = Math.sin(time * 9) * 1.5;
     // Near arm ALSO reaching firmly FORWARD along same rope axis!
     drawBentArm(ctx, -14, -95, 10, -76 + tug, 30, -82 + tug, ONG_SHIRT, false);
+  } else if (pose === "sit_bridge") {
+    // Calm resting hands on bridge deck/lap while soaking in the evening breeze
+    drawBentArm(ctx, -18, -94, -26, -70, -14, -52, ONG_SHIRT, false);
+    drawBentArm(ctx, 18, -94, 26, -70, 14, -52, ONG_SHIRT, false);
+  } else if (pose === "shovel") {
+    // Rhythmic two-handed digging/scooping motion!
+    const dig = Math.sin(time * 9.0);
+    drawBentArm(ctx, -16, -96, 6, -80 + dig * 10, 26, -68 + dig * 16, ONG_SHIRT, false);
+    drawBentArm(ctx, 16, -96, 26, -78 + dig * 8, 34, -58 + dig * 14, ONG_SHIRT, false);
+  } else if (pose === "toss") {
+    // Rhythmic forward throwing motion synced to tossed bundles leaving the hand!
+    const sw = Math.sin(time * 7.2);
+    drawBentArm(ctx, -16, -96, -24, -78, -14, -64, ONG_SHIRT, false);
+    drawBentArm(ctx, 16, -96, 24 + sw * 10, -90 - sw * 12, 34 + sw * 16, -104 - sw * 22, ONG_SHIRT, false);
+  } else if (pose === "hold_nose") {
+    // Disgusted nose-pinch with one hand & waving stink away with the other!
+    const wave = Math.sin(time * 12) * 10;
+    drawBentArm(ctx, -16, -96, -34, -106, -36 + wave, -124, ONG_SHIRT, false);
+    drawBentArm(ctx, 16, -96, 26, -110, 6, -124, ONG_SHIRT, false);
+  } else if (pose === "think") {
+    // Curious head-scratching / hand-on-chin pondering pose ("?" gag!)
+    const scr = Math.sin(time * 9) * 3;
+    drawBentArm(ctx, -16, -96, -26, -74, -10, -68, ONG_SHIRT, false);
+    drawBentArm(ctx, 16, -96, 36, -116, 20 + scr, -142, ONG_SHIRT, false);
+  } else if (pose === "hold_tool") {
+    // Forward gripping hand locked to `getOngHandPos(ong)` (`+36*facing, -82`) for attaching any episode tool!
+    drawBentArm(ctx, -16, -96, -24, -76, -16, -62, ONG_SHIRT, false);
+    drawBentArm(ctx, 16, -96, 26, -86, 36, -82, ONG_SHIRT, false);
+  } else if (pose === "hoist") {
+    // Triumphant two-handed overhead lift holding prize high above head!
+    const bounce = Math.sin(time * 8) * 3;
+    drawBentArm(ctx, -18, -96, -34, -120, -24, -156 + bounce, ONG_SHIRT, false);
+    drawBentArm(ctx, 18, -96, 34, -120, 24, -156 + bounce, ONG_SHIRT, false);
   } else if (pose === "climb") {
     // Alternating climbing hands reaching forward & up onto bamboo ladder rungs
     const reach = Math.sin(time * 9.0) * 16;
@@ -680,6 +764,11 @@ export function drawGrandfather(ctx, x, footY, time, opts = {}) {
   } else if (pose === "sad") {
     drawBentArm(ctx, -18, -96, -33, -114, -21, -133, ONG_SHIRT, false);
     drawBentArm(ctx, 18, -96, 33, -114, 21, -133, ONG_SHIRT, false);
+  } else if (pose === "slump") {
+    // Distinct dejected slumped-shoulder posture (arms drooping low & inward — never repeats head-clutch!)
+    const sigh = Math.sin(time * 3.0) * 1.6;
+    drawBentArm(ctx, -18, -94 + sigh, -24, -74 + sigh, -14, -56 + sigh, ONG_SHIRT, false);
+    drawBentArm(ctx, 18, -94 + sigh, 24, -74 + sigh, 14, -56 + sigh, ONG_SHIRT, false);
   } else if (pose === "windup_net") {
     drawSwingArm(ctx, 18, -96, -0.62, ONG_SHIRT, false);
   } else if (pose === "cast_net") {
@@ -698,74 +787,7 @@ export function drawGrandfather(ctx, x, footY, time, opts = {}) {
     } else if (pose === "flashlight") {
       leftAngle = 0.2;
       rightAngle = -0.95;
-    } else if (pose === "climb") {
-    // Alternating rung-stepping climbing legs (one knee raised onto upper rung, other pressing lower rung)
-    const step = Math.sin(time * 9.0);
-    for (const [lx, lift, isBack] of [
-      [-6, Math.max(0, step), true],
-      [6, Math.max(0, -step), false],
-    ]) {
-      ctx.save();
-      ctx.translate(lx, -52);
-      const hipAng = -0.12 - lift * 0.62;
-      const kneeAng = 0.22 + lift * 0.95;
-      ctx.rotate(hipAng);
-      ctx.fillStyle = ONG_SHORTS;
-      ctx.beginPath();
-      ctx.roundRect(-8, -2, 16, 25, 5);
-      ctx.fill();
-      if (isBack) {
-        ctx.save();
-        ctx.clip();
-        ctx.fillStyle = CEL_SHADOW;
-        ctx.fillRect(-10, -4, 20, 30);
-        ctx.restore();
-      }
-      ctx.stroke();
-      ctx.translate(0, 21);
-      ctx.rotate(kneeAng);
-      ctx.fillStyle = isBack ? SKIN_SHADE : SKIN;
-      ctx.beginPath();
-      ctx.roundRect(-4.5, 0, 9, 24, 4.5);
-      ctx.fill();
-      ctx.stroke();
-      drawSimpleSandal(ctx, -6, 20, 17, 9, ONG_SANDAL);
-      ctx.restore();
-    }
-  } else if (pose === "fall") {
-    // Frantic mid-air kicking & tucked knees (parabolic fall comedy physics!)
-    const kickA = Math.sin(time * 24);
-    const kickB = Math.sin(time * 24 + Math.PI * 0.85);
-    for (const [lx, hipA, kneeA, isBack] of [
-      [-7, -0.45 + kickA * 0.42, 0.72 + kickA * 0.35, true],
-      [7, -0.35 + kickB * 0.48, 0.85 - kickB * 0.32, false],
-    ]) {
-      ctx.save();
-      ctx.translate(lx, -52);
-      ctx.rotate(hipA);
-      ctx.fillStyle = ONG_SHORTS;
-      ctx.beginPath();
-      ctx.roundRect(-8, -2, 16, 25, 5);
-      ctx.fill();
-      if (isBack) {
-        ctx.save();
-        ctx.clip();
-        ctx.fillStyle = CEL_SHADOW;
-        ctx.fillRect(-10, -4, 20, 30);
-        ctx.restore();
-      }
-      ctx.stroke();
-      ctx.translate(0, 20);
-      ctx.rotate(kneeA);
-      ctx.fillStyle = isBack ? SKIN_SHADE : SKIN;
-      ctx.beginPath();
-      ctx.roundRect(-4.5, 0, 9, 24, 4.5);
-      ctx.fill();
-      ctx.stroke();
-      drawSimpleSandal(ctx, -6, 20, 17, 9, ONG_SANDAL);
-      ctx.restore();
-    }
-  } else if (pose === "walk") {
+    } else if (pose === "walk") {
       const sw = Math.sin(time * 14) * 0.42;
       leftAngle = 0.12 + sw;
       rightAngle = -0.12 - sw;
@@ -1075,7 +1097,9 @@ export function drawGrandmother(ctx, x, footY, time, opts = {}) {
   ctx.restore();
 
   // Front Arm(s) — FIXED clap, sit_sort, panic, cheer, sad!
-  if (pose === "clap") {
+  if (pose === "custom_arms") {
+    // Foreground custom articulated arms drawn over kitchen stations/tools by scene prop layer
+  } else if (pose === "clap") {
     // 2 hands pressed TOGETHER right in front of chest + cheerful clap sparks!
     const cl = Math.abs(Math.sin(time * 12)) * 3.5;
     drawBentArm(ctx, -16, -93, -24, -74, -4.5 - cl, -77, BA_AO_BA_BA, true);
@@ -1108,9 +1132,36 @@ export function drawGrandmother(ctx, x, footY, time, opts = {}) {
   } else if (pose === "sad") {
     drawBentArm(ctx, -16, -93, -30, -110, -19, -128, BA_AO_BA_BA, true);
     drawBentArm(ctx, 16, -93, 30, -110, 19, -128, BA_AO_BA_BA, true);
+  } else if (pose === "slump") {
+    // Distinct dejected slumped-shoulder posture (arms drooping low & inward — never repeats head-clutch!)
+    const sigh = Math.sin(time * 3.0 + 0.6) * 1.5;
+    drawBentArm(ctx, -16, -91 + sigh, -22, -72 + sigh, -12, -55 + sigh, BA_AO_BA_BA, true);
+    drawBentArm(ctx, 16, -91 + sigh, 22, -72 + sigh, 12, -55 + sigh, BA_AO_BA_BA, true);
   } else if (pose === "point_left") {
     drawSwingArm(ctx, -17, -93, 1.45, BA_AO_BA_BA, true);
     drawSwingArm(ctx, 17, -93, -0.18, BA_AO_BA_BA, true);
+  } else if (pose === "point_right") {
+    drawSwingArm(ctx, -17, -93, 0.18, BA_AO_BA_BA, true);
+    drawSwingArm(ctx, 17, -93, -1.45, BA_AO_BA_BA, true);
+  } else if (pose === "hold_tool") {
+    // Forward gripping hand locked to `getBaHandPos(ba)` (`+34*facing, -80`) for attaching any episode prop!
+    drawBentArm(ctx, -16, -93, -22, -74, -14, -60, BA_AO_BA_BA, true);
+    drawBentArm(ctx, 16, -93, 24, -84, 34, -80, BA_AO_BA_BA, true);
+  } else if (pose === "toss") {
+    // Rhythmic forward tossing arm motion synced to veggies/greens flying into trough!
+    const sw = Math.sin(time * 7.2);
+    drawBentArm(ctx, -16, -93, -24, -76, -14, -62, BA_AO_BA_BA, true);
+    drawBentArm(ctx, 16, -93, 24 + sw * 10, -88 - sw * 12, 34 + sw * 16, -102 - sw * 20, BA_AO_BA_BA, true);
+  } else if (pose === "hold_nose") {
+    // Disgusted nose-pinch with one hand & waving stink away with the other!
+    const wave = Math.sin(time * 12) * 9;
+    drawBentArm(ctx, -16, -93, -32, -104, -34 + wave, -121, BA_AO_BA_BA, true);
+    drawBentArm(ctx, 16, -93, 24, -108, 6, -122, BA_AO_BA_BA, true);
+  } else if (pose === "think") {
+    // Curious hand-on-chin / head-scratching pondering pose ("?" gag!)
+    const scr = Math.sin(time * 9) * 2.5;
+    drawBentArm(ctx, -16, -93, -24, -72, -10, -68, BA_AO_BA_BA, true);
+    drawBentArm(ctx, 16, -93, 34, -114, 18 + scr, -138, BA_AO_BA_BA, true);
   } else if (pose === "sort") {
     const pick = Math.sin(time * 7) * 2.5;
     drawBentArm(ctx, -14, -92, -6, -73, 10, -64 + pick, BA_AO_BA_BA, true);

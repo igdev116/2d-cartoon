@@ -18,12 +18,12 @@ function parseProjectArg(argv) {
 
 const project = parseProjectArg(process.argv);
 const projDir = path.join(ROOT, project);
-const outDir = path.join(projDir, "output");
-fs.mkdirSync(outDir, { recursive: true });
 
 const timestamps = JSON.parse(fs.readFileSync(path.join(projDir, "data/timestamps.json"), "utf8"));
-const audioPath = path.join(outDir, "final_audio.wav");
-const outVideo = path.join(outDir, "final_video.mp4");
+const buildAudio = path.join(projDir, "build/final_audio.wav");
+const legacyAudio = path.join(projDir, "output/final_audio.wav");
+const audioPath = fs.existsSync(buildAudio) ? buildAudio : legacyAudio;
+const outVideo = path.join(projDir, "final_video.mp4");
 
 if (!fs.existsSync(audioPath)) {
   throw new Error(

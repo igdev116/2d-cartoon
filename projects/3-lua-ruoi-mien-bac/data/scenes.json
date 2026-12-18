@@ -1,0 +1,74 @@
+[
+  {
+    "sceneKey": "hook_plow",
+    "text": "Gặt xong vụ lúa, ông vác cày làm vụ hai, bà chặn ngay đầu bờ!"
+  },
+  {
+    "sceneKey": "hook_ruoi",
+    "text": "Ở ven sông miền Bắc, muốn hốt bạc từ rươi, cả năm chỉ cấy một vụ."
+  },
+  {
+    "sceneKey": "setup_cutaway",
+    "text": "Bên trên là đồng lúa xanh mướt, nhưng dưới lớp bùn sâu mới là kho báu."
+  },
+  {
+    "sceneKey": "setup_burrows",
+    "text": "Đàn rươi cùng tụi cáy đang ngủ yên trong từng hang phù sa mát rượi."
+  },
+  {
+    "sceneKey": "mech_shade",
+    "text": "Mùa hè nắng gắt, tán lúa che rợp giữ mát chân ruộng cho rươi."
+  },
+  {
+    "sceneKey": "mech_aerate",
+    "text": "Ngược lại, rươi với cáy đào hang xới đất, thải mùn nuôi cây lúa."
+  },
+  {
+    "sceneKey": "mech_rice",
+    "text": "Nhờ thế gạo bãi rươi thơm dẻo, sạch bong chẳng cần phân hóa học."
+  },
+  {
+    "sceneKey": "mech_stubble",
+    "text": "Gặt xong, ông bà giữ gốc rạ mục, dẫn nước triều sông lợ dưỡng bùn."
+  },
+  {
+    "sceneKey": "mech_calendar",
+    "text": "Đúng cữ tháng chín đôi mươi, tháng mười mùng năm, gió heo may thổi về."
+  },
+  {
+    "sceneKey": "mech_emerge",
+    "text": "Nước triều dềnh rồi rút, đàn rươi đỏ rươi xanh ngoi kín mặt ruộng!"
+  },
+  {
+    "sceneKey": "mech_harvest",
+    "text": "Ông mở cống giăng lưới, rươi đầy rổ, bán bốn năm trăm nghìn một cân."
+  },
+  {
+    "sceneKey": "twist_strict",
+    "text": "Nhưng rươi là thanh tra khó tính nhất đồng, làm ẩu là mất trắng ngay!"
+  },
+  {
+    "sceneKey": "twist_chemical",
+    "text": "Ai lén phun thuốc sâu hay phân hóa học là rươi chết sạch nhiều năm."
+  },
+  {
+    "sceneKey": "twist_sun",
+    "text": "Đêm rươi nổi, ông ngủ quên tới sáng, nắng lên gắt mới vội chạy ra."
+  },
+  {
+    "sceneKey": "twist_dive",
+    "text": "Gặp nắng, rươi lặn sạch xuống bùn, ông vớt vội còn làm vỡ bụng nát bét!"
+  },
+  {
+    "sceneKey": "twist_reaction",
+    "text": "Bà lắc đầu, lộc trời phải chiều con nước, vội là hỏng ăn."
+  },
+  {
+    "sceneKey": "outro_cycle",
+    "text": "Lúa che mát đất, rạ nuôi rươi, rươi xới bùn, bùn trả gạo thơm."
+  },
+  {
+    "sceneKey": "outro_loop",
+    "text": "Bởi vậy cứ mỗi năm, hễ mà..."
+  }
+]

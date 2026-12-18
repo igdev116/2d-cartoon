@@ -49,7 +49,7 @@ curl -fL "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-large-v
 Bỏ file giọng đọc vào `projects/{N}/input/voice.mp3`, sau đó chạy theo pipeline:
 
 ```bash
-# 1. Cắt khoảng lặng > 0.18s + chạy Whisper CPU -> projects/{N}/data/timestamps.json
+# 1. Chuyển voice 48kHz (giữ 100% nhịp gốc tự nhiên) + chạy Whisper CPU -> projects/{N}/data/timestamps.json
 node scripts/build_timestamps.mjs --project projects/{N}
 
 # 2. Kiểm lỗi tĩnh 0-token (timestamps, subtitle, camera hard-cut, imports, SFX)

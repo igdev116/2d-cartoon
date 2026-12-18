@@ -1,0 +1,82 @@
+[
+  {
+    "sceneKey": "hook_pluck_leaves",
+    "text": "Muốn mai nở đúng sáng mùng một, ông bà mình phải lặt sạch lá trước Tết chừng nửa tháng."
+  },
+  {
+    "sceneKey": "forest_dry_season",
+    "text": "Mai ngoài rừng cũng tự rụng lá mùa khô rồi mới nở, nhưng trời đâu có canh Tết."
+  },
+  {
+    "sceneKey": "bud_in_axil",
+    "text": "Sang tháng Chạp, nụ mai đã núp sẵn ở nách lá, nhỏ cỡ hạt tiêu bọc trong lớp vỏ trấu."
+  },
+  {
+    "sceneKey": "sap_feeds_leaves",
+    "text": "Còn lá thì nước với chất bổ từ rễ chạy lên nuôi lá, nụ cứ ngủ hoài."
+  },
+  {
+    "sceneKey": "check_calendar",
+    "text": "Nên ông canh lịch, năm thường thì lặt cỡ rằm tháng Chạp."
+  },
+  {
+    "sceneKey": "stop_watering",
+    "text": "Trước đó ông ngưng tưới một hai bữa cho lá héo bớt, lặt cho dễ."
+  },
+  {
+    "sceneKey": "pluck_carefully",
+    "text": "Bà giữ cành, giật ngược từng cuống lá, không tuốt cả nắm, gãy nụ là mất hoa."
+  },
+  {
+    "sceneKey": "water_heavily_sap",
+    "text": "Lặt xong, ông tưới đẫm lại, hết lá giành chất bổ dồn hết vô nụ."
+  },
+  {
+    "sceneKey": "green_silk_husk",
+    "text": "Nụ phình ra, bung lớp vỏ trấu, lòi ra lớp vỏ lụa màu xanh."
+  },
+  {
+    "sceneKey": "seven_days_bloom",
+    "text": "Bung vỏ lụa rồi thì chừng bảy ngày là hoa nở."
+  },
+  {
+    "sceneKey": "hot_early_bloom",
+    "text": "Nhưng ông trời quyết nhiều lắm, nắng nóng thì nụ chạy nhanh, nở bung trước Tết."
+  },
+  {
+    "sceneKey": "cold_rain_late",
+    "text": "Mưa lạnh kéo dài thì nụ đứng yên, qua Tết rồi mới chịu nở."
+  },
+  {
+    "sceneKey": "adjust_weather",
+    "text": "Nên năm nào nóng ông lặt trễ vài bữa, năm nào lạnh ông lặt sớm hơn."
+  },
+  {
+    "sceneKey": "big_bud_day20",
+    "text": "Ông còn nhìn nụ mà tính, nụ đã to sẵn thì lùi tới hai mươi tháng Chạp mới lặt."
+  },
+  {
+    "sceneKey": "multi_petal_early",
+    "text": "Mai nhiều cánh nở chậm, phải lặt sớm hơn mai năm cánh chừng một tuần."
+  },
+  {
+    "sceneKey": "tet_morning_gold",
+    "text": "Sáng mùng một, cả cây vàng rực mà không còn cái lá nào."
+  },
+  {
+    "sceneKey": "post_tet_prune",
+    "text": "Qua Tết, ông cắt bỏ hoa tàn, tỉa cành, bón phân cho cây ra lá lại."
+  },
+  {
+    "sceneKey": "new_leaves_cycle",
+    "text": "Lá mới nuôi cây suốt năm, tới tháng Chạp lại có nụ mới núp ở nách lá."
+  },
+  {
+    "sceneKey": "summary_rule",
+    "text": "Lá nuôi cây cả năm, lặt lá để dồn sức cho nụ, còn ngày lặt thì phải nhìn trời."
+  },
+  {
+    "sceneKey": "loop_calendar",
+    "text": "Nên năm nào ông bà mình cũng ngồi canh lịch, chờ tới ngày lặt lá."
+  }
+]

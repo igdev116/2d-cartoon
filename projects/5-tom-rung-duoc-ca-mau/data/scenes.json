@@ -1,0 +1,78 @@
+[
+  {
+    "sceneKey": "hook_paradox",
+    "text": "Ở Cà Mau, muốn nhiều tôm, ông bà mình lại đi trồng rừng."
+  },
+  {
+    "sceneKey": "past_chop",
+    "text": "Hồi trước người ta chặt trắng rừng đước, đào vuông, xả nước biển vô nuôi tôm."
+  },
+  {
+    "sceneKey": "past_hot",
+    "text": "Mấy vụ đầu trúng, rồi nắng dọi thẳng xuống vuông, nước nóng, tôm thưa dần, vụ sau thu bù vụ trước."
+  },
+  {
+    "sceneKey": "past_erosion",
+    "text": "Không còn rễ giữ, sóng biển gặm vô bờ, mỗi năm mất thêm một khúc đất."
+  },
+  {
+    "sceneKey": "restore_plant",
+    "text": "Vậy thì ông đắp líp giữa vuông, cắm lại từng trái đước."
+  },
+  {
+    "sceneKey": "mech_roots",
+    "text": "Đước lớn thả rễ như chân nhện cắm xuống bùn, bờ đứng lại, phù sa bám lại."
+  },
+  {
+    "sceneKey": "mech_shade",
+    "text": "Tán rừng che nắng, mặt nước dịu xuống, tôm có chỗ trốn."
+  },
+  {
+    "sceneKey": "mech_12tons",
+    "text": "Mỗi năm, một mẫu đước rụng chừng mười hai tấn lá khô."
+  },
+  {
+    "sceneKey": "mech_bakhia",
+    "text": "Lá rơi xuống mương, ba khía bò ra, cắn lá vàng thành vụn."
+  },
+  {
+    "sceneKey": "mech_foodchain",
+    "text": "Vụn lá mục ra, vi khuẩn bám đầy, con li ti ăn mùn, tôm ăn con li ti."
+  },
+  {
+    "sceneKey": "mech_high_tide",
+    "text": "Con nước lớn, ông mở cống, nước biển chở tôm con, cua con vô theo."
+  },
+  {
+    "sceneKey": "mech_low_tide",
+    "text": "Nước ròng, ông đặt lờ ngay miệng cống, tôm lớn theo nước ra, chui vô lờ."
+  },
+  {
+    "sceneKey": "mech_cockles",
+    "text": "Bà thả thêm cua dưới gốc đước, rải sò huyết dưới đáy mương."
+  },
+  {
+    "sceneKey": "balance_hypoxia",
+    "text": "Nhưng lá nhiều quá, mục dưới đáy hút hết ô xy, tôm ngộp nổi đầu."
+  },
+  {
+    "sceneKey": "balance_ratio",
+    "text": "Nên rừng phải vừa đủ, hơn nửa là rừng, còn lại là mương."
+  },
+  {
+    "sceneKey": "value_export",
+    "text": "Không cho ăn, không xài thuốc, tôm rừng được chứng nhận sinh thái đem đi bán nước ngoài."
+  },
+  {
+    "sceneKey": "value_storm",
+    "text": "Bão vô, rừng đỡ sóng trước, bờ vuông còn nguyên."
+  },
+  {
+    "sceneKey": "ending_night",
+    "text": "Tối ông ngồi cầu khỉ, nghe ba khía kêu lách cách dưới rễ."
+  },
+  {
+    "sceneKey": "ending_proverb",
+    "text": "Lá nuôi tôm, rễ giữ đất, đất nuôi người. Nên ai hỏi bí quyết nuôi tôm, ông chỉ tay vô rừng."
+  }
+]

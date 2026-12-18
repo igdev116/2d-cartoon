@@ -8,7 +8,7 @@
       "title": "Xổ vuông miền Tây: mở cái cống, tôm cua tự chui vô lưới",
       "topic": "Vuông tôm rừng đước & con nước rằm/ba mươi",
       "status": "done",
-      "path": "projects/1"
+      "path": "projects/1-xo-vuong-mien-tay"
     },
     {
       "id": 2,
@@ -16,7 +16,71 @@
       "title": "Vườn cam miền Tây: muốn sạch sâu, ông bà lại rước kiến vàng",
       "topic": "Nuôi kiến vàng thiên địch & bắc cầu dây giữ vườn cam miền Tây",
       "status": "done",
-      "path": "projects/2"
+      "path": "projects/2-kien-vang-giu-vuon-cam"
+    },
+    {
+      "id": 3,
+      "slug": "lua-ruoi-mien-bac",
+      "title": "Ruộng lúa rươi miền Bắc: muốn hốt bạc, cả năm chỉ cấy một vụ",
+      "topic": "Mô hình lúa – rươi hữu cơ ven sông nước lợ miền Bắc (Tứ Kỳ, Hải Phòng)",
+      "status": "done",
+      "path": "projects/3-lua-ruoi-mien-bac"
+    },
+    {
+      "id": 4,
+      "slug": "ho-tieu-tru-song-tay-nguyen",
+      "title": "Ở Tây Nguyên, muốn vườn tiêu bền hai chục năm, ông bà lại đi trồng cây rừng",
+      "topic": "Trồng hồ tiêu leo trụ sống cây muồng đen & giữ thảm cỏ đất đỏ Tây Nguyên",
+      "status": "done",
+      "path": "projects/4-ho-tieu-tru-song-tay-nguyen"
+    },
+    {
+      "id": 5,
+      "slug": "tom-rung-duoc-ca-mau",
+      "title": "Mười hai tấn lá rụng mỗi năm, thành tôm hết!",
+      "topic": "Trồng rừng đước nuôi tôm sinh thái Cà Mau (remake nâng cấp ex1.mp4)",
+      "status": "done",
+      "path": "projects/5-tom-rung-duoc-ca-mau"
+    },
+    {
+      "id": 6,
+      "slug": "vuon-ao-chuong-vac",
+      "title": "Vườn – ao – chuồng chạy thế nào? Bắt đầu từ một cái hố",
+      "topic": "Mô hình tuần hoàn Vườn – Ao – Chuồng (VAC) & hầm biogas dân gian miền Bắc (remake nâng cấp ex2.mp4)",
+      "status": "done",
+      "path": "projects/6-vuon-ao-chuong-vac"
+    },
+    {
+      "id": 7,
+      "slug": "toi-ly-son-cat-san-ho",
+      "title": "Tỏi Lý Sơn: muốn củ ngon, ông bà gánh cát biển đổ lên ruộng",
+      "topic": "Trồng tỏi Lý Sơn hai tầng đất đỏ núi lửa & cát trắng san hô, rửa mặn, tái sử dụng cát và bí mật tỏi cô đơn (Quảng Ngãi)",
+      "status": "done",
+      "path": "projects/7-toi-ly-son-cat-san-ho"
+    },
+    {
+      "id": 8,
+      "slug": "nghe-dau-phu-con-heo",
+      "title": "Làm đậu phụ mà lời lại nằm ở con heo? Chuyện thật ở quê mình!",
+      "topic": "Làng nghề đậu phụ tuần hoàn: bã đậu nấu cám nuôi heo, phân heo xuống hầm biogas ra lửa xanh nấu lại nồi đậu (remake nâng cấp ex3.mp4)",
+      "status": "done",
+      "path": "projects/8-nghe-dau-phu-con-heo"
+    },
+    {
+      "id": 9,
+      "slug": "lat-la-mai-mung-mot-tet",
+      "title": "Muốn mai nở đúng sáng mùng một, sao ông bà lại lặt sạch hết lá trước Tết?",
+      "topic": "Nghệ thuật lặt lá mai vàng nở đúng sáng mùng 1 Tết: cơ chế nhựa rễ, vỏ trấu → vỏ lụa xanh, canh nắng/mưa lạnh và chăm cây sau Tết (remake nâng cấp ex4.mp4)",
+      "status": "done",
+      "path": "projects/9-lat-la-mai-mung-mot-tet"
+    },
+    {
+      "id": 10,
+      "slug": "noi-banh-chung-dem-ba-muoi",
+      "title": "Bánh chưng luộc suốt mười tiếng mà sao không nát, mở lá ra lại xanh rì, để cả tuần không thiu?",
+      "topic": "Khoa học dân gian nồi bánh chưng đêm 30 Tết: diệp lục lá dong nhuộm xanh tự nhiên, mỡ tan giữ mềm, buộc lạt vừa tay, châm nước sôi chống lại gạo và ép tảng đá kiệt nước",
+      "status": "done",
+      "path": "projects/10-noi-banh-chung-dem-ba-muoi"
     }
   ],
   "existing_topics": [

@@ -64,7 +64,7 @@ def main() -> None:
         default="projects/1",
         help="Path to episode project directory (default: projects/1)",
     )
-    parser.add_argument("--mux", action="store_true", help="Mux final_audio.wav into <project>/output/final_video.mp4")
+    parser.add_argument("--mux", action="store_true", help="Mux build/final_audio.wav into <project>/final_video.mp4")
     args = parser.parse_args()
 
     paths = resolve_project_paths(Path(args.project))

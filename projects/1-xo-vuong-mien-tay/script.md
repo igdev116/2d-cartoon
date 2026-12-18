@@ -1,8 +1,3 @@
-# Tập 1 — Xổ vuông miền Tây: mở cái cống, tôm cua tự chui vô lưới
-
-## 1. Script Lời Thoại (~68s — 258 từ)
-
-```text
 Một tháng hai đợt, ông chỉ mở cái cống là tôm cua tự chui vô lưới.
 Cái ao này gọi là vuông.
 Giữa vuông có đước, bên kia bờ là sông, thông nhau đúng một cái cống.
@@ -23,24 +18,3 @@ Vì tôm lớn lên là muốn ra biển, thấy nước chảy thì đi, ai dè
 Có người chặt sạch đước cho rộng, hết lá, hết bóng mát, tôm ốm nhom lại phải trồng lại.
 Rừng lo đồ ăn, sông lo chở nước, trăng lo con nước.
 Còn ông lo gì?
-```
-
----
-
-## 2. Gói Đăng Bài (`#OngBaMinh`)
-
-**Tiêu đề:**
-Xổ vuông miền Tây: mở cái cống, tôm cua tự chui vô lưới
-
-**Mô tả ngắn:**
-Nước lớn thì mở cống cho tôm con, cua con theo vô vuông. Lá đước rụng xuống nuôi chúng lớn. Tới rằm với ba mươi, nước ròng sát đáy sông, ông giăng lưới ở miệng cống rồi kéo ván lên. Phần còn lại để con nước lo.
-
-**Câu hỏi tương tác:**
-Quê bạn có ai làm vuông không? Đêm xổ vuông trúng nhất được bao nhiêu?
-
-**Disclaimer & Nguồn:**
-Chuyện trong video là vuông nuôi tự nhiên dưới rừng đước, không phải ao nuôi công nghiệp. Ngày nay nhiều nhà phải thả thêm tôm giống, cua giống. Cái lưới ở miệng cống, dân địa phương gọi là lú hoặc đụt. Thu nhập mỗi con nước tuỳ vuông lớn nhỏ và tuỳ lúc trúng hay thất.
-Nguồn: Báo Cà Mau (Về Đất Mũi xổ vuông, đổ đụt; Nhớ đất mặn); Dân Việt, 2024; VnExpress International; Nông nghiệp và Môi trường.
-
-**Hashtag:**
-`#OngBaMinh #XoVuong #CaMau #MienTay #OngBa`

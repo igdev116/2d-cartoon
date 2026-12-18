@@ -189,8 +189,10 @@ def rope_creak(duration: float = 1.5, sr: int = SAMPLE_RATE) -> np.ndarray:
     t = np.linspace(0.0, duration, n, dtype=np.float32)
     mono = np.zeros(n, dtype=np.float32)
     for offset, f0 in [(0.05, 190.0), (0.55, 225.0), (1.02, 260.0)]:
-        ks = _karplus_strong(f0, 0.38, 0.985, rng, sr=sr)
         idx = int(offset * sr)
+        if idx >= n:
+            continue
+        ks = _karplus_strong(f0, 0.38, 0.985, rng, sr=sr)
         end = min(n, idx + ks.shape[0])
         mono[idx:end] += ks[: end - idx] * 0.7
     rub = _bandpass(_pink_noise(n, rng), 320.0, 950.0, sr=sr) * (0.25 + 0.25 * np.sin(2.0 * np.pi * 2.8 * t))

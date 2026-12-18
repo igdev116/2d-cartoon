@@ -8,19 +8,30 @@ const FPS = 30;
 function parseArgs(argv) {
   let project = "projects/1";
   let skipWhisper = false;
+  let tailSec = 0.0;
   for (let i = 2; i < argv.length; i++) {
     if (argv[i] === "--project" && argv[i + 1]) {
       project = argv[++i];
     } else if (argv[i] === "--skip-whisper") {
       skipWhisper = true;
+    } else if (argv[i] === "--tail" && argv[i + 1]) {
+      tailSec = Math.max(0, parseFloat(argv[++i]) || 0);
     }
   }
-  return { project: project.replace(/^\/+|\/+$/g, ""), skipWhisper };
+  return { project: project.replace(/^\/+|\/+$/g, ""), skipWhisper, tailSec };
 }
 
-const { project, skipWhisper } = parseArgs(process.argv);
+const { project, skipWhisper, tailSec } = parseArgs(process.argv);
 const projDir = path.join(ROOT, project);
-const voiceInput = path.join(projDir, "input/voice.mp3");
+const rootVoice = path.join(projDir, "voice.mp3");
+const legacyVoice = path.join(projDir, "input/voice.mp3");
+let voiceInput = legacyVoice;
+if (fs.existsSync(rootVoice)) {
+  voiceInput = rootVoice;
+} else if (fs.existsSync(projDir)) {
+  const rootMp3 = fs.readdirSync(projDir).filter((f) => f.toLowerCase().endsWith(".mp3")).sort()[0];
+  if (rootMp3) voiceInput = path.join(projDir, rootMp3);
+}
 const buildDir = path.join(projDir, "build");
 const dataDir = path.join(projDir, "data");
 fs.mkdirSync(buildDir, { recursive: true });
@@ -37,12 +48,12 @@ if (!fs.existsSync(voiceInput)) {
   throw new Error(`Missing voice input: ${voiceInput}`);
 }
 
-// 1. Tighten silence gaps > 0.18s and append 0.7s breathing tail -> 48kHz mono + 16kHz mono
+// 1. Preserve 100% natural pauses & pacing from voice.mp3 (NO silence stripping!) -> 48kHz mono + 16kHz mono
 if (!skipWhisper || !fs.existsSync(voiceTight)) {
+  const afFlag = tailSec > 0 ? `-af "apad=pad_dur=${tailSec}" ` : "";
   execSync(
     `ffmpeg -hide_banner -loglevel error -y -i "${voiceInput}" ` +
-      `-af "silenceremove=stop_periods=-1:stop_duration=0.18:stop_threshold=-38dB,apad=pad_dur=0.7" ` +
-      `-ar 48000 -ac 1 -c:a pcm_s16le "${voiceTight}"`
+      `${afFlag}-ar 48000 -ac 1 -c:a pcm_s16le "${voiceTight}"`
   );
   execSync(
     `ffmpeg -hide_banner -loglevel error -y -i "${voiceTight}" -ar 16000 -ac 1 -c:a pcm_s16le "${voice16k}"`

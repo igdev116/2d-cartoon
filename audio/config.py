@@ -21,19 +21,26 @@ FINAL_VIDEO_PATH = Path("projects/1/output/final_video.mp4")
 
 
 def resolve_project_paths(project_dir: Path) -> dict[str, Path]:
-    """Return isolated I/O paths for a given episode folder (e.g. projects/2)."""
+    """Return isolated I/O paths for a given episode folder (e.g. projects/10-noi-banh-chung-dem-ba-muoi)."""
     p = project_dir.resolve()
+    root_voice = p / "voice.mp3"
+    legacy_voice = p / "input" / "voice.mp3"
+    if root_voice.is_file():
+        voice_input = root_voice
+    else:
+        root_mp3s = sorted(p.glob("*.mp3"))
+        voice_input = root_mp3s[0] if root_mp3s else legacy_voice
     return {
         "root": p,
-        "voice_input": p / "input" / "voice.mp3",
+        "voice_input": voice_input,
         "voice_tight": p / "build" / "voice_tight.wav",
         "timestamps": p / "data" / "timestamps.json",
         "cue_sheet": p / "audio" / "cue_sheet.py",
         "bgm_mid": p / "build" / "bgm_raw.mid",
         "bgm_raw": p / "build" / "bgm_raw.wav",
-        "preview_out": p / "output" / "audio_preview.wav",
-        "final_audio": p / "output" / "final_audio.wav",
-        "final_video": p / "output" / "final_video.mp4",
+        "preview_out": p / "build" / "audio_preview.wav",
+        "final_audio": p / "build" / "final_audio.wav",
+        "final_video": p / "final_video.mp4",
     }
 
 # General MIDI Program Numbers (0-indexed for pretty_midi)

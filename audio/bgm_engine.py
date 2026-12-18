@@ -44,6 +44,14 @@ PROGRESSION_PAIRS = [
     (CHORD_PROG_C, CHORD_PROG_D),
 ]
 
+# Tense / crisis relative-minor progression (used only inside optional `mood_segments` with mood="tense_minor")
+CHORD_PROG_MINOR = [
+    (45, [57, 60, 64]),  # vi  (Am)
+    (41, [57, 60, 65]),  # IV  (F)
+    (38, [57, 62, 65]),  # ii  (Dm)
+    (40, [59, 62, 64]),  # iii/v suspense
+]
+
 # Semitone offsets from C Major (triads kept in warm mid-register; bass folded into C2..B2)
 KEY_OFFSETS: dict[str, int] = {
     "C": 0,
@@ -84,6 +92,7 @@ DEFAULT_BGM_CONFIG: dict[str, Any] = {
     "mood": "playful_folk",
     "seed": 1,
     "sections": None,
+    "mood_segments": None,
 }
 
 
@@ -98,7 +107,20 @@ def resolve_bgm_config(bgm_config: dict[str, Any] | None = None) -> dict[str, An
     mood = str(cfg.get("mood", "playful_folk"))
     cfg["mood"] = mood if mood in MOOD_INSTRUMENTS else "playful_folk"
     cfg["seed"] = max(1, int(cfg.get("seed", 1)))
+    raw_ms = cfg.get("mood_segments")
+    cfg["mood_segments"] = list(raw_ms) if isinstance(raw_ms, (list, tuple)) and raw_ms else None
     return cfg
+
+
+def _get_mood_segment(bar_t: float, mood_segments: list[dict[str, Any]] | None) -> str | None:
+    if not mood_segments:
+        return None
+    for seg in mood_segments:
+        s = float(seg.get("start", 0.0))
+        e = float(seg.get("end", 1e9))
+        if s <= bar_t < e:
+            return str(seg.get("mood", "bright"))
+    return None
 
 
 def generate_bgm_midi(
@@ -109,8 +131,9 @@ def generate_bgm_midi(
     mood: str = "playful_folk",
     seed: int = 1,
     sections: list[float] | tuple[float, ...] | None = None,
+    mood_segments: list[dict[str, Any]] | None = None,
 ) -> Path:
-    """Create a multi-instrument playful 4/4 MIDI with per-episode key/mood/seed & ending sting."""
+    """Create a multi-instrument playful 4/4 MIDI with per-episode key/mood/seed, optional mood_segments & ending sting."""
     pm = pretty_midi.PrettyMIDI(initial_tempo=bpm)
     beat = 60.0 / bpm
     bar_dur = 4.0 * beat
@@ -125,7 +148,7 @@ def generate_bgm_midi(
     if sections and len(sections) >= 4:
         s_hook, s_mid1, s_mid2, s_payoff = (float(sections[0]), float(sections[1]), float(sections[2]), float(sections[3]))
     else:
-        s_hook = min(4.0, duration * 0.08)
+        s_hook = min(3.6, duration * 0.08)
         s_mid1 = duration * 0.35
         s_mid2 = duration * 0.63
         s_payoff = duration * 0.80
@@ -145,21 +168,28 @@ def generate_bgm_midi(
         if bar_t >= sting_start - 0.15:
             break
 
-        prog = prog_a if (bar_idx // 4) % 2 == 0 else prog_b
-        base_root, base_triad = prog[bar_idx % 4]
+        # Section-aware arrangement (non-repetitive, airy hook in first 3-4s)
+        is_hook = bar_t < s_hook
+        seg_mood = None if is_hook else _get_mood_segment(bar_t, mood_segments)
+        is_tense = seg_mood == "tense_minor"
+        is_daytime = (s_hook <= bar_t < s_mid1) and not is_tense
+        is_night = (s_mid1 <= bar_t < s_mid2) and not is_tense
+        is_payoff = (s_mid2 <= bar_t < s_payoff) and not is_tense
+        is_ending_bars = bar_t >= max(s_hook, sting_start - 2.0 * bar_dur)
+
+        if is_tense:
+            base_root, base_triad = CHORD_PROG_MINOR[bar_idx % len(CHORD_PROG_MINOR)]
+        else:
+            prog = prog_a if (bar_idx // 4) % 2 == 0 else prog_b
+            base_root, base_triad = prog[bar_idx % 4]
         root = base_root if semi_offset == 0 else 36 + ((base_root - 36 + semi_offset) % 12)
         triad = [p + semi_offset for p in base_triad]
 
-        # Section-aware arrangement (non-repetitive, airy hook)
-        is_hook = bar_t < s_hook
-        is_daytime = s_hook <= bar_t < s_mid1
-        is_night = s_mid1 <= bar_t < s_mid2
-        is_payoff = s_mid2 <= bar_t < s_payoff
-        is_ending_bars = bar_t >= max(s_hook, sting_start - 2.0 * bar_dur)
-
-        # 1. Warm bouncy staccato bassline (simpler in hook; subtle rhythm shift when seed is even)
+        # 1. Warm bouncy staccato bassline (airy in hook; sparse suspenseful pulse in tense_minor)
         if is_hook:
-            bass_pattern = [(0.0, 0, 82), (1.5, 7, 74), (2.5, 0, 78)]
+            bass_pattern = [(0.0, 0, 80), (1.5, 7, 72), (2.5, 0, 76)]
+        elif is_tense:
+            bass_pattern = [(0.0, 0, 82), (2.0, 7, 68), (3.0, 0, 74)]
         elif (bar_idx + seed_idx) % 2 == 0:
             bass_pattern = [(0.0, 0, 86), (1.0, 7, 72), (1.5, 0, 80), (2.5, 7, 74), (3.5, 12, 76)]
         else:
@@ -169,11 +199,11 @@ def generate_bgm_midi(
             t0 = bar_t + beat_off * beat
             if t0 >= sting_start - 0.05:
                 continue
-            t1 = min(t0 + 0.24 * beat, sting_start - 0.02)
+            t1 = min(t0 + (0.34 if is_tense else 0.24) * beat, sting_start - 0.02)
             bass.notes.append(pretty_midi.Note(velocity=vel, pitch=root + semi, start=t0, end=t1))
 
-        # 2. Sparse syncopated Lead voice (2-3 plucks/bar; rests in hook & middle section)
-        if is_daytime or is_payoff or (bar_t >= s_payoff):
+        # 2. Sparse syncopated Lead voice (rests in hook, middle intrigue & tense_minor sections)
+        if not is_tense and (is_daytime or is_payoff or (bar_t >= s_payoff)):
             if seed_idx % 2 == 0:
                 lead_beats = [0.5, 2.5] if bar_idx % 2 == 0 else [1.5, 2.75, 3.5]
             else:
@@ -188,8 +218,18 @@ def generate_bgm_midi(
                     pretty_midi.Note(velocity=vel, pitch=note_pitch, start=t0, end=min(t0 + 0.22 * beat, sting_start))
                 )
 
-        # 3. Gentle Accent voice (middle intrigue / build-up section)
-        if is_night:
+        # 3. Gentle Accent voice (middle intrigue OR sparse minor plucks during tense_minor)
+        if is_tense:
+            for idx, b_off in enumerate((0.5, 2.5)):
+                t0 = bar_t + b_off * beat
+                if t0 >= sting_start - 0.05:
+                    continue
+                pitch = triad[(idx + bar_idx) % len(triad)]
+                vel = int(54 * accent_vel_scale)
+                accent.notes.append(
+                    pretty_midi.Note(velocity=vel, pitch=pitch, start=t0, end=min(t0 + 0.24 * beat, sting_start))
+                )
+        elif is_night:
             if seed_idx % 2 == 0:
                 accent_beats = [1.0, 2.5] if bar_idx % 2 == 0 else [0.5, 2.0, 3.5]
             else:
@@ -204,8 +244,8 @@ def generate_bgm_midi(
                     pretty_midi.Note(velocity=vel, pitch=pitch, start=t0, end=min(t0 + 0.20 * beat, sting_start))
                 )
 
-        # 4. Light off-beat Comping (every 2nd bar in Daytime & Payoff)
-        if (is_daytime or is_payoff) and bar_idx % 2 == 1:
+        # 4. Light off-beat Comping (every 2nd bar in bright Daytime & Payoff; silent in tense_minor)
+        if not is_tense and (is_daytime or is_payoff) and bar_idx % 2 == 1:
             for b_off in (1.5, 3.5):
                 t0 = bar_t + b_off * beat
                 if t0 >= sting_start - 0.05:
@@ -216,7 +256,7 @@ def generate_bgm_midi(
                         pretty_midi.Note(velocity=vel, pitch=p, start=t0, end=min(t0 + 0.18 * beat, sting_start))
                     )
 
-        # 5. Light groove drums (minimal Kick+Hat in hook, drops out in last 2 bars)
+        # 5. Light groove drums (minimal Kick+Hat in hook, muted rim pulse in tense_minor, drops out in last 2 bars)
         if not is_ending_bars:
             for step in range(8):
                 t0 = bar_t + step * 0.5 * beat
@@ -225,9 +265,16 @@ def generate_bgm_midi(
                 t1 = t0 + 0.08
                 if is_hook:
                     if step in (0, 4):
-                        drums.notes.append(pretty_midi.Note(velocity=68, pitch=36, start=t0, end=t1))
+                        drums.notes.append(pretty_midi.Note(velocity=66, pitch=36, start=t0, end=t1))
                     if step in (2, 6):
-                        drums.notes.append(pretty_midi.Note(velocity=44, pitch=42, start=t0, end=t1))
+                        drums.notes.append(pretty_midi.Note(velocity=42, pitch=42, start=t0, end=t1))
+                elif is_tense:
+                    if step in (0, 4):
+                        drums.notes.append(pretty_midi.Note(velocity=64, pitch=36, start=t0, end=t1))
+                    if step == 6:
+                        drums.notes.append(pretty_midi.Note(velocity=52, pitch=37, start=t0, end=t1))
+                    elif step in (2, 4):
+                        drums.notes.append(pretty_midi.Note(velocity=38, pitch=42, start=t0, end=t1))
                 else:
                     if step in (0, 3, 4):
                         drums.notes.append(pretty_midi.Note(velocity=74 if step == 0 else 62, pitch=36, start=t0, end=t1))
@@ -338,6 +385,7 @@ def build_bgm_track(
         mood=cfg["mood"],
         seed=cfg["seed"],
         sections=cfg.get("sections"),
+        mood_segments=cfg.get("mood_segments"),
     )
     render_midi_to_wav(mid_out, wav_out, sf2_path, sample_rate=sr, gain=0.75)
 

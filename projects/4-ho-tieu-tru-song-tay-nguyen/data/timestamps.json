@@ -1,0 +1,4353 @@
+{
+  "fps": 30,
+  "duration": 67.869,
+  "totalFrames": 2036,
+  "segments": [
+    {
+      "id": 0,
+      "sceneKey": "hook_paradox",
+      "text": "Ở Tây Nguyên, muốn vườn tiêu bền hai chục năm, ông bà lại đi trồng cây rừng.",
+      "start": 0,
+      "end": 4.07,
+      "startFrame": 0,
+      "endFrame": 122,
+      "words": [
+        {
+          "word": "Ở",
+          "start": 0.07,
+          "end": 0.13,
+          "startFrame": 2,
+          "endFrame": 4,
+          "sceneId": 0
+        },
+        {
+          "word": "Tây",
+          "start": 0.13,
+          "end": 0.31,
+          "startFrame": 4,
+          "endFrame": 9,
+          "sceneId": 0
+        },
+        {
+          "word": "Nguyên,",
+          "start": 0.31,
+          "end": 0.68,
+          "startFrame": 9,
+          "endFrame": 20,
+          "sceneId": 0
+        },
+        {
+          "word": "muốn",
+          "start": 0.89,
+          "end": 1,
+          "startFrame": 27,
+          "endFrame": 30,
+          "sceneId": 0
+        },
+        {
+          "word": "vườn",
+          "start": 1,
+          "end": 1.32,
+          "startFrame": 30,
+          "endFrame": 40,
+          "sceneId": 0
+        },
+        {
+          "word": "tiêu",
+          "start": 1.34,
+          "end": 1.55,
+          "startFrame": 40,
+          "endFrame": 47,
+          "sceneId": 0
+        },
+        {
+          "word": "bền",
+          "start": 1.55,
+          "end": 1.74,
+          "startFrame": 47,
+          "endFrame": 52,
+          "sceneId": 0
+        },
+        {
+          "word": "hai",
+          "start": 1.79,
+          "end": 2.06,
+          "startFrame": 54,
+          "endFrame": 62,
+          "sceneId": 0
+        },
+        {
+          "word": "chục",
+          "start": 2.06,
+          "end": 2.4,
+          "startFrame": 62,
+          "endFrame": 72,
+          "sceneId": 0
+        },
+        {
+          "word": "năm,",
+          "start": 2.6,
+          "end": 2.65,
+          "startFrame": 78,
+          "endFrame": 80,
+          "sceneId": 0
+        },
+        {
+          "word": "ông",
+          "start": 2.63,
+          "end": 2.76,
+          "startFrame": 79,
+          "endFrame": 83,
+          "sceneId": 0
+        },
+        {
+          "word": "bà",
+          "start": 2.76,
+          "end": 2.98,
+          "startFrame": 83,
+          "endFrame": 89,
+          "sceneId": 0
+        },
+        {
+          "word": "lại",
+          "start": 2.98,
+          "end": 3.1,
+          "startFrame": 89,
+          "endFrame": 93,
+          "sceneId": 0
+        },
+        {
+          "word": "đi",
+          "start": 3.11,
+          "end": 3.42,
+          "startFrame": 93,
+          "endFrame": 103,
+          "sceneId": 0
+        },
+        {
+          "word": "trồng",
+          "start": 3.42,
+          "end": 3.59,
+          "startFrame": 103,
+          "endFrame": 108,
+          "sceneId": 0
+        },
+        {
+          "word": "cây",
+          "start": 3.59,
+          "end": 3.89,
+          "startFrame": 108,
+          "endFrame": 117,
+          "sceneId": 0
+        },
+        {
+          "word": "rừng.",
+          "start": 3.94,
+          "end": 4.07,
+          "startFrame": 118,
+          "endFrame": 122,
+          "sceneId": 0
+        }
+      ],
+      "renderEndFrame": 124
+    },
+    {
+      "id": 1,
+      "sceneKey": "past_concrete",
+      "text": "Hồi trước người ta đổ trụ bê tông, phun sạch cỏ trơ đất đỏ.",
+      "start": 4.14,
+      "end": 7.73,
+      "startFrame": 124,
+      "endFrame": 232,
+      "words": [
+        {
+          "word": "Hồi",
+          "start": 4.14,
+          "end": 4.54,
+          "startFrame": 124,
+          "endFrame": 136,
+          "sceneId": 1
+        },
+        {
+          "word": "trước",
+          "start": 4.54,
+          "end": 4.89,
+          "startFrame": 136,
+          "endFrame": 147,
+          "sceneId": 1
+        },
+        {
+          "word": "người",
+          "start": 4.89,
+          "end": 4.97,
+          "startFrame": 147,
+          "endFrame": 149,
+          "sceneId": 1
+        },
+        {
+          "word": "ta",
+          "start": 4.97,
+          "end": 5.17,
+          "startFrame": 149,
+          "endFrame": 155,
+          "sceneId": 1
+        },
+        {
+          "word": "đổ",
+          "start": 5.24,
+          "end": 5.39,
+          "startFrame": 157,
+          "endFrame": 162,
+          "sceneId": 1
+        },
+        {
+          "word": "trụ",
+          "start": 5.39,
+          "end": 5.51,
+          "startFrame": 162,
+          "endFrame": 165,
+          "sceneId": 1
+        },
+        {
+          "word": "bê",
+          "start": 5.51,
+          "end": 5.9,
+          "startFrame": 165,
+          "endFrame": 177,
+          "sceneId": 1
+        },
+        {
+          "word": "tông,",
+          "start": 5.9,
+          "end": 6.1,
+          "startFrame": 177,
+          "endFrame": 183,
+          "sceneId": 1
+        },
+        {
+          "word": "phun",
+          "start": 6.1,
+          "end": 6.31,
+          "startFrame": 183,
+          "endFrame": 189,
+          "sceneId": 1
+        },
+        {
+          "word": "sạch",
+          "start": 6.5,
+          "end": 6.7,
+          "startFrame": 195,
+          "endFrame": 201,
+          "sceneId": 1
+        },
+        {
+          "word": "cỏ",
+          "start": 6.7,
+          "end": 6.9,
+          "startFrame": 201,
+          "endFrame": 207,
+          "sceneId": 1
+        },
+        {
+          "word": "trơ",
+          "start": 6.9,
+          "end": 7.16,
+          "startFrame": 207,
+          "endFrame": 215,
+          "sceneId": 1
+        },
+        {
+          "word": "đất",
+          "start": 7.21,
+          "end": 7.48,
+          "startFrame": 216,
+          "endFrame": 224,
+          "sceneId": 1
+        },
+        {
+          "word": "đỏ.",
+          "start": 7.53,
+          "end": 7.73,
+          "startFrame": 226,
+          "endFrame": 232,
+          "sceneId": 1
+        }
+      ],
+      "renderEndFrame": 232
+    },
+    {
+      "id": 2,
+      "sceneKey": "past_collapse",
+      "text": "Mấy vụ đầu sai hạt, rồi nắng nung trụ nóng rát, rễ kiệt dần.",
+      "start": 7.73,
+      "end": 11.26,
+      "startFrame": 232,
+      "endFrame": 338,
+      "words": [
+        {
+          "word": "Mấy",
+          "start": 7.73,
+          "end": 7.93,
+          "startFrame": 232,
+          "endFrame": 238,
+          "sceneId": 2
+        },
+        {
+          "word": "vụ",
+          "start": 7.93,
+          "end": 8.15,
+          "startFrame": 238,
+          "endFrame": 245,
+          "sceneId": 2
+        },
+        {
+          "word": "đầu",
+          "start": 8.37,
+          "end": 8.42,
+          "startFrame": 251,
+          "endFrame": 253,
+          "sceneId": 2
+        },
+        {
+          "word": "sai",
+          "start": 8.39,
+          "end": 8.74,
+          "startFrame": 252,
+          "endFrame": 262,
+          "sceneId": 2
+        },
+        {
+          "word": "hạt,",
+          "start": 8.74,
+          "end": 8.99,
+          "startFrame": 262,
+          "endFrame": 270,
+          "sceneId": 2
+        },
+        {
+          "word": "rồi",
+          "start": 8.99,
+          "end": 9.29,
+          "startFrame": 270,
+          "endFrame": 279,
+          "sceneId": 2
+        },
+        {
+          "word": "nắng",
+          "start": 9.29,
+          "end": 9.48,
+          "startFrame": 279,
+          "endFrame": 284,
+          "sceneId": 2
+        },
+        {
+          "word": "nung",
+          "start": 9.49,
+          "end": 9.84,
+          "startFrame": 285,
+          "endFrame": 295,
+          "sceneId": 2
+        },
+        {
+          "word": "trụ",
+          "start": 9.84,
+          "end": 10.09,
+          "startFrame": 295,
+          "endFrame": 303,
+          "sceneId": 2
+        },
+        {
+          "word": "nóng",
+          "start": 10.09,
+          "end": 10.39,
+          "startFrame": 303,
+          "endFrame": 312,
+          "sceneId": 2
+        },
+        {
+          "word": "rát,",
+          "start": 10.39,
+          "end": 10.58,
+          "startFrame": 312,
+          "endFrame": 317,
+          "sceneId": 2
+        },
+        {
+          "word": "rễ",
+          "start": 10.59,
+          "end": 10.89,
+          "startFrame": 318,
+          "endFrame": 327,
+          "sceneId": 2
+        },
+        {
+          "word": "kiệt",
+          "start": 10.89,
+          "end": 11.26,
+          "startFrame": 327,
+          "endFrame": 338,
+          "sceneId": 2
+        },
+        {
+          "word": "dần.",
+          "start": 10.89,
+          "end": 11.26,
+          "startFrame": 327,
+          "endFrame": 338,
+          "sceneId": 2
+        }
+      ],
+      "renderEndFrame": 339
+    },
+    {
+      "id": 3,
+      "sceneKey": "past_disease",
+      "text": "Mưa dầm úng nước, nấm ăn thối rễ, cả vườn chết rụi sau vài mùa.",
+      "start": 11.31,
+      "end": 15.2,
+      "startFrame": 339,
+      "endFrame": 456,
+      "words": [
+        {
+          "word": "Mưa",
+          "start": 11.31,
+          "end": 11.43,
+          "startFrame": 339,
+          "endFrame": 343,
+          "sceneId": 3
+        },
+        {
+          "word": "dầm",
+          "start": 11.5,
+          "end": 11.73,
+          "startFrame": 345,
+          "endFrame": 352,
+          "sceneId": 3
+        },
+        {
+          "word": "úng",
+          "start": 11.73,
+          "end": 11.92,
+          "startFrame": 352,
+          "endFrame": 358,
+          "sceneId": 3
+        },
+        {
+          "word": "nước,",
+          "start": 11.92,
+          "end": 12.41,
+          "startFrame": 358,
+          "endFrame": 372,
+          "sceneId": 3
+        },
+        {
+          "word": "nấm",
+          "start": 12.41,
+          "end": 12.67,
+          "startFrame": 372,
+          "endFrame": 380,
+          "sceneId": 3
+        },
+        {
+          "word": "ăn",
+          "start": 12.67,
+          "end": 12.83,
+          "startFrame": 380,
+          "endFrame": 385,
+          "sceneId": 3
+        },
+        {
+          "word": "thối",
+          "start": 12.83,
+          "end": 13.14,
+          "startFrame": 385,
+          "endFrame": 394,
+          "sceneId": 3
+        },
+        {
+          "word": "rễ,",
+          "start": 13.14,
+          "end": 13.54,
+          "startFrame": 394,
+          "endFrame": 406,
+          "sceneId": 3
+        },
+        {
+          "word": "cả",
+          "start": 13.54,
+          "end": 13.66,
+          "startFrame": 406,
+          "endFrame": 410,
+          "sceneId": 3
+        },
+        {
+          "word": "vườn",
+          "start": 13.8,
+          "end": 14.11,
+          "startFrame": 414,
+          "endFrame": 423,
+          "sceneId": 3
+        },
+        {
+          "word": "chết",
+          "start": 14.11,
+          "end": 14.42,
+          "startFrame": 423,
+          "endFrame": 433,
+          "sceneId": 3
+        },
+        {
+          "word": "rụi",
+          "start": 14.42,
+          "end": 14.68,
+          "startFrame": 433,
+          "endFrame": 440,
+          "sceneId": 3
+        },
+        {
+          "word": "sau",
+          "start": 14.68,
+          "end": 14.84,
+          "startFrame": 440,
+          "endFrame": 445,
+          "sceneId": 3
+        },
+        {
+          "word": "vài",
+          "start": 14.84,
+          "end": 15.05,
+          "startFrame": 445,
+          "endFrame": 452,
+          "sceneId": 3
+        },
+        {
+          "word": "mùa.",
+          "start": 15.05,
+          "end": 15.2,
+          "startFrame": 452,
+          "endFrame": 456,
+          "sceneId": 3
+        }
+      ],
+      "renderEndFrame": 461
+    },
+    {
+      "id": 4,
+      "sceneKey": "restore_plant",
+      "text": "Vậy thì ông bỏ trụ cứng, trồng cây muồng đen họ đậu làm trụ sống.",
+      "start": 15.36,
+      "end": 19.22,
+      "startFrame": 461,
+      "endFrame": 577,
+      "words": [
+        {
+          "word": "Vậy",
+          "start": 15.36,
+          "end": 15.49,
+          "startFrame": 461,
+          "endFrame": 465,
+          "sceneId": 4
+        },
+        {
+          "word": "thì",
+          "start": 15.56,
+          "end": 15.74,
+          "startFrame": 467,
+          "endFrame": 472,
+          "sceneId": 4
+        },
+        {
+          "word": "ông",
+          "start": 15.74,
+          "end": 15.93,
+          "startFrame": 472,
+          "endFrame": 478,
+          "sceneId": 4
+        },
+        {
+          "word": "bỏ",
+          "start": 15.93,
+          "end": 16,
+          "startFrame": 478,
+          "endFrame": 480,
+          "sceneId": 4
+        },
+        {
+          "word": "trụ",
+          "start": 16.2,
+          "end": 16.34,
+          "startFrame": 486,
+          "endFrame": 490,
+          "sceneId": 4
+        },
+        {
+          "word": "cứng,",
+          "start": 16.34,
+          "end": 16.71,
+          "startFrame": 490,
+          "endFrame": 501,
+          "sceneId": 4
+        },
+        {
+          "word": "trồng",
+          "start": 16.71,
+          "end": 17.04,
+          "startFrame": 501,
+          "endFrame": 511,
+          "sceneId": 4
+        },
+        {
+          "word": "cây",
+          "start": 17.04,
+          "end": 17.22,
+          "startFrame": 511,
+          "endFrame": 517,
+          "sceneId": 4
+        },
+        {
+          "word": "muồng",
+          "start": 17.22,
+          "end": 17.55,
+          "startFrame": 517,
+          "endFrame": 527,
+          "sceneId": 4
+        },
+        {
+          "word": "đen",
+          "start": 17.55,
+          "end": 17.73,
+          "startFrame": 527,
+          "endFrame": 532,
+          "sceneId": 4
+        },
+        {
+          "word": "họ",
+          "start": 17.92,
+          "end": 18.01,
+          "startFrame": 538,
+          "endFrame": 540,
+          "sceneId": 4
+        },
+        {
+          "word": "đậu",
+          "start": 18.01,
+          "end": 18.28,
+          "startFrame": 540,
+          "endFrame": 548,
+          "sceneId": 4
+        },
+        {
+          "word": "làm",
+          "start": 18.28,
+          "end": 18.47,
+          "startFrame": 548,
+          "endFrame": 554,
+          "sceneId": 4
+        },
+        {
+          "word": "trụ",
+          "start": 18.47,
+          "end": 18.7,
+          "startFrame": 554,
+          "endFrame": 561,
+          "sceneId": 4
+        },
+        {
+          "word": "sống.",
+          "start": 18.7,
+          "end": 19.22,
+          "startFrame": 561,
+          "endFrame": 577,
+          "sceneId": 4
+        }
+      ],
+      "renderEndFrame": 579
+    },
+    {
+      "id": 5,
+      "sceneKey": "mech_taproot",
+      "text": "Muồng đâm rễ cọc ăn sâu, hút nước úng mùa mưa, giữ ẩm mùa khô.",
+      "start": 19.29,
+      "end": 23.59,
+      "startFrame": 579,
+      "endFrame": 708,
+      "words": [
+        {
+          "word": "Muồng",
+          "start": 19.29,
+          "end": 19.62,
+          "startFrame": 579,
+          "endFrame": 589,
+          "sceneId": 5
+        },
+        {
+          "word": "đâm",
+          "start": 19.62,
+          "end": 19.89,
+          "startFrame": 589,
+          "endFrame": 597,
+          "sceneId": 5
+        },
+        {
+          "word": "rễ",
+          "start": 19.89,
+          "end": 20.12,
+          "startFrame": 597,
+          "endFrame": 604,
+          "sceneId": 5
+        },
+        {
+          "word": "cọc",
+          "start": 20.12,
+          "end": 20.39,
+          "startFrame": 604,
+          "endFrame": 612,
+          "sceneId": 5
+        },
+        {
+          "word": "ăn",
+          "start": 20.39,
+          "end": 20.49,
+          "startFrame": 612,
+          "endFrame": 615,
+          "sceneId": 5
+        },
+        {
+          "word": "sâu,",
+          "start": 20.56,
+          "end": 20.89,
+          "startFrame": 617,
+          "endFrame": 627,
+          "sceneId": 5
+        },
+        {
+          "word": "hút",
+          "start": 20.89,
+          "end": 21.11,
+          "startFrame": 627,
+          "endFrame": 633,
+          "sceneId": 5
+        },
+        {
+          "word": "nước",
+          "start": 21.11,
+          "end": 21.51,
+          "startFrame": 633,
+          "endFrame": 645,
+          "sceneId": 5
+        },
+        {
+          "word": "úng",
+          "start": 21.51,
+          "end": 21.63,
+          "startFrame": 645,
+          "endFrame": 649,
+          "sceneId": 5
+        },
+        {
+          "word": "mùa",
+          "start": 21.78,
+          "end": 21.94,
+          "startFrame": 653,
+          "endFrame": 658,
+          "sceneId": 5
+        },
+        {
+          "word": "mưa,",
+          "start": 21.94,
+          "end": 22.27,
+          "startFrame": 658,
+          "endFrame": 668,
+          "sceneId": 5
+        },
+        {
+          "word": "giữ",
+          "start": 22.27,
+          "end": 22.77,
+          "startFrame": 668,
+          "endFrame": 683,
+          "sceneId": 5
+        },
+        {
+          "word": "ẩm",
+          "start": 22.77,
+          "end": 22.98,
+          "startFrame": 683,
+          "endFrame": 689,
+          "sceneId": 5
+        },
+        {
+          "word": "mùa",
+          "start": 22.98,
+          "end": 23.42,
+          "startFrame": 689,
+          "endFrame": 703,
+          "sceneId": 5
+        },
+        {
+          "word": "khô.",
+          "start": 23.47,
+          "end": 23.59,
+          "startFrame": 704,
+          "endFrame": 708,
+          "sceneId": 5
+        }
+      ],
+      "renderEndFrame": 710
+    },
+    {
+      "id": 6,
+      "sceneKey": "mech_shade",
+      "text": "Tán cây che nắng dịu xuống, dây tiêu bám vỏ nhám leo xanh mát.",
+      "start": 23.66,
+      "end": 27.51,
+      "startFrame": 710,
+      "endFrame": 825,
+      "words": [
+        {
+          "word": "Tán",
+          "start": 23.66,
+          "end": 23.86,
+          "startFrame": 710,
+          "endFrame": 716,
+          "sceneId": 6
+        },
+        {
+          "word": "cây",
+          "start": 23.86,
+          "end": 24.03,
+          "startFrame": 716,
+          "endFrame": 721,
+          "sceneId": 6
+        },
+        {
+          "word": "che",
+          "start": 24.03,
+          "end": 24.37,
+          "startFrame": 721,
+          "endFrame": 731,
+          "sceneId": 6
+        },
+        {
+          "word": "nắng",
+          "start": 24.37,
+          "end": 24.64,
+          "startFrame": 731,
+          "endFrame": 739,
+          "sceneId": 6
+        },
+        {
+          "word": "dịu",
+          "start": 24.64,
+          "end": 25.26,
+          "startFrame": 739,
+          "endFrame": 758,
+          "sceneId": 6
+        },
+        {
+          "word": "xuống,",
+          "start": 25.26,
+          "end": 25.5,
+          "startFrame": 758,
+          "endFrame": 765,
+          "sceneId": 6
+        },
+        {
+          "word": "dây",
+          "start": 25.5,
+          "end": 25.8,
+          "startFrame": 765,
+          "endFrame": 774,
+          "sceneId": 6
+        },
+        {
+          "word": "tiêu",
+          "start": 25.8,
+          "end": 26.04,
+          "startFrame": 774,
+          "endFrame": 781,
+          "sceneId": 6
+        },
+        {
+          "word": "bám",
+          "start": 26.04,
+          "end": 26.28,
+          "startFrame": 781,
+          "endFrame": 788,
+          "sceneId": 6
+        },
+        {
+          "word": "vỏ",
+          "start": 26.28,
+          "end": 26.68,
+          "startFrame": 788,
+          "endFrame": 800,
+          "sceneId": 6
+        },
+        {
+          "word": "nhám",
+          "start": 26.73,
+          "end": 26.88,
+          "startFrame": 802,
+          "endFrame": 806,
+          "sceneId": 6
+        },
+        {
+          "word": "leo",
+          "start": 26.88,
+          "end": 27.12,
+          "startFrame": 806,
+          "endFrame": 814,
+          "sceneId": 6
+        },
+        {
+          "word": "xanh",
+          "start": 27.12,
+          "end": 27.34,
+          "startFrame": 814,
+          "endFrame": 820,
+          "sceneId": 6
+        },
+        {
+          "word": "mát.",
+          "start": 27.42,
+          "end": 27.51,
+          "startFrame": 823,
+          "endFrame": 825,
+          "sceneId": 6
+        }
+      ],
+      "renderEndFrame": 825
+    },
+    {
+      "id": 7,
+      "sceneKey": "mech_mulch",
+      "text": "Lá muồng rụng thành thảm mục giàu đạm, giun đất lên xới tơi đất.",
+      "start": 27.51,
+      "end": 31.06,
+      "startFrame": 825,
+      "endFrame": 932,
+      "words": [
+        {
+          "word": "Lá",
+          "start": 27.51,
+          "end": 27.84,
+          "startFrame": 825,
+          "endFrame": 835,
+          "sceneId": 7
+        },
+        {
+          "word": "muồng",
+          "start": 27.84,
+          "end": 28.06,
+          "startFrame": 835,
+          "endFrame": 842,
+          "sceneId": 7
+        },
+        {
+          "word": "rụng",
+          "start": 28.27,
+          "end": 28.39,
+          "startFrame": 848,
+          "endFrame": 852,
+          "sceneId": 7
+        },
+        {
+          "word": "thành",
+          "start": 28.39,
+          "end": 28.65,
+          "startFrame": 852,
+          "endFrame": 860,
+          "sceneId": 7
+        },
+        {
+          "word": "thảm",
+          "start": 28.7,
+          "end": 28.89,
+          "startFrame": 861,
+          "endFrame": 867,
+          "sceneId": 7
+        },
+        {
+          "word": "mục",
+          "start": 28.89,
+          "end": 29.12,
+          "startFrame": 867,
+          "endFrame": 874,
+          "sceneId": 7
+        },
+        {
+          "word": "giàu",
+          "start": 29.12,
+          "end": 29.46,
+          "startFrame": 874,
+          "endFrame": 884,
+          "sceneId": 7
+        },
+        {
+          "word": "đạm,",
+          "start": 29.51,
+          "end": 29.62,
+          "startFrame": 885,
+          "endFrame": 889,
+          "sceneId": 7
+        },
+        {
+          "word": "giun",
+          "start": 29.62,
+          "end": 29.78,
+          "startFrame": 889,
+          "endFrame": 893,
+          "sceneId": 7
+        },
+        {
+          "word": "đất",
+          "start": 29.98,
+          "end": 30.09,
+          "startFrame": 899,
+          "endFrame": 903,
+          "sceneId": 7
+        },
+        {
+          "word": "lên",
+          "start": 30.09,
+          "end": 30.32,
+          "startFrame": 903,
+          "endFrame": 910,
+          "sceneId": 7
+        },
+        {
+          "word": "xới",
+          "start": 30.32,
+          "end": 30.5,
+          "startFrame": 910,
+          "endFrame": 915,
+          "sceneId": 7
+        },
+        {
+          "word": "tơi",
+          "start": 30.5,
+          "end": 30.94,
+          "startFrame": 915,
+          "endFrame": 928,
+          "sceneId": 7
+        },
+        {
+          "word": "đất.",
+          "start": 31.01,
+          "end": 31.06,
+          "startFrame": 930,
+          "endFrame": 932,
+          "sceneId": 7
+        }
+      ],
+      "renderEndFrame": 931
+    },
+    {
+      "id": 8,
+      "sceneKey": "mech_microbe",
+      "text": "Vi sinh vật có lợi sinh sôi quanh rễ, đánh đuổi nấm hại tiêu.",
+      "start": 31.04,
+      "end": 34.2,
+      "startFrame": 931,
+      "endFrame": 1026,
+      "words": [
+        {
+          "word": "Vi",
+          "start": 31.04,
+          "end": 31.23,
+          "startFrame": 931,
+          "endFrame": 937,
+          "sceneId": 8
+        },
+        {
+          "word": "sinh",
+          "start": 31.23,
+          "end": 31.47,
+          "startFrame": 937,
+          "endFrame": 944,
+          "sceneId": 8
+        },
+        {
+          "word": "vật",
+          "start": 31.47,
+          "end": 31.61,
+          "startFrame": 944,
+          "endFrame": 948,
+          "sceneId": 8
+        },
+        {
+          "word": "có",
+          "start": 31.61,
+          "end": 31.85,
+          "startFrame": 948,
+          "endFrame": 956,
+          "sceneId": 8
+        },
+        {
+          "word": "lợi",
+          "start": 31.85,
+          "end": 32.02,
+          "startFrame": 956,
+          "endFrame": 961,
+          "sceneId": 8
+        },
+        {
+          "word": "sinh",
+          "start": 32.07,
+          "end": 32.21,
+          "startFrame": 962,
+          "endFrame": 966,
+          "sceneId": 8
+        },
+        {
+          "word": "sôi",
+          "start": 32.28,
+          "end": 32.47,
+          "startFrame": 968,
+          "endFrame": 974,
+          "sceneId": 8
+        },
+        {
+          "word": "quanh",
+          "start": 32.47,
+          "end": 32.75,
+          "startFrame": 974,
+          "endFrame": 983,
+          "sceneId": 8
+        },
+        {
+          "word": "rễ,",
+          "start": 32.75,
+          "end": 33.02,
+          "startFrame": 983,
+          "endFrame": 991,
+          "sceneId": 8
+        },
+        {
+          "word": "đánh",
+          "start": 33.07,
+          "end": 33.34,
+          "startFrame": 992,
+          "endFrame": 1000,
+          "sceneId": 8
+        },
+        {
+          "word": "đuổi",
+          "start": 33.42,
+          "end": 33.6,
+          "startFrame": 1003,
+          "endFrame": 1008,
+          "sceneId": 8
+        },
+        {
+          "word": "nấm",
+          "start": 33.6,
+          "end": 33.84,
+          "startFrame": 1008,
+          "endFrame": 1015,
+          "sceneId": 8
+        },
+        {
+          "word": "hại",
+          "start": 33.6,
+          "end": 33.84,
+          "startFrame": 1008,
+          "endFrame": 1015,
+          "sceneId": 8
+        },
+        {
+          "word": "tiêu.",
+          "start": 33.84,
+          "end": 34.2,
+          "startFrame": 1015,
+          "endFrame": 1026,
+          "sceneId": 8
+        }
+      ],
+      "renderEndFrame": 1028
+    },
+    {
+      "id": 9,
+      "sceneKey": "mech_grass",
+      "text": "Dưới chân trụ, bà giữ thảm cỏ thấp che nắng cho đất khỏi nứt.",
+      "start": 34.28,
+      "end": 37.66,
+      "startFrame": 1028,
+      "endFrame": 1130,
+      "words": [
+        {
+          "word": "Dưới",
+          "start": 34.28,
+          "end": 34.55,
+          "startFrame": 1028,
+          "endFrame": 1037,
+          "sceneId": 9
+        },
+        {
+          "word": "chân",
+          "start": 34.55,
+          "end": 34.77,
+          "startFrame": 1037,
+          "endFrame": 1043,
+          "sceneId": 9
+        },
+        {
+          "word": "trụ,",
+          "start": 34.77,
+          "end": 35.08,
+          "startFrame": 1043,
+          "endFrame": 1052,
+          "sceneId": 9
+        },
+        {
+          "word": "bà",
+          "start": 35.12,
+          "end": 35.21,
+          "startFrame": 1054,
+          "endFrame": 1056,
+          "sceneId": 9
+        },
+        {
+          "word": "giữ",
+          "start": 35.21,
+          "end": 35.43,
+          "startFrame": 1056,
+          "endFrame": 1063,
+          "sceneId": 9
+        },
+        {
+          "word": "thảm",
+          "start": 35.43,
+          "end": 35.69,
+          "startFrame": 1063,
+          "endFrame": 1071,
+          "sceneId": 9
+        },
+        {
+          "word": "cỏ",
+          "start": 35.69,
+          "end": 35.86,
+          "startFrame": 1071,
+          "endFrame": 1076,
+          "sceneId": 9
+        },
+        {
+          "word": "thấp",
+          "start": 35.86,
+          "end": 36.18,
+          "startFrame": 1076,
+          "endFrame": 1085,
+          "sceneId": 9
+        },
+        {
+          "word": "che",
+          "start": 36.23,
+          "end": 36.32,
+          "startFrame": 1087,
+          "endFrame": 1090,
+          "sceneId": 9
+        },
+        {
+          "word": "nắng",
+          "start": 36.37,
+          "end": 36.62,
+          "startFrame": 1091,
+          "endFrame": 1099,
+          "sceneId": 9
+        },
+        {
+          "word": "cho",
+          "start": 36.62,
+          "end": 36.67,
+          "startFrame": 1099,
+          "endFrame": 1100,
+          "sceneId": 9
+        },
+        {
+          "word": "đất",
+          "start": 36.84,
+          "end": 37.02,
+          "startFrame": 1105,
+          "endFrame": 1111,
+          "sceneId": 9
+        },
+        {
+          "word": "khỏi",
+          "start": 37.02,
+          "end": 37.29,
+          "startFrame": 1111,
+          "endFrame": 1119,
+          "sceneId": 9
+        },
+        {
+          "word": "nứt.",
+          "start": 37.29,
+          "end": 37.66,
+          "startFrame": 1119,
+          "endFrame": 1130,
+          "sceneId": 9
+        }
+      ],
+      "renderEndFrame": 1132
+    },
+    {
+      "id": 10,
+      "sceneKey": "balance_risk",
+      "text": "Nhưng tán rậm quá thì thiếu nắng, vườn ẩm thấp lại sinh nấm.",
+      "start": 37.73,
+      "end": 41.31,
+      "startFrame": 1132,
+      "endFrame": 1239,
+      "words": [
+        {
+          "word": "Nhưng",
+          "start": 37.73,
+          "end": 37.96,
+          "startFrame": 1132,
+          "endFrame": 1139,
+          "sceneId": 10
+        },
+        {
+          "word": "tán",
+          "start": 37.96,
+          "end": 38.16,
+          "startFrame": 1139,
+          "endFrame": 1145,
+          "sceneId": 10
+        },
+        {
+          "word": "rậm",
+          "start": 38.16,
+          "end": 38.41,
+          "startFrame": 1145,
+          "endFrame": 1152,
+          "sceneId": 10
+        },
+        {
+          "word": "quá",
+          "start": 38.55,
+          "end": 38.61,
+          "startFrame": 1157,
+          "endFrame": 1158,
+          "sceneId": 10
+        },
+        {
+          "word": "thì",
+          "start": 38.61,
+          "end": 38.81,
+          "startFrame": 1158,
+          "endFrame": 1164,
+          "sceneId": 10
+        },
+        {
+          "word": "thiếu",
+          "start": 38.81,
+          "end": 39.16,
+          "startFrame": 1164,
+          "endFrame": 1175,
+          "sceneId": 10
+        },
+        {
+          "word": "nắng,",
+          "start": 39.16,
+          "end": 39.56,
+          "startFrame": 1175,
+          "endFrame": 1187,
+          "sceneId": 10
+        },
+        {
+          "word": "vườn",
+          "start": 39.56,
+          "end": 40.07,
+          "startFrame": 1187,
+          "endFrame": 1202,
+          "sceneId": 10
+        },
+        {
+          "word": "ẩm",
+          "start": 40.21,
+          "end": 40.41,
+          "startFrame": 1206,
+          "endFrame": 1212,
+          "sceneId": 10
+        },
+        {
+          "word": "thấp",
+          "start": 40.41,
+          "end": 40.66,
+          "startFrame": 1212,
+          "endFrame": 1220,
+          "sceneId": 10
+        },
+        {
+          "word": "lại",
+          "start": 40.66,
+          "end": 40.86,
+          "startFrame": 1220,
+          "endFrame": 1226,
+          "sceneId": 10
+        },
+        {
+          "word": "sinh",
+          "start": 40.86,
+          "end": 41.14,
+          "startFrame": 1226,
+          "endFrame": 1234,
+          "sceneId": 10
+        },
+        {
+          "word": "nấm.",
+          "start": 41.19,
+          "end": 41.31,
+          "startFrame": 1236,
+          "endFrame": 1239,
+          "sceneId": 10
+        }
+      ],
+      "renderEndFrame": 1241
+    },
+    {
+      "id": 11,
+      "sceneKey": "balance_wrong_cut",
+      "text": "Còn tỉa cụt sát thân là muồng sốc, chết kéo theo dây tiêu.",
+      "start": 41.38,
+      "end": 44.55,
+      "startFrame": 1241,
+      "endFrame": 1337,
+      "words": [
+        {
+          "word": "Còn",
+          "start": 41.38,
+          "end": 41.59,
+          "startFrame": 1241,
+          "endFrame": 1248,
+          "sceneId": 11
+        },
+        {
+          "word": "tỉa",
+          "start": 41.59,
+          "end": 41.82,
+          "startFrame": 1248,
+          "endFrame": 1255,
+          "sceneId": 11
+        },
+        {
+          "word": "cụt",
+          "start": 41.89,
+          "end": 42.04,
+          "startFrame": 1257,
+          "endFrame": 1261,
+          "sceneId": 11
+        },
+        {
+          "word": "sát",
+          "start": 42.04,
+          "end": 42.29,
+          "startFrame": 1261,
+          "endFrame": 1269,
+          "sceneId": 11
+        },
+        {
+          "word": "thân",
+          "start": 42.29,
+          "end": 42.41,
+          "startFrame": 1269,
+          "endFrame": 1272,
+          "sceneId": 11
+        },
+        {
+          "word": "là",
+          "start": 42.48,
+          "end": 42.79,
+          "startFrame": 1274,
+          "endFrame": 1284,
+          "sceneId": 11
+        },
+        {
+          "word": "muồng",
+          "start": 42.79,
+          "end": 43.14,
+          "startFrame": 1284,
+          "endFrame": 1294,
+          "sceneId": 11
+        },
+        {
+          "word": "sốc,",
+          "start": 43.14,
+          "end": 43.44,
+          "startFrame": 1294,
+          "endFrame": 1303,
+          "sceneId": 11
+        },
+        {
+          "word": "chết",
+          "start": 43.44,
+          "end": 43.54,
+          "startFrame": 1303,
+          "endFrame": 1306,
+          "sceneId": 11
+        },
+        {
+          "word": "kéo",
+          "start": 43.74,
+          "end": 43.84,
+          "startFrame": 1312,
+          "endFrame": 1315,
+          "sceneId": 11
+        },
+        {
+          "word": "theo",
+          "start": 43.84,
+          "end": 44.04,
+          "startFrame": 1315,
+          "endFrame": 1321,
+          "sceneId": 11
+        },
+        {
+          "word": "dây",
+          "start": 44.04,
+          "end": 44.38,
+          "startFrame": 1321,
+          "endFrame": 1331,
+          "sceneId": 11
+        },
+        {
+          "word": "tiêu.",
+          "start": 44.43,
+          "end": 44.55,
+          "startFrame": 1333,
+          "endFrame": 1337,
+          "sceneId": 11
+        }
+      ],
+      "renderEndFrame": 1339
+    },
+    {
+      "id": 12,
+      "sceneKey": "balance_prune",
+      "text": "Nên mùa mưa ông rong tỉa vừa đủ, chừa ngọn cho nắng lọt xuống.",
+      "start": 44.62,
+      "end": 48.11,
+      "startFrame": 1339,
+      "endFrame": 1443,
+      "words": [
+        {
+          "word": "Nên",
+          "start": 44.62,
+          "end": 44.78,
+          "startFrame": 1339,
+          "endFrame": 1343,
+          "sceneId": 12
+        },
+        {
+          "word": "mùa",
+          "start": 44.78,
+          "end": 45.05,
+          "startFrame": 1343,
+          "endFrame": 1352,
+          "sceneId": 12
+        },
+        {
+          "word": "mưa",
+          "start": 45.27,
+          "end": 45.32,
+          "startFrame": 1358,
+          "endFrame": 1360,
+          "sceneId": 12
+        },
+        {
+          "word": "ông",
+          "start": 45.28,
+          "end": 45.47,
+          "startFrame": 1358,
+          "endFrame": 1364,
+          "sceneId": 12
+        },
+        {
+          "word": "rong",
+          "start": 45.51,
+          "end": 45.73,
+          "startFrame": 1365,
+          "endFrame": 1372,
+          "sceneId": 12
+        },
+        {
+          "word": "tỉa",
+          "start": 45.73,
+          "end": 45.98,
+          "startFrame": 1372,
+          "endFrame": 1379,
+          "sceneId": 12
+        },
+        {
+          "word": "vừa",
+          "start": 45.98,
+          "end": 46.32,
+          "startFrame": 1379,
+          "endFrame": 1390,
+          "sceneId": 12
+        },
+        {
+          "word": "đủ,",
+          "start": 46.37,
+          "end": 46.63,
+          "startFrame": 1391,
+          "endFrame": 1399,
+          "sceneId": 12
+        },
+        {
+          "word": "chừa",
+          "start": 46.63,
+          "end": 46.78,
+          "startFrame": 1399,
+          "endFrame": 1403,
+          "sceneId": 12
+        },
+        {
+          "word": "ngọn",
+          "start": 46.98,
+          "end": 47.08,
+          "startFrame": 1409,
+          "endFrame": 1412,
+          "sceneId": 12
+        },
+        {
+          "word": "cho",
+          "start": 47.08,
+          "end": 47.38,
+          "startFrame": 1412,
+          "endFrame": 1421,
+          "sceneId": 12
+        },
+        {
+          "word": "nắng",
+          "start": 47.38,
+          "end": 47.63,
+          "startFrame": 1421,
+          "endFrame": 1429,
+          "sceneId": 12
+        },
+        {
+          "word": "lọt",
+          "start": 47.63,
+          "end": 48.12,
+          "startFrame": 1429,
+          "endFrame": 1444,
+          "sceneId": 12
+        },
+        {
+          "word": "xuống.",
+          "start": 48,
+          "end": 48.11,
+          "startFrame": 1440,
+          "endFrame": 1443,
+          "sceneId": 12
+        }
+      ],
+      "renderEndFrame": 1449
+    },
+    {
+      "id": 13,
+      "sceneKey": "balance_return",
+      "text": "Cành lá cắt ra lại tủ dưới gốc, mục thành phân nuôi cây tiêu.",
+      "start": 48.31,
+      "end": 51.61,
+      "startFrame": 1449,
+      "endFrame": 1548,
+      "words": [
+        {
+          "word": "Cành",
+          "start": 48.31,
+          "end": 48.43,
+          "startFrame": 1449,
+          "endFrame": 1453,
+          "sceneId": 13
+        },
+        {
+          "word": "lá",
+          "start": 48.43,
+          "end": 48.63,
+          "startFrame": 1453,
+          "endFrame": 1459,
+          "sceneId": 13
+        },
+        {
+          "word": "cắt",
+          "start": 48.71,
+          "end": 48.77,
+          "startFrame": 1461,
+          "endFrame": 1463,
+          "sceneId": 13
+        },
+        {
+          "word": "ra",
+          "start": 48.87,
+          "end": 49.08,
+          "startFrame": 1466,
+          "endFrame": 1472,
+          "sceneId": 13
+        },
+        {
+          "word": "lại",
+          "start": 49.08,
+          "end": 49.29,
+          "startFrame": 1472,
+          "endFrame": 1479,
+          "sceneId": 13
+        },
+        {
+          "word": "tủ",
+          "start": 49.29,
+          "end": 49.67,
+          "startFrame": 1479,
+          "endFrame": 1490,
+          "sceneId": 13
+        },
+        {
+          "word": "dưới",
+          "start": 49.67,
+          "end": 50.09,
+          "startFrame": 1490,
+          "endFrame": 1503,
+          "sceneId": 13
+        },
+        {
+          "word": "gốc,",
+          "start": 50.13,
+          "end": 50.31,
+          "startFrame": 1504,
+          "endFrame": 1509,
+          "sceneId": 13
+        },
+        {
+          "word": "mục",
+          "start": 50.31,
+          "end": 50.54,
+          "startFrame": 1509,
+          "endFrame": 1516,
+          "sceneId": 13
+        },
+        {
+          "word": "thành",
+          "start": 50.65,
+          "end": 50.8,
+          "startFrame": 1520,
+          "endFrame": 1524,
+          "sceneId": 13
+        },
+        {
+          "word": "phân",
+          "start": 50.8,
+          "end": 51.02,
+          "startFrame": 1524,
+          "endFrame": 1531,
+          "sceneId": 13
+        },
+        {
+          "word": "nuôi",
+          "start": 51.02,
+          "end": 51.19,
+          "startFrame": 1531,
+          "endFrame": 1536,
+          "sceneId": 13
+        },
+        {
+          "word": "cây",
+          "start": 51.19,
+          "end": 51.48,
+          "startFrame": 1536,
+          "endFrame": 1544,
+          "sceneId": 13
+        },
+        {
+          "word": "tiêu.",
+          "start": 51.48,
+          "end": 51.61,
+          "startFrame": 1544,
+          "endFrame": 1548,
+          "sceneId": 13
+        }
+      ],
+      "renderEndFrame": 1554
+    },
+    {
+      "id": 14,
+      "sceneKey": "value_export",
+      "text": "Ít thuốc sâu, hạt tiêu chín đỏ chắc mẩy đem đi bán nước ngoài.",
+      "start": 51.79,
+      "end": 55.26,
+      "startFrame": 1554,
+      "endFrame": 1658,
+      "words": [
+        {
+          "word": "Ít",
+          "start": 51.79,
+          "end": 52.05,
+          "startFrame": 1554,
+          "endFrame": 1562,
+          "sceneId": 14
+        },
+        {
+          "word": "thuốc",
+          "start": 52.05,
+          "end": 52.42,
+          "startFrame": 1562,
+          "endFrame": 1573,
+          "sceneId": 14
+        },
+        {
+          "word": "sâu,",
+          "start": 52.42,
+          "end": 52.68,
+          "startFrame": 1573,
+          "endFrame": 1580,
+          "sceneId": 14
+        },
+        {
+          "word": "hạt",
+          "start": 52.68,
+          "end": 52.94,
+          "startFrame": 1580,
+          "endFrame": 1588,
+          "sceneId": 14
+        },
+        {
+          "word": "tiêu",
+          "start": 52.94,
+          "end": 53.2,
+          "startFrame": 1588,
+          "endFrame": 1596,
+          "sceneId": 14
+        },
+        {
+          "word": "chín",
+          "start": 53.2,
+          "end": 53.42,
+          "startFrame": 1596,
+          "endFrame": 1603,
+          "sceneId": 14
+        },
+        {
+          "word": "đỏ",
+          "start": 53.49,
+          "end": 53.69,
+          "startFrame": 1605,
+          "endFrame": 1611,
+          "sceneId": 14
+        },
+        {
+          "word": "chắc",
+          "start": 53.69,
+          "end": 53.9,
+          "startFrame": 1611,
+          "endFrame": 1617,
+          "sceneId": 14
+        },
+        {
+          "word": "mẩy",
+          "start": 53.9,
+          "end": 54.08,
+          "startFrame": 1617,
+          "endFrame": 1622,
+          "sceneId": 14
+        },
+        {
+          "word": "đem",
+          "start": 54.08,
+          "end": 54.13,
+          "startFrame": 1622,
+          "endFrame": 1624,
+          "sceneId": 14
+        },
+        {
+          "word": "đi",
+          "start": 54.25,
+          "end": 54.38,
+          "startFrame": 1628,
+          "endFrame": 1631,
+          "sceneId": 14
+        },
+        {
+          "word": "bán",
+          "start": 54.38,
+          "end": 54.69,
+          "startFrame": 1631,
+          "endFrame": 1641,
+          "sceneId": 14
+        },
+        {
+          "word": "nước",
+          "start": 54.69,
+          "end": 55,
+          "startFrame": 1641,
+          "endFrame": 1650,
+          "sceneId": 14
+        },
+        {
+          "word": "ngoài.",
+          "start": 55.06,
+          "end": 55.26,
+          "startFrame": 1652,
+          "endFrame": 1658,
+          "sceneId": 14
+        }
+      ],
+      "renderEndFrame": 1658
+    },
+    {
+      "id": 15,
+      "sceneKey": "value_storm",
+      "text": "Gió bão tới, hàng trụ sống chắn gió trước, vườn tiêu còn nguyên.",
+      "start": 55.26,
+      "end": 58.68,
+      "startFrame": 1658,
+      "endFrame": 1760,
+      "words": [
+        {
+          "word": "Gió",
+          "start": 55.26,
+          "end": 55.52,
+          "startFrame": 1658,
+          "endFrame": 1666,
+          "sceneId": 15
+        },
+        {
+          "word": "bão",
+          "start": 55.52,
+          "end": 55.97,
+          "startFrame": 1666,
+          "endFrame": 1679,
+          "sceneId": 15
+        },
+        {
+          "word": "tới,",
+          "start": 55.52,
+          "end": 55.97,
+          "startFrame": 1666,
+          "endFrame": 1679,
+          "sceneId": 15
+        },
+        {
+          "word": "hàng",
+          "start": 55.97,
+          "end": 56.2,
+          "startFrame": 1679,
+          "endFrame": 1686,
+          "sceneId": 15
+        },
+        {
+          "word": "trụ",
+          "start": 56.2,
+          "end": 56.43,
+          "startFrame": 1686,
+          "endFrame": 1693,
+          "sceneId": 15
+        },
+        {
+          "word": "sống",
+          "start": 56.43,
+          "end": 56.74,
+          "startFrame": 1693,
+          "endFrame": 1702,
+          "sceneId": 15
+        },
+        {
+          "word": "chắn",
+          "start": 56.74,
+          "end": 56.94,
+          "startFrame": 1702,
+          "endFrame": 1708,
+          "sceneId": 15
+        },
+        {
+          "word": "gió",
+          "start": 56.99,
+          "end": 57.15,
+          "startFrame": 1710,
+          "endFrame": 1715,
+          "sceneId": 15
+        },
+        {
+          "word": "trước,",
+          "start": 57.15,
+          "end": 57.4,
+          "startFrame": 1715,
+          "endFrame": 1722,
+          "sceneId": 15
+        },
+        {
+          "word": "vườn",
+          "start": 57.57,
+          "end": 57.87,
+          "startFrame": 1727,
+          "endFrame": 1736,
+          "sceneId": 15
+        },
+        {
+          "word": "tiêu",
+          "start": 57.87,
+          "end": 58.12,
+          "startFrame": 1736,
+          "endFrame": 1744,
+          "sceneId": 15
+        },
+        {
+          "word": "còn",
+          "start": 58.12,
+          "end": 58.2,
+          "startFrame": 1744,
+          "endFrame": 1746,
+          "sceneId": 15
+        },
+        {
+          "word": "nguyên.",
+          "start": 58.37,
+          "end": 58.68,
+          "startFrame": 1751,
+          "endFrame": 1760,
+          "sceneId": 15
+        }
+      ],
+      "renderEndFrame": 1763
+    },
+    {
+      "id": 16,
+      "sceneKey": "ending_poetic",
+      "text": "Chiều dứt mưa, ông ngồi nhấp trà nghe dế kêu dưới tán xanh.",
+      "start": 58.75,
+      "end": 62.06,
+      "startFrame": 1763,
+      "endFrame": 1862,
+      "words": [
+        {
+          "word": "Chiều",
+          "start": 58.75,
+          "end": 59.03,
+          "startFrame": 1763,
+          "endFrame": 1771,
+          "sceneId": 16
+        },
+        {
+          "word": "dứt",
+          "start": 59.03,
+          "end": 59.28,
+          "startFrame": 1771,
+          "endFrame": 1778,
+          "sceneId": 16
+        },
+        {
+          "word": "mưa,",
+          "start": 59.28,
+          "end": 59.59,
+          "startFrame": 1778,
+          "endFrame": 1788,
+          "sceneId": 16
+        },
+        {
+          "word": "ông",
+          "start": 59.59,
+          "end": 59.78,
+          "startFrame": 1788,
+          "endFrame": 1793,
+          "sceneId": 16
+        },
+        {
+          "word": "ngồi",
+          "start": 59.78,
+          "end": 60.06,
+          "startFrame": 1793,
+          "endFrame": 1802,
+          "sceneId": 16
+        },
+        {
+          "word": "nhấp",
+          "start": 60.06,
+          "end": 60.34,
+          "startFrame": 1802,
+          "endFrame": 1810,
+          "sceneId": 16
+        },
+        {
+          "word": "trà",
+          "start": 60.34,
+          "end": 60.56,
+          "startFrame": 1810,
+          "endFrame": 1817,
+          "sceneId": 16
+        },
+        {
+          "word": "nghe",
+          "start": 60.63,
+          "end": 60.73,
+          "startFrame": 1819,
+          "endFrame": 1822,
+          "sceneId": 16
+        },
+        {
+          "word": "dế",
+          "start": 60.8,
+          "end": 60.99,
+          "startFrame": 1824,
+          "endFrame": 1830,
+          "sceneId": 16
+        },
+        {
+          "word": "kêu",
+          "start": 60.99,
+          "end": 61.2,
+          "startFrame": 1830,
+          "endFrame": 1836,
+          "sceneId": 16
+        },
+        {
+          "word": "dưới",
+          "start": 61.2,
+          "end": 61.58,
+          "startFrame": 1836,
+          "endFrame": 1847,
+          "sceneId": 16
+        },
+        {
+          "word": "tán",
+          "start": 61.58,
+          "end": 61.79,
+          "startFrame": 1847,
+          "endFrame": 1854,
+          "sceneId": 16
+        },
+        {
+          "word": "xanh.",
+          "start": 61.79,
+          "end": 62.06,
+          "startFrame": 1854,
+          "endFrame": 1862,
+          "sceneId": 16
+        }
+      ],
+      "renderEndFrame": 1863
+    },
+    {
+      "id": 17,
+      "sceneKey": "ending_proverb",
+      "text": "Cây giữ đất, lá nuôi tiêu, tiêu nuôi người. Ai hỏi bí quyết, ông chỉ lên tán muồng.",
+      "start": 62.11,
+      "end": 66.96,
+      "startFrame": 1863,
+      "endFrame": 2009,
+      "words": [
+        {
+          "word": "Cây",
+          "start": 62.11,
+          "end": 62.23,
+          "startFrame": 1863,
+          "endFrame": 1867,
+          "sceneId": 17
+        },
+        {
+          "word": "giữ",
+          "start": 62.3,
+          "end": 62.53,
+          "startFrame": 1869,
+          "endFrame": 1876,
+          "sceneId": 17
+        },
+        {
+          "word": "đất,",
+          "start": 62.53,
+          "end": 62.99,
+          "startFrame": 1876,
+          "endFrame": 1890,
+          "sceneId": 17
+        },
+        {
+          "word": "lá",
+          "start": 62.99,
+          "end": 63.14,
+          "startFrame": 1890,
+          "endFrame": 1894,
+          "sceneId": 17
+        },
+        {
+          "word": "nuôi",
+          "start": 63.16,
+          "end": 63.42,
+          "startFrame": 1895,
+          "endFrame": 1903,
+          "sceneId": 17
+        },
+        {
+          "word": "tiêu,",
+          "start": 63.42,
+          "end": 63.8,
+          "startFrame": 1903,
+          "endFrame": 1914,
+          "sceneId": 17
+        },
+        {
+          "word": "tiêu",
+          "start": 63.8,
+          "end": 64,
+          "startFrame": 1914,
+          "endFrame": 1920,
+          "sceneId": 17
+        },
+        {
+          "word": "nuôi",
+          "start": 64.05,
+          "end": 64.27,
+          "startFrame": 1922,
+          "endFrame": 1928,
+          "sceneId": 17
+        },
+        {
+          "word": "người.",
+          "start": 64.27,
+          "end": 64.68,
+          "startFrame": 1928,
+          "endFrame": 1940,
+          "sceneId": 17
+        },
+        {
+          "word": "Ai",
+          "start": 64.75,
+          "end": 64.8,
+          "startFrame": 1943,
+          "endFrame": 1944,
+          "sceneId": 17
+        },
+        {
+          "word": "hỏi",
+          "start": 64.78,
+          "end": 65.03,
+          "startFrame": 1943,
+          "endFrame": 1951,
+          "sceneId": 17
+        },
+        {
+          "word": "bí",
+          "start": 65.03,
+          "end": 65.23,
+          "startFrame": 1951,
+          "endFrame": 1957,
+          "sceneId": 17
+        },
+        {
+          "word": "quyết,",
+          "start": 65.23,
+          "end": 65.68,
+          "startFrame": 1957,
+          "endFrame": 1970,
+          "sceneId": 17
+        },
+        {
+          "word": "ông",
+          "start": 65.68,
+          "end": 65.88,
+          "startFrame": 1970,
+          "endFrame": 1976,
+          "sceneId": 17
+        },
+        {
+          "word": "chỉ",
+          "start": 65.88,
+          "end": 66.13,
+          "startFrame": 1976,
+          "endFrame": 1984,
+          "sceneId": 17
+        },
+        {
+          "word": "lên",
+          "start": 66.13,
+          "end": 66.33,
+          "startFrame": 1984,
+          "endFrame": 1990,
+          "sceneId": 17
+        },
+        {
+          "word": "tán",
+          "start": 66.33,
+          "end": 66.53,
+          "startFrame": 1990,
+          "endFrame": 1996,
+          "sceneId": 17
+        },
+        {
+          "word": "muồng.",
+          "start": 66.53,
+          "end": 66.96,
+          "startFrame": 1996,
+          "endFrame": 2009,
+          "sceneId": 17
+        }
+      ],
+      "renderEndFrame": 2036
+    }
+  ],
+  "words": [
+    {
+      "word": "Ở",
+      "start": 0.07,
+      "end": 0.13,
+      "startFrame": 2,
+      "endFrame": 4,
+      "sceneId": 0
+    },
+    {
+      "word": "Tây",
+      "start": 0.13,
+      "end": 0.31,
+      "startFrame": 4,
+      "endFrame": 9,
+      "sceneId": 0
+    },
+    {
+      "word": "Nguyên,",
+      "start": 0.31,
+      "end": 0.68,
+      "startFrame": 9,
+      "endFrame": 20,
+      "sceneId": 0
+    },
+    {
+      "word": "muốn",
+      "start": 0.89,
+      "end": 1,
+      "startFrame": 27,
+      "endFrame": 30,
+      "sceneId": 0
+    },
+    {
+      "word": "vườn",
+      "start": 1,
+      "end": 1.32,
+      "startFrame": 30,
+      "endFrame": 40,
+      "sceneId": 0
+    },
+    {
+      "word": "tiêu",
+      "start": 1.34,
+      "end": 1.55,
+      "startFrame": 40,
+      "endFrame": 47,
+      "sceneId": 0
+    },
+    {
+      "word": "bền",
+      "start": 1.55,
+      "end": 1.74,
+      "startFrame": 47,
+      "endFrame": 52,
+      "sceneId": 0
+    },
+    {
+      "word": "hai",
+      "start": 1.79,
+      "end": 2.06,
+      "startFrame": 54,
+      "endFrame": 62,
+      "sceneId": 0
+    },
+    {
+      "word": "chục",
+      "start": 2.06,
+      "end": 2.4,
+      "startFrame": 62,
+      "endFrame": 72,
+      "sceneId": 0
+    },
+    {
+      "word": "năm,",
+      "start": 2.6,
+      "end": 2.65,
+      "startFrame": 78,
+      "endFrame": 80,
+      "sceneId": 0
+    },
+    {
+      "word": "ông",
+      "start": 2.63,
+      "end": 2.76,
+      "startFrame": 79,
+      "endFrame": 83,
+      "sceneId": 0
+    },
+    {
+      "word": "bà",
+      "start": 2.76,
+      "end": 2.98,
+      "startFrame": 83,
+      "endFrame": 89,
+      "sceneId": 0
+    },
+    {
+      "word": "lại",
+      "start": 2.98,
+      "end": 3.1,
+      "startFrame": 89,
+      "endFrame": 93,
+      "sceneId": 0
+    },
+    {
+      "word": "đi",
+      "start": 3.11,
+      "end": 3.42,
+      "startFrame": 93,
+      "endFrame": 103,
+      "sceneId": 0
+    },
+    {
+      "word": "trồng",
+      "start": 3.42,
+      "end": 3.59,
+      "startFrame": 103,
+      "endFrame": 108,
+      "sceneId": 0
+    },
+    {
+      "word": "cây",
+      "start": 3.59,
+      "end": 3.89,
+      "startFrame": 108,
+      "endFrame": 117,
+      "sceneId": 0
+    },
+    {
+      "word": "rừng.",
+      "start": 3.94,
+      "end": 4.07,
+      "startFrame": 118,
+      "endFrame": 122,
+      "sceneId": 0
+    },
+    {
+      "word": "Hồi",
+      "start": 4.14,
+      "end": 4.54,
+      "startFrame": 124,
+      "endFrame": 136,
+      "sceneId": 1
+    },
+    {
+      "word": "trước",
+      "start": 4.54,
+      "end": 4.89,
+      "startFrame": 136,
+      "endFrame": 147,
+      "sceneId": 1
+    },
+    {
+      "word": "người",
+      "start": 4.89,
+      "end": 4.97,
+      "startFrame": 147,
+      "endFrame": 149,
+      "sceneId": 1
+    },
+    {
+      "word": "ta",
+      "start": 4.97,
+      "end": 5.17,
+      "startFrame": 149,
+      "endFrame": 155,
+      "sceneId": 1
+    },
+    {
+      "word": "đổ",
+      "start": 5.24,
+      "end": 5.39,
+      "startFrame": 157,
+      "endFrame": 162,
+      "sceneId": 1
+    },
+    {
+      "word": "trụ",
+      "start": 5.39,
+      "end": 5.51,
+      "startFrame": 162,
+      "endFrame": 165,
+      "sceneId": 1
+    },
+    {
+      "word": "bê",
+      "start": 5.51,
+      "end": 5.9,
+      "startFrame": 165,
+      "endFrame": 177,
+      "sceneId": 1
+    },
+    {
+      "word": "tông,",
+      "start": 5.9,
+      "end": 6.1,
+      "startFrame": 177,
+      "endFrame": 183,
+      "sceneId": 1
+    },
+    {
+      "word": "phun",
+      "start": 6.1,
+      "end": 6.31,
+      "startFrame": 183,
+      "endFrame": 189,
+      "sceneId": 1
+    },
+    {
+      "word": "sạch",
+      "start": 6.5,
+      "end": 6.7,
+      "startFrame": 195,
+      "endFrame": 201,
+      "sceneId": 1
+    },
+    {
+      "word": "cỏ",
+      "start": 6.7,
+      "end": 6.9,
+      "startFrame": 201,
+      "endFrame": 207,
+      "sceneId": 1
+    },
+    {
+      "word": "trơ",
+      "start": 6.9,
+      "end": 7.16,
+      "startFrame": 207,
+      "endFrame": 215,
+      "sceneId": 1
+    },
+    {
+      "word": "đất",
+      "start": 7.21,
+      "end": 7.48,
+      "startFrame": 216,
+      "endFrame": 224,
+      "sceneId": 1
+    },
+    {
+      "word": "đỏ.",
+      "start": 7.53,
+      "end": 7.73,
+      "startFrame": 226,
+      "endFrame": 232,
+      "sceneId": 1
+    },
+    {
+      "word": "Mấy",
+      "start": 7.73,
+      "end": 7.93,
+      "startFrame": 232,
+      "endFrame": 238,
+      "sceneId": 2
+    },
+    {
+      "word": "vụ",
+      "start": 7.93,
+      "end": 8.15,
+      "startFrame": 238,
+      "endFrame": 245,
+      "sceneId": 2
+    },
+    {
+      "word": "đầu",
+      "start": 8.37,
+      "end": 8.42,
+      "startFrame": 251,
+      "endFrame": 253,
+      "sceneId": 2
+    },
+    {
+      "word": "sai",
+      "start": 8.39,
+      "end": 8.74,
+      "startFrame": 252,
+      "endFrame": 262,
+      "sceneId": 2
+    },
+    {
+      "word": "hạt,",
+      "start": 8.74,
+      "end": 8.99,
+      "startFrame": 262,
+      "endFrame": 270,
+      "sceneId": 2
+    },
+    {
+      "word": "rồi",
+      "start": 8.99,
+      "end": 9.29,
+      "startFrame": 270,
+      "endFrame": 279,
+      "sceneId": 2
+    },
+    {
+      "word": "nắng",
+      "start": 9.29,
+      "end": 9.48,
+      "startFrame": 279,
+      "endFrame": 284,
+      "sceneId": 2
+    },
+    {
+      "word": "nung",
+      "start": 9.49,
+      "end": 9.84,
+      "startFrame": 285,
+      "endFrame": 295,
+      "sceneId": 2
+    },
+    {
+      "word": "trụ",
+      "start": 9.84,
+      "end": 10.09,
+      "startFrame": 295,
+      "endFrame": 303,
+      "sceneId": 2
+    },
+    {
+      "word": "nóng",
+      "start": 10.09,
+      "end": 10.39,
+      "startFrame": 303,
+      "endFrame": 312,
+      "sceneId": 2
+    },
+    {
+      "word": "rát,",
+      "start": 10.39,
+      "end": 10.58,
+      "startFrame": 312,
+      "endFrame": 317,
+      "sceneId": 2
+    },
+    {
+      "word": "rễ",
+      "start": 10.59,
+      "end": 10.89,
+      "startFrame": 318,
+      "endFrame": 327,
+      "sceneId": 2
+    },
+    {
+      "word": "kiệt",
+      "start": 10.89,
+      "end": 11.26,
+      "startFrame": 327,
+      "endFrame": 338,
+      "sceneId": 2
+    },
+    {
+      "word": "dần.",
+      "start": 10.89,
+      "end": 11.26,
+      "startFrame": 327,
+      "endFrame": 338,
+      "sceneId": 2
+    },
+    {
+      "word": "Mưa",
+      "start": 11.31,
+      "end": 11.43,
+      "startFrame": 339,
+      "endFrame": 343,
+      "sceneId": 3
+    },
+    {
+      "word": "dầm",
+      "start": 11.5,
+      "end": 11.73,
+      "startFrame": 345,
+      "endFrame": 352,
+      "sceneId": 3
+    },
+    {
+      "word": "úng",
+      "start": 11.73,
+      "end": 11.92,
+      "startFrame": 352,
+      "endFrame": 358,
+      "sceneId": 3
+    },
+    {
+      "word": "nước,",
+      "start": 11.92,
+      "end": 12.41,
+      "startFrame": 358,
+      "endFrame": 372,
+      "sceneId": 3
+    },
+    {
+      "word": "nấm",
+      "start": 12.41,
+      "end": 12.67,
+      "startFrame": 372,
+      "endFrame": 380,
+      "sceneId": 3
+    },
+    {
+      "word": "ăn",
+      "start": 12.67,
+      "end": 12.83,
+      "startFrame": 380,
+      "endFrame": 385,
+      "sceneId": 3
+    },
+    {
+      "word": "thối",
+      "start": 12.83,
+      "end": 13.14,
+      "startFrame": 385,
+      "endFrame": 394,
+      "sceneId": 3
+    },
+    {
+      "word": "rễ,",
+      "start": 13.14,
+      "end": 13.54,
+      "startFrame": 394,
+      "endFrame": 406,
+      "sceneId": 3
+    },
+    {
+      "word": "cả",
+      "start": 13.54,
+      "end": 13.66,
+      "startFrame": 406,
+      "endFrame": 410,
+      "sceneId": 3
+    },
+    {
+      "word": "vườn",
+      "start": 13.8,
+      "end": 14.11,
+      "startFrame": 414,
+      "endFrame": 423,
+      "sceneId": 3
+    },
+    {
+      "word": "chết",
+      "start": 14.11,
+      "end": 14.42,
+      "startFrame": 423,
+      "endFrame": 433,
+      "sceneId": 3
+    },
+    {
+      "word": "rụi",
+      "start": 14.42,
+      "end": 14.68,
+      "startFrame": 433,
+      "endFrame": 440,
+      "sceneId": 3
+    },
+    {
+      "word": "sau",
+      "start": 14.68,
+      "end": 14.84,
+      "startFrame": 440,
+      "endFrame": 445,
+      "sceneId": 3
+    },
+    {
+      "word": "vài",
+      "start": 14.84,
+      "end": 15.05,
+      "startFrame": 445,
+      "endFrame": 452,
+      "sceneId": 3
+    },
+    {
+      "word": "mùa.",
+      "start": 15.05,
+      "end": 15.2,
+      "startFrame": 452,
+      "endFrame": 456,
+      "sceneId": 3
+    },
+    {
+      "word": "Vậy",
+      "start": 15.36,
+      "end": 15.49,
+      "startFrame": 461,
+      "endFrame": 465,
+      "sceneId": 4
+    },
+    {
+      "word": "thì",
+      "start": 15.56,
+      "end": 15.74,
+      "startFrame": 467,
+      "endFrame": 472,
+      "sceneId": 4
+    },
+    {
+      "word": "ông",
+      "start": 15.74,
+      "end": 15.93,
+      "startFrame": 472,
+      "endFrame": 478,
+      "sceneId": 4
+    },
+    {
+      "word": "bỏ",
+      "start": 15.93,
+      "end": 16,
+      "startFrame": 478,
+      "endFrame": 480,
+      "sceneId": 4
+    },
+    {
+      "word": "trụ",
+      "start": 16.2,
+      "end": 16.34,
+      "startFrame": 486,
+      "endFrame": 490,
+      "sceneId": 4
+    },
+    {
+      "word": "cứng,",
+      "start": 16.34,
+      "end": 16.71,
+      "startFrame": 490,
+      "endFrame": 501,
+      "sceneId": 4
+    },
+    {
+      "word": "trồng",
+      "start": 16.71,
+      "end": 17.04,
+      "startFrame": 501,
+      "endFrame": 511,
+      "sceneId": 4
+    },
+    {
+      "word": "cây",
+      "start": 17.04,
+      "end": 17.22,
+      "startFrame": 511,
+      "endFrame": 517,
+      "sceneId": 4
+    },
+    {
+      "word": "muồng",
+      "start": 17.22,
+      "end": 17.55,
+      "startFrame": 517,
+      "endFrame": 527,
+      "sceneId": 4
+    },
+    {
+      "word": "đen",
+      "start": 17.55,
+      "end": 17.73,
+      "startFrame": 527,
+      "endFrame": 532,
+      "sceneId": 4
+    },
+    {
+      "word": "họ",
+      "start": 17.92,
+      "end": 18.01,
+      "startFrame": 538,
+      "endFrame": 540,
+      "sceneId": 4
+    },
+    {
+      "word": "đậu",
+      "start": 18.01,
+      "end": 18.28,
+      "startFrame": 540,
+      "endFrame": 548,
+      "sceneId": 4
+    },
+    {
+      "word": "làm",
+      "start": 18.28,
+      "end": 18.47,
+      "startFrame": 548,
+      "endFrame": 554,
+      "sceneId": 4
+    },
+    {
+      "word": "trụ",
+      "start": 18.47,
+      "end": 18.7,
+      "startFrame": 554,
+      "endFrame": 561,
+      "sceneId": 4
+    },
+    {
+      "word": "sống.",
+      "start": 18.7,
+      "end": 19.22,
+      "startFrame": 561,
+      "endFrame": 577,
+      "sceneId": 4
+    },
+    {
+      "word": "Muồng",
+      "start": 19.29,
+      "end": 19.62,
+      "startFrame": 579,
+      "endFrame": 589,
+      "sceneId": 5
+    },
+    {
+      "word": "đâm",
+      "start": 19.62,
+      "end": 19.89,
+      "startFrame": 589,
+      "endFrame": 597,
+      "sceneId": 5
+    },
+    {
+      "word": "rễ",
+      "start": 19.89,
+      "end": 20.12,
+      "startFrame": 597,
+      "endFrame": 604,
+      "sceneId": 5
+    },
+    {
+      "word": "cọc",
+      "start": 20.12,
+      "end": 20.39,
+      "startFrame": 604,
+      "endFrame": 612,
+      "sceneId": 5
+    },
+    {
+      "word": "ăn",
+      "start": 20.39,
+      "end": 20.49,
+      "startFrame": 612,
+      "endFrame": 615,
+      "sceneId": 5
+    },
+    {
+      "word": "sâu,",
+      "start": 20.56,
+      "end": 20.89,
+      "startFrame": 617,
+      "endFrame": 627,
+      "sceneId": 5
+    },
+    {
+      "word": "hút",
+      "start": 20.89,
+      "end": 21.11,
+      "startFrame": 627,
+      "endFrame": 633,
+      "sceneId": 5
+    },
+    {
+      "word": "nước",
+      "start": 21.11,
+      "end": 21.51,
+      "startFrame": 633,
+      "endFrame": 645,
+      "sceneId": 5
+    },
+    {
+      "word": "úng",
+      "start": 21.51,
+      "end": 21.63,
+      "startFrame": 645,
+      "endFrame": 649,
+      "sceneId": 5
+    },
+    {
+      "word": "mùa",
+      "start": 21.78,
+      "end": 21.94,
+      "startFrame": 653,
+      "endFrame": 658,
+      "sceneId": 5
+    },
+    {
+      "word": "mưa,",
+      "start": 21.94,
+      "end": 22.27,
+      "startFrame": 658,
+      "endFrame": 668,
+      "sceneId": 5
+    },
+    {
+      "word": "giữ",
+      "start": 22.27,
+      "end": 22.77,
+      "startFrame": 668,
+      "endFrame": 683,
+      "sceneId": 5
+    },
+    {
+      "word": "ẩm",
+      "start": 22.77,
+      "end": 22.98,
+      "startFrame": 683,
+      "endFrame": 689,
+      "sceneId": 5
+    },
+    {
+      "word": "mùa",
+      "start": 22.98,
+      "end": 23.42,
+      "startFrame": 689,
+      "endFrame": 703,
+      "sceneId": 5
+    },
+    {
+      "word": "khô.",
+      "start": 23.47,
+      "end": 23.59,
+      "startFrame": 704,
+      "endFrame": 708,
+      "sceneId": 5
+    },
+    {
+      "word": "Tán",
+      "start": 23.66,
+      "end": 23.86,
+      "startFrame": 710,
+      "endFrame": 716,
+      "sceneId": 6
+    },
+    {
+      "word": "cây",
+      "start": 23.86,
+      "end": 24.03,
+      "startFrame": 716,
+      "endFrame": 721,
+      "sceneId": 6
+    },
+    {
+      "word": "che",
+      "start": 24.03,
+      "end": 24.37,
+      "startFrame": 721,
+      "endFrame": 731,
+      "sceneId": 6
+    },
+    {
+      "word": "nắng",
+      "start": 24.37,
+      "end": 24.64,
+      "startFrame": 731,
+      "endFrame": 739,
+      "sceneId": 6
+    },
+    {
+      "word": "dịu",
+      "start": 24.64,
+      "end": 25.26,
+      "startFrame": 739,
+      "endFrame": 758,
+      "sceneId": 6
+    },
+    {
+      "word": "xuống,",
+      "start": 25.26,
+      "end": 25.5,
+      "startFrame": 758,
+      "endFrame": 765,
+      "sceneId": 6
+    },
+    {
+      "word": "dây",
+      "start": 25.5,
+      "end": 25.8,
+      "startFrame": 765,
+      "endFrame": 774,
+      "sceneId": 6
+    },
+    {
+      "word": "tiêu",
+      "start": 25.8,
+      "end": 26.04,
+      "startFrame": 774,
+      "endFrame": 781,
+      "sceneId": 6
+    },
+    {
+      "word": "bám",
+      "start": 26.04,
+      "end": 26.28,
+      "startFrame": 781,
+      "endFrame": 788,
+      "sceneId": 6
+    },
+    {
+      "word": "vỏ",
+      "start": 26.28,
+      "end": 26.68,
+      "startFrame": 788,
+      "endFrame": 800,
+      "sceneId": 6
+    },
+    {
+      "word": "nhám",
+      "start": 26.73,
+      "end": 26.88,
+      "startFrame": 802,
+      "endFrame": 806,
+      "sceneId": 6
+    },
+    {
+      "word": "leo",
+      "start": 26.88,
+      "end": 27.12,
+      "startFrame": 806,
+      "endFrame": 814,
+      "sceneId": 6
+    },
+    {
+      "word": "xanh",
+      "start": 27.12,
+      "end": 27.34,
+      "startFrame": 814,
+      "endFrame": 820,
+      "sceneId": 6
+    },
+    {
+      "word": "mát.",
+      "start": 27.42,
+      "end": 27.51,
+      "startFrame": 823,
+      "endFrame": 825,
+      "sceneId": 6
+    },
+    {
+      "word": "Lá",
+      "start": 27.51,
+      "end": 27.84,
+      "startFrame": 825,
+      "endFrame": 835,
+      "sceneId": 7
+    },
+    {
+      "word": "muồng",
+      "start": 27.84,
+      "end": 28.06,
+      "startFrame": 835,
+      "endFrame": 842,
+      "sceneId": 7
+    },
+    {
+      "word": "rụng",
+      "start": 28.27,
+      "end": 28.39,
+      "startFrame": 848,
+      "endFrame": 852,
+      "sceneId": 7
+    },
+    {
+      "word": "thành",
+      "start": 28.39,
+      "end": 28.65,
+      "startFrame": 852,
+      "endFrame": 860,
+      "sceneId": 7
+    },
+    {
+      "word": "thảm",
+      "start": 28.7,
+      "end": 28.89,
+      "startFrame": 861,
+      "endFrame": 867,
+      "sceneId": 7
+    },
+    {
+      "word": "mục",
+      "start": 28.89,
+      "end": 29.12,
+      "startFrame": 867,
+      "endFrame": 874,
+      "sceneId": 7
+    },
+    {
+      "word": "giàu",
+      "start": 29.12,
+      "end": 29.46,
+      "startFrame": 874,
+      "endFrame": 884,
+      "sceneId": 7
+    },
+    {
+      "word": "đạm,",
+      "start": 29.51,
+      "end": 29.62,
+      "startFrame": 885,
+      "endFrame": 889,
+      "sceneId": 7
+    },
+    {
+      "word": "giun",
+      "start": 29.62,
+      "end": 29.78,
+      "startFrame": 889,
+      "endFrame": 893,
+      "sceneId": 7
+    },
+    {
+      "word": "đất",
+      "start": 29.98,
+      "end": 30.09,
+      "startFrame": 899,
+      "endFrame": 903,
+      "sceneId": 7
+    },
+    {
+      "word": "lên",
+      "start": 30.09,
+      "end": 30.32,
+      "startFrame": 903,
+      "endFrame": 910,
+      "sceneId": 7
+    },
+    {
+      "word": "xới",
+      "start": 30.32,
+      "end": 30.5,
+      "startFrame": 910,
+      "endFrame": 915,
+      "sceneId": 7
+    },
+    {
+      "word": "tơi",
+      "start": 30.5,
+      "end": 30.94,
+      "startFrame": 915,
+      "endFrame": 928,
+      "sceneId": 7
+    },
+    {
+      "word": "đất.",
+      "start": 31.01,
+      "end": 31.06,
+      "startFrame": 930,
+      "endFrame": 932,
+      "sceneId": 7
+    },
+    {
+      "word": "Vi",
+      "start": 31.04,
+      "end": 31.23,
+      "startFrame": 931,
+      "endFrame": 937,
+      "sceneId": 8
+    },
+    {
+      "word": "sinh",
+      "start": 31.23,
+      "end": 31.47,
+      "startFrame": 937,
+      "endFrame": 944,
+      "sceneId": 8
+    },
+    {
+      "word": "vật",
+      "start": 31.47,
+      "end": 31.61,
+      "startFrame": 944,
+      "endFrame": 948,
+      "sceneId": 8
+    },
+    {
+      "word": "có",
+      "start": 31.61,
+      "end": 31.85,
+      "startFrame": 948,
+      "endFrame": 956,
+      "sceneId": 8
+    },
+    {
+      "word": "lợi",
+      "start": 31.85,
+      "end": 32.02,
+      "startFrame": 956,
+      "endFrame": 961,
+      "sceneId": 8
+    },
+    {
+      "word": "sinh",
+      "start": 32.07,
+      "end": 32.21,
+      "startFrame": 962,
+      "endFrame": 966,
+      "sceneId": 8
+    },
+    {
+      "word": "sôi",
+      "start": 32.28,
+      "end": 32.47,
+      "startFrame": 968,
+      "endFrame": 974,
+      "sceneId": 8
+    },
+    {
+      "word": "quanh",
+      "start": 32.47,
+      "end": 32.75,
+      "startFrame": 974,
+      "endFrame": 983,
+      "sceneId": 8
+    },
+    {
+      "word": "rễ,",
+      "start": 32.75,
+      "end": 33.02,
+      "startFrame": 983,
+      "endFrame": 991,
+      "sceneId": 8
+    },
+    {
+      "word": "đánh",
+      "start": 33.07,
+      "end": 33.34,
+      "startFrame": 992,
+      "endFrame": 1000,
+      "sceneId": 8
+    },
+    {
+      "word": "đuổi",
+      "start": 33.42,
+      "end": 33.6,
+      "startFrame": 1003,
+      "endFrame": 1008,
+      "sceneId": 8
+    },
+    {
+      "word": "nấm",
+      "start": 33.6,
+      "end": 33.84,
+      "startFrame": 1008,
+      "endFrame": 1015,
+      "sceneId": 8
+    },
+    {
+      "word": "hại",
+      "start": 33.6,
+      "end": 33.84,
+      "startFrame": 1008,
+      "endFrame": 1015,
+      "sceneId": 8
+    },
+    {
+      "word": "tiêu.",
+      "start": 33.84,
+      "end": 34.2,
+      "startFrame": 1015,
+      "endFrame": 1026,
+      "sceneId": 8
+    },
+    {
+      "word": "Dưới",
+      "start": 34.28,
+      "end": 34.55,
+      "startFrame": 1028,
+      "endFrame": 1037,
+      "sceneId": 9
+    },
+    {
+      "word": "chân",
+      "start": 34.55,
+      "end": 34.77,
+      "startFrame": 1037,
+      "endFrame": 1043,
+      "sceneId": 9
+    },
+    {
+      "word": "trụ,",
+      "start": 34.77,
+      "end": 35.08,
+      "startFrame": 1043,
+      "endFrame": 1052,
+      "sceneId": 9
+    },
+    {
+      "word": "bà",
+      "start": 35.12,
+      "end": 35.21,
+      "startFrame": 1054,
+      "endFrame": 1056,
+      "sceneId": 9
+    },
+    {
+      "word": "giữ",
+      "start": 35.21,
+      "end": 35.43,
+      "startFrame": 1056,
+      "endFrame": 1063,
+      "sceneId": 9
+    },
+    {
+      "word": "thảm",
+      "start": 35.43,
+      "end": 35.69,
+      "startFrame": 1063,
+      "endFrame": 1071,
+      "sceneId": 9
+    },
+    {
+      "word": "cỏ",
+      "start": 35.69,
+      "end": 35.86,
+      "startFrame": 1071,
+      "endFrame": 1076,
+      "sceneId": 9
+    },
+    {
+      "word": "thấp",
+      "start": 35.86,
+      "end": 36.18,
+      "startFrame": 1076,
+      "endFrame": 1085,
+      "sceneId": 9
+    },
+    {
+      "word": "che",
+      "start": 36.23,
+      "end": 36.32,
+      "startFrame": 1087,
+      "endFrame": 1090,
+      "sceneId": 9
+    },
+    {
+      "word": "nắng",
+      "start": 36.37,
+      "end": 36.62,
+      "startFrame": 1091,
+      "endFrame": 1099,
+      "sceneId": 9
+    },
+    {
+      "word": "cho",
+      "start": 36.62,
+      "end": 36.67,
+      "startFrame": 1099,
+      "endFrame": 1100,
+      "sceneId": 9
+    },
+    {
+      "word": "đất",
+      "start": 36.84,
+      "end": 37.02,
+      "startFrame": 1105,
+      "endFrame": 1111,
+      "sceneId": 9
+    },
+    {
+      "word": "khỏi",
+      "start": 37.02,
+      "end": 37.29,
+      "startFrame": 1111,
+      "endFrame": 1119,
+      "sceneId": 9
+    },
+    {
+      "word": "nứt.",
+      "start": 37.29,
+      "end": 37.66,
+      "startFrame": 1119,
+      "endFrame": 1130,
+      "sceneId": 9
+    },
+    {
+      "word": "Nhưng",
+      "start": 37.73,
+      "end": 37.96,
+      "startFrame": 1132,
+      "endFrame": 1139,
+      "sceneId": 10
+    },
+    {
+      "word": "tán",
+      "start": 37.96,
+      "end": 38.16,
+      "startFrame": 1139,
+      "endFrame": 1145,
+      "sceneId": 10
+    },
+    {
+      "word": "rậm",
+      "start": 38.16,
+      "end": 38.41,
+      "startFrame": 1145,
+      "endFrame": 1152,
+      "sceneId": 10
+    },
+    {
+      "word": "quá",
+      "start": 38.55,
+      "end": 38.61,
+      "startFrame": 1157,
+      "endFrame": 1158,
+      "sceneId": 10
+    },
+    {
+      "word": "thì",
+      "start": 38.61,
+      "end": 38.81,
+      "startFrame": 1158,
+      "endFrame": 1164,
+      "sceneId": 10
+    },
+    {
+      "word": "thiếu",
+      "start": 38.81,
+      "end": 39.16,
+      "startFrame": 1164,
+      "endFrame": 1175,
+      "sceneId": 10
+    },
+    {
+      "word": "nắng,",
+      "start": 39.16,
+      "end": 39.56,
+      "startFrame": 1175,
+      "endFrame": 1187,
+      "sceneId": 10
+    },
+    {
+      "word": "vườn",
+      "start": 39.56,
+      "end": 40.07,
+      "startFrame": 1187,
+      "endFrame": 1202,
+      "sceneId": 10
+    },
+    {
+      "word": "ẩm",
+      "start": 40.21,
+      "end": 40.41,
+      "startFrame": 1206,
+      "endFrame": 1212,
+      "sceneId": 10
+    },
+    {
+      "word": "thấp",
+      "start": 40.41,
+      "end": 40.66,
+      "startFrame": 1212,
+      "endFrame": 1220,
+      "sceneId": 10
+    },
+    {
+      "word": "lại",
+      "start": 40.66,
+      "end": 40.86,
+      "startFrame": 1220,
+      "endFrame": 1226,
+      "sceneId": 10
+    },
+    {
+      "word": "sinh",
+      "start": 40.86,
+      "end": 41.14,
+      "startFrame": 1226,
+      "endFrame": 1234,
+      "sceneId": 10
+    },
+    {
+      "word": "nấm.",
+      "start": 41.19,
+      "end": 41.31,
+      "startFrame": 1236,
+      "endFrame": 1239,
+      "sceneId": 10
+    },
+    {
+      "word": "Còn",
+      "start": 41.38,
+      "end": 41.59,
+      "startFrame": 1241,
+      "endFrame": 1248,
+      "sceneId": 11
+    },
+    {
+      "word": "tỉa",
+      "start": 41.59,
+      "end": 41.82,
+      "startFrame": 1248,
+      "endFrame": 1255,
+      "sceneId": 11
+    },
+    {
+      "word": "cụt",
+      "start": 41.89,
+      "end": 42.04,
+      "startFrame": 1257,
+      "endFrame": 1261,
+      "sceneId": 11
+    },
+    {
+      "word": "sát",
+      "start": 42.04,
+      "end": 42.29,
+      "startFrame": 1261,
+      "endFrame": 1269,
+      "sceneId": 11
+    },
+    {
+      "word": "thân",
+      "start": 42.29,
+      "end": 42.41,
+      "startFrame": 1269,
+      "endFrame": 1272,
+      "sceneId": 11
+    },
+    {
+      "word": "là",
+      "start": 42.48,
+      "end": 42.79,
+      "startFrame": 1274,
+      "endFrame": 1284,
+      "sceneId": 11
+    },
+    {
+      "word": "muồng",
+      "start": 42.79,
+      "end": 43.14,
+      "startFrame": 1284,
+      "endFrame": 1294,
+      "sceneId": 11
+    },
+    {
+      "word": "sốc,",
+      "start": 43.14,
+      "end": 43.44,
+      "startFrame": 1294,
+      "endFrame": 1303,
+      "sceneId": 11
+    },
+    {
+      "word": "chết",
+      "start": 43.44,
+      "end": 43.54,
+      "startFrame": 1303,
+      "endFrame": 1306,
+      "sceneId": 11
+    },
+    {
+      "word": "kéo",
+      "start": 43.74,
+      "end": 43.84,
+      "startFrame": 1312,
+      "endFrame": 1315,
+      "sceneId": 11
+    },
+    {
+      "word": "theo",
+      "start": 43.84,
+      "end": 44.04,
+      "startFrame": 1315,
+      "endFrame": 1321,
+      "sceneId": 11
+    },
+    {
+      "word": "dây",
+      "start": 44.04,
+      "end": 44.38,
+      "startFrame": 1321,
+      "endFrame": 1331,
+      "sceneId": 11
+    },
+    {
+      "word": "tiêu.",
+      "start": 44.43,
+      "end": 44.55,
+      "startFrame": 1333,
+      "endFrame": 1337,
+      "sceneId": 11
+    },
+    {
+      "word": "Nên",
+      "start": 44.62,
+      "end": 44.78,
+      "startFrame": 1339,
+      "endFrame": 1343,
+      "sceneId": 12
+    },
+    {
+      "word": "mùa",
+      "start": 44.78,
+      "end": 45.05,
+      "startFrame": 1343,
+      "endFrame": 1352,
+      "sceneId": 12
+    },
+    {
+      "word": "mưa",
+      "start": 45.27,
+      "end": 45.32,
+      "startFrame": 1358,
+      "endFrame": 1360,
+      "sceneId": 12
+    },
+    {
+      "word": "ông",
+      "start": 45.28,
+      "end": 45.47,
+      "startFrame": 1358,
+      "endFrame": 1364,
+      "sceneId": 12
+    },
+    {
+      "word": "rong",
+      "start": 45.51,
+      "end": 45.73,
+      "startFrame": 1365,
+      "endFrame": 1372,
+      "sceneId": 12
+    },
+    {
+      "word": "tỉa",
+      "start": 45.73,
+      "end": 45.98,
+      "startFrame": 1372,
+      "endFrame": 1379,
+      "sceneId": 12
+    },
+    {
+      "word": "vừa",
+      "start": 45.98,
+      "end": 46.32,
+      "startFrame": 1379,
+      "endFrame": 1390,
+      "sceneId": 12
+    },
+    {
+      "word": "đủ,",
+      "start": 46.37,
+      "end": 46.63,
+      "startFrame": 1391,
+      "endFrame": 1399,
+      "sceneId": 12
+    },
+    {
+      "word": "chừa",
+      "start": 46.63,
+      "end": 46.78,
+      "startFrame": 1399,
+      "endFrame": 1403,
+      "sceneId": 12
+    },
+    {
+      "word": "ngọn",
+      "start": 46.98,
+      "end": 47.08,
+      "startFrame": 1409,
+      "endFrame": 1412,
+      "sceneId": 12
+    },
+    {
+      "word": "cho",
+      "start": 47.08,
+      "end": 47.38,
+      "startFrame": 1412,
+      "endFrame": 1421,
+      "sceneId": 12
+    },
+    {
+      "word": "nắng",
+      "start": 47.38,
+      "end": 47.63,
+      "startFrame": 1421,
+      "endFrame": 1429,
+      "sceneId": 12
+    },
+    {
+      "word": "lọt",
+      "start": 47.63,
+      "end": 48.12,
+      "startFrame": 1429,
+      "endFrame": 1444,
+      "sceneId": 12
+    },
+    {
+      "word": "xuống.",
+      "start": 48,
+      "end": 48.11,
+      "startFrame": 1440,
+      "endFrame": 1443,
+      "sceneId": 12
+    },
+    {
+      "word": "Cành",
+      "start": 48.31,
+      "end": 48.43,
+      "startFrame": 1449,
+      "endFrame": 1453,
+      "sceneId": 13
+    },
+    {
+      "word": "lá",
+      "start": 48.43,
+      "end": 48.63,
+      "startFrame": 1453,
+      "endFrame": 1459,
+      "sceneId": 13
+    },
+    {
+      "word": "cắt",
+      "start": 48.71,
+      "end": 48.77,
+      "startFrame": 1461,
+      "endFrame": 1463,
+      "sceneId": 13
+    },
+    {
+      "word": "ra",
+      "start": 48.87,
+      "end": 49.08,
+      "startFrame": 1466,
+      "endFrame": 1472,
+      "sceneId": 13
+    },
+    {
+      "word": "lại",
+      "start": 49.08,
+      "end": 49.29,
+      "startFrame": 1472,
+      "endFrame": 1479,
+      "sceneId": 13
+    },
+    {
+      "word": "tủ",
+      "start": 49.29,
+      "end": 49.67,
+      "startFrame": 1479,
+      "endFrame": 1490,
+      "sceneId": 13
+    },
+    {
+      "word": "dưới",
+      "start": 49.67,
+      "end": 50.09,
+      "startFrame": 1490,
+      "endFrame": 1503,
+      "sceneId": 13
+    },
+    {
+      "word": "gốc,",
+      "start": 50.13,
+      "end": 50.31,
+      "startFrame": 1504,
+      "endFrame": 1509,
+      "sceneId": 13
+    },
+    {
+      "word": "mục",
+      "start": 50.31,
+      "end": 50.54,
+      "startFrame": 1509,
+      "endFrame": 1516,
+      "sceneId": 13
+    },
+    {
+      "word": "thành",
+      "start": 50.65,
+      "end": 50.8,
+      "startFrame": 1520,
+      "endFrame": 1524,
+      "sceneId": 13
+    },
+    {
+      "word": "phân",
+      "start": 50.8,
+      "end": 51.02,
+      "startFrame": 1524,
+      "endFrame": 1531,
+      "sceneId": 13
+    },
+    {
+      "word": "nuôi",
+      "start": 51.02,
+      "end": 51.19,
+      "startFrame": 1531,
+      "endFrame": 1536,
+      "sceneId": 13
+    },
+    {
+      "word": "cây",
+      "start": 51.19,
+      "end": 51.48,
+      "startFrame": 1536,
+      "endFrame": 1544,
+      "sceneId": 13
+    },
+    {
+      "word": "tiêu.",
+      "start": 51.48,
+      "end": 51.61,
+      "startFrame": 1544,
+      "endFrame": 1548,
+      "sceneId": 13
+    },
+    {
+      "word": "Ít",
+      "start": 51.79,
+      "end": 52.05,
+      "startFrame": 1554,
+      "endFrame": 1562,
+      "sceneId": 14
+    },
+    {
+      "word": "thuốc",
+      "start": 52.05,
+      "end": 52.42,
+      "startFrame": 1562,
+      "endFrame": 1573,
+      "sceneId": 14
+    },
+    {
+      "word": "sâu,",
+      "start": 52.42,
+      "end": 52.68,
+      "startFrame": 1573,
+      "endFrame": 1580,
+      "sceneId": 14
+    },
+    {
+      "word": "hạt",
+      "start": 52.68,
+      "end": 52.94,
+      "startFrame": 1580,
+      "endFrame": 1588,
+      "sceneId": 14
+    },
+    {
+      "word": "tiêu",
+      "start": 52.94,
+      "end": 53.2,
+      "startFrame": 1588,
+      "endFrame": 1596,
+      "sceneId": 14
+    },
+    {
+      "word": "chín",
+      "start": 53.2,
+      "end": 53.42,
+      "startFrame": 1596,
+      "endFrame": 1603,
+      "sceneId": 14
+    },
+    {
+      "word": "đỏ",
+      "start": 53.49,
+      "end": 53.69,
+      "startFrame": 1605,
+      "endFrame": 1611,
+      "sceneId": 14
+    },
+    {
+      "word": "chắc",
+      "start": 53.69,
+      "end": 53.9,
+      "startFrame": 1611,
+      "endFrame": 1617,
+      "sceneId": 14
+    },
+    {
+      "word": "mẩy",
+      "start": 53.9,
+      "end": 54.08,
+      "startFrame": 1617,
+      "endFrame": 1622,
+      "sceneId": 14
+    },
+    {
+      "word": "đem",
+      "start": 54.08,
+      "end": 54.13,
+      "startFrame": 1622,
+      "endFrame": 1624,
+      "sceneId": 14
+    },
+    {
+      "word": "đi",
+      "start": 54.25,
+      "end": 54.38,
+      "startFrame": 1628,
+      "endFrame": 1631,
+      "sceneId": 14
+    },
+    {
+      "word": "bán",
+      "start": 54.38,
+      "end": 54.69,
+      "startFrame": 1631,
+      "endFrame": 1641,
+      "sceneId": 14
+    },
+    {
+      "word": "nước",
+      "start": 54.69,
+      "end": 55,
+      "startFrame": 1641,
+      "endFrame": 1650,
+      "sceneId": 14
+    },
+    {
+      "word": "ngoài.",
+      "start": 55.06,
+      "end": 55.26,
+      "startFrame": 1652,
+      "endFrame": 1658,
+      "sceneId": 14
+    },
+    {
+      "word": "Gió",
+      "start": 55.26,
+      "end": 55.52,
+      "startFrame": 1658,
+      "endFrame": 1666,
+      "sceneId": 15
+    },
+    {
+      "word": "bão",
+      "start": 55.52,
+      "end": 55.97,
+      "startFrame": 1666,
+      "endFrame": 1679,
+      "sceneId": 15
+    },
+    {
+      "word": "tới,",
+      "start": 55.52,
+      "end": 55.97,
+      "startFrame": 1666,
+      "endFrame": 1679,
+      "sceneId": 15
+    },
+    {
+      "word": "hàng",
+      "start": 55.97,
+      "end": 56.2,
+      "startFrame": 1679,
+      "endFrame": 1686,
+      "sceneId": 15
+    },
+    {
+      "word": "trụ",
+      "start": 56.2,
+      "end": 56.43,
+      "startFrame": 1686,
+      "endFrame": 1693,
+      "sceneId": 15
+    },
+    {
+      "word": "sống",
+      "start": 56.43,
+      "end": 56.74,
+      "startFrame": 1693,
+      "endFrame": 1702,
+      "sceneId": 15
+    },
+    {
+      "word": "chắn",
+      "start": 56.74,
+      "end": 56.94,
+      "startFrame": 1702,
+      "endFrame": 1708,
+      "sceneId": 15
+    },
+    {
+      "word": "gió",
+      "start": 56.99,
+      "end": 57.15,
+      "startFrame": 1710,
+      "endFrame": 1715,
+      "sceneId": 15
+    },
+    {
+      "word": "trước,",
+      "start": 57.15,
+      "end": 57.4,
+      "startFrame": 1715,
+      "endFrame": 1722,
+      "sceneId": 15
+    },
+    {
+      "word": "vườn",
+      "start": 57.57,
+      "end": 57.87,
+      "startFrame": 1727,
+      "endFrame": 1736,
+      "sceneId": 15
+    },
+    {
+      "word": "tiêu",
+      "start": 57.87,
+      "end": 58.12,
+      "startFrame": 1736,
+      "endFrame": 1744,
+      "sceneId": 15
+    },
+    {
+      "word": "còn",
+      "start": 58.12,
+      "end": 58.2,
+      "startFrame": 1744,
+      "endFrame": 1746,
+      "sceneId": 15
+    },
+    {
+      "word": "nguyên.",
+      "start": 58.37,
+      "end": 58.68,
+      "startFrame": 1751,
+      "endFrame": 1760,
+      "sceneId": 15
+    },
+    {
+      "word": "Chiều",
+      "start": 58.75,
+      "end": 59.03,
+      "startFrame": 1763,
+      "endFrame": 1771,
+      "sceneId": 16
+    },
+    {
+      "word": "dứt",
+      "start": 59.03,
+      "end": 59.28,
+      "startFrame": 1771,
+      "endFrame": 1778,
+      "sceneId": 16
+    },
+    {
+      "word": "mưa,",
+      "start": 59.28,
+      "end": 59.59,
+      "startFrame": 1778,
+      "endFrame": 1788,
+      "sceneId": 16
+    },
+    {
+      "word": "ông",
+      "start": 59.59,
+      "end": 59.78,
+      "startFrame": 1788,
+      "endFrame": 1793,
+      "sceneId": 16
+    },
+    {
+      "word": "ngồi",
+      "start": 59.78,
+      "end": 60.06,
+      "startFrame": 1793,
+      "endFrame": 1802,
+      "sceneId": 16
+    },
+    {
+      "word": "nhấp",
+      "start": 60.06,
+      "end": 60.34,
+      "startFrame": 1802,
+      "endFrame": 1810,
+      "sceneId": 16
+    },
+    {
+      "word": "trà",
+      "start": 60.34,
+      "end": 60.56,
+      "startFrame": 1810,
+      "endFrame": 1817,
+      "sceneId": 16
+    },
+    {
+      "word": "nghe",
+      "start": 60.63,
+      "end": 60.73,
+      "startFrame": 1819,
+      "endFrame": 1822,
+      "sceneId": 16
+    },
+    {
+      "word": "dế",
+      "start": 60.8,
+      "end": 60.99,
+      "startFrame": 1824,
+      "endFrame": 1830,
+      "sceneId": 16
+    },
+    {
+      "word": "kêu",
+      "start": 60.99,
+      "end": 61.2,
+      "startFrame": 1830,
+      "endFrame": 1836,
+      "sceneId": 16
+    },
+    {
+      "word": "dưới",
+      "start": 61.2,
+      "end": 61.58,
+      "startFrame": 1836,
+      "endFrame": 1847,
+      "sceneId": 16
+    },
+    {
+      "word": "tán",
+      "start": 61.58,
+      "end": 61.79,
+      "startFrame": 1847,
+      "endFrame": 1854,
+      "sceneId": 16
+    },
+    {
+      "word": "xanh.",
+      "start": 61.79,
+      "end": 62.06,
+      "startFrame": 1854,
+      "endFrame": 1862,
+      "sceneId": 16
+    },
+    {
+      "word": "Cây",
+      "start": 62.11,
+      "end": 62.23,
+      "startFrame": 1863,
+      "endFrame": 1867,
+      "sceneId": 17
+    },
+    {
+      "word": "giữ",
+      "start": 62.3,
+      "end": 62.53,
+      "startFrame": 1869,
+      "endFrame": 1876,
+      "sceneId": 17
+    },
+    {
+      "word": "đất,",
+      "start": 62.53,
+      "end": 62.99,
+      "startFrame": 1876,
+      "endFrame": 1890,
+      "sceneId": 17
+    },
+    {
+      "word": "lá",
+      "start": 62.99,
+      "end": 63.14,
+      "startFrame": 1890,
+      "endFrame": 1894,
+      "sceneId": 17
+    },
+    {
+      "word": "nuôi",
+      "start": 63.16,
+      "end": 63.42,
+      "startFrame": 1895,
+      "endFrame": 1903,
+      "sceneId": 17
+    },
+    {
+      "word": "tiêu,",
+      "start": 63.42,
+      "end": 63.8,
+      "startFrame": 1903,
+      "endFrame": 1914,
+      "sceneId": 17
+    },
+    {
+      "word": "tiêu",
+      "start": 63.8,
+      "end": 64,
+      "startFrame": 1914,
+      "endFrame": 1920,
+      "sceneId": 17
+    },
+    {
+      "word": "nuôi",
+      "start": 64.05,
+      "end": 64.27,
+      "startFrame": 1922,
+      "endFrame": 1928,
+      "sceneId": 17
+    },
+    {
+      "word": "người.",
+      "start": 64.27,
+      "end": 64.68,
+      "startFrame": 1928,
+      "endFrame": 1940,
+      "sceneId": 17
+    },
+    {
+      "word": "Ai",
+      "start": 64.75,
+      "end": 64.8,
+      "startFrame": 1943,
+      "endFrame": 1944,
+      "sceneId": 17
+    },
+    {
+      "word": "hỏi",
+      "start": 64.78,
+      "end": 65.03,
+      "startFrame": 1943,
+      "endFrame": 1951,
+      "sceneId": 17
+    },
+    {
+      "word": "bí",
+      "start": 65.03,
+      "end": 65.23,
+      "startFrame": 1951,
+      "endFrame": 1957,
+      "sceneId": 17
+    },
+    {
+      "word": "quyết,",
+      "start": 65.23,
+      "end": 65.68,
+      "startFrame": 1957,
+      "endFrame": 1970,
+      "sceneId": 17
+    },
+    {
+      "word": "ông",
+      "start": 65.68,
+      "end": 65.88,
+      "startFrame": 1970,
+      "endFrame": 1976,
+      "sceneId": 17
+    },
+    {
+      "word": "chỉ",
+      "start": 65.88,
+      "end": 66.13,
+      "startFrame": 1976,
+      "endFrame": 1984,
+      "sceneId": 17
+    },
+    {
+      "word": "lên",
+      "start": 66.13,
+      "end": 66.33,
+      "startFrame": 1984,
+      "endFrame": 1990,
+      "sceneId": 17
+    },
+    {
+      "word": "tán",
+      "start": 66.33,
+      "end": 66.53,
+      "startFrame": 1990,
+      "endFrame": 1996,
+      "sceneId": 17
+    },
+    {
+      "word": "muồng.",
+      "start": 66.53,
+      "end": 66.96,
+      "startFrame": 1996,
+      "endFrame": 2009,
+      "sceneId": 17
+    }
+  ]
+}
