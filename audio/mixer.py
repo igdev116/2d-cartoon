@@ -142,11 +142,12 @@ def mix_and_master(
     voice_bus = (voice_proc * v_gain).astype(np.float32)
     voice_lufs = _k_weighted_lufs(voice_bus, sr=sr)
 
-    # 2. BGM Bus: PeakFilter(-3.5dB @ 2200Hz) + Lowpass(6200Hz) + Auto-Ducking
+    # 2. BGM Bus: Highpass(95Hz) so sub-bass doesn't starve melody + voice pocket(-2.2dB @ 2300Hz) + Lowpass(7500Hz)
     bgm_board = Pedalboard(
         [
-            PeakFilter(cutoff_frequency_hz=2200.0, gain_db=-3.5, q=1.0),
-            LowpassFilter(cutoff_frequency_hz=6200.0),
+            HighpassFilter(cutoff_frequency_hz=95.0),
+            PeakFilter(cutoff_frequency_hz=2300.0, gain_db=-2.2, q=1.0),
+            LowpassFilter(cutoff_frequency_hz=7500.0),
         ]
     )
     bgm_eq = _run_board(bgm_board, bgm_raw[:n_total], sr=sr)
@@ -160,13 +161,13 @@ def mix_and_master(
     active_voice = np.abs(v_mono) > 0.015
     voice_active_rms = float(np.sqrt(np.mean(v_mono[active_voice] ** 2))) if np.any(active_voice) else 0.15
 
-    # Normalize BGM baseline to voice_active_rms, then apply ducking curve (-16 dB under voice, -11 dB in pauses)
+    # Normalize BGM baseline to voice_active_rms, then apply balanced ducking (-16.0 dB under voice, -11.5 dB in pauses)
     bgm_norm = bgm_eq * (voice_active_rms / max(bgm_rms, 1e-6))
 
     env = _envelope_follower(v_mono, sr=sr)
     # Soft threshold around 0.012 - 0.045
     duck_activity = np.clip((env - 0.010) / 0.035, 0.0, 1.0)
-    target_db = -11.0 + (-16.0 - (-11.0)) * duck_activity
+    target_db = -11.5 + (-16.0 - (-11.5)) * duck_activity
     duck_gain = (10.0 ** (target_db / 20.0))[:, None].astype(np.float32)
     bgm_bus = (bgm_norm * duck_gain).astype(np.float32)
 

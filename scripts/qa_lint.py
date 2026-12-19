@@ -194,23 +194,45 @@ def _check_camera(cam_path: Path, errors: list[str], warnings: list[str]) -> Non
                 f"camera.js track #{tr['idx']}: locked/monotonous camera for {s1-s0:.1f}s ({s0:.1f}s->{s1:.1f}s, |dx|<120 & |dz|<0.10) — add Snap Zoom/Pan <=4.5s"
             )
 
-    # Rule 1c: Close-up count check (minimum 4 distinct close-up phases with zoom >= 1.45 -> ERROR!)
+    # Rule 1c: Close-up count check (minimum 4 distinct close-up phases with zoom >= 1.42 -> ERROR!)
     total_end = max(tr["keys"][-1][0] for tr in parsed_tracks)
     closeup_count = 0
     in_closeup = False
     t_cur = 0.0
     while t_cur <= total_end:
         _, _, z, _ = sample_at(t_cur)
-        if not in_closeup and z >= 1.45:
+        if not in_closeup and z >= 1.42:
             closeup_count += 1
             in_closeup = True
-        elif in_closeup and z < 1.32:
+        elif in_closeup and z < 1.28:
             in_closeup = False
         t_cur += 0.25
     if closeup_count < 4:
         errors.append(
-            f"camera.js: only {closeup_count} close-up zoom phase(s) with zoom >= 1.45 (minimum 4 required)"
+            f"camera.js: only {closeup_count} close-up zoom phase(s) with zoom >= 1.42 (minimum 4 required)"
         )
+
+    # Rule 1d: Visual Angle Variety Check — warn if > 58% of outdoor video camps within ±95px of the same cam.x!
+    if total_end >= 30.0:
+        sample_xs = []
+        t_cur = 0.0
+        while t_cur <= total_end:
+            sx, _, _, tr = sample_at(t_cur)
+            if not tr["interior"]:
+                sample_xs.append(sx)
+            t_cur += 0.5
+        if len(sample_xs) >= 40:
+            max_share = 0.0
+            hot_x = 0.0
+            for cx in sample_xs:
+                share = sum(1 for v in sample_xs if abs(v - cx) <= 95.0) / len(sample_xs)
+                if share > max_share:
+                    max_share = share
+                    hot_x = cx
+            if max_share > 0.58:
+                warnings.append(
+                    f"camera.js: {max_share * 100:.0f}% of video camps near cam.x={hot_x:.0f} (±95px) — add 3-Zone Stage variety so composition doesn't feel repetitive!"
+                )
 
 
 def _check_title_density(proj_dir: Path, ts_data: dict | None, errors: list[str], warnings: list[str]) -> None:
@@ -235,7 +257,7 @@ def _check_title_density(proj_dir: Path, ts_data: dict | None, errors: list[str]
         "for (const seg of tl.segments) {"
         "  const segEnd = seg.renderEndFrame / tl.fps;"
         "  for (const b of seg.titleBeats || []) {"
-        "    beats.push({ text: b.text, start: Number(b.start), end: Number(b.end != null ? b.end : segEnd) });"
+        "    beats.push({ text: b.text, start: Number(b.start), end: Number(b.end != null ? b.end : segEnd), segEnd: Number(seg.end), y: b.y != null ? Number(b.y) : null });"
         "  }"
         "}"
         "beats.sort((a, b) => a.start - b.start);"
@@ -268,14 +290,35 @@ def _check_title_density(proj_dir: Path, ts_data: dict | None, errors: list[str]
         warnings.append("timeline.js: 0 Kinetic Title beats found")
         return
 
-    # Check hanging Kinetic Title > 4.2s [ERROR] and empty-sky gaps > 4.0s [WARN]
+    tl_text = tl_path.read_text(encoding="utf-8", errors="ignore")
+    if "getWordTime" not in tl_text:
+        warnings.append(
+            "timeline.js: missing getWordTime() — sync Bottom Kinetic Hook start directly to the exact spoken keyword rather than seg.start!"
+        )
+
+    # Check hanging Kinetic Title > 4.2s [ERROR], overly long text (> 30 chars), pop-out margin, bottom placement & gaps > 4.0s
     prev_end = 0.0
     for b in beats:
         st = float(b["start"])
         en = max(st, float(b["end"]))
+        seg_end = float(b.get("segEnd") or en)
+        txt = str(b.get("text") or "")
+        by = b.get("y")
+        if by is not None and by < 450:
+            warnings.append(
+                f"timeline.js: Kinetic Hook '{txt}' has top y={by:.0f} — omit y to use sleek bottom placement (y=975) so viewer eyes stay near action"
+            )
+        if len(txt) > 30:
+            warnings.append(
+                f"timeline.js: Kinetic Title '{txt}' is {len(txt)} chars (> 30) — shorten to <= 28 chars so EASE_POP_IN overshoot stays cleanly inside 720px"
+            )
+        if en > seg_end - 0.08:
+            warnings.append(
+                f"timeline.js: Kinetic Title '{txt}' ends at {en:.2f}s (seg ends {seg_end:.2f}s) — leave >= 0.12s margin for crisp EASE_POP_OUT"
+            )
         if en - st > 4.2:
             errors.append(
-                f"timeline.js: Kinetic Title '{b['text']}' hangs for {en - st:.2f}s (> 4.2s max) — split into brisker 2.0-3.5s beats"
+                f"timeline.js: Kinetic Title '{txt}' hangs for {en - st:.2f}s (> 4.2s max) — split into brisker 2.0-3.5s beats"
             )
         gap_end = min(st, cutoff)
         if gap_end - prev_end > 4.0 and prev_end > 0.0:
@@ -385,6 +428,77 @@ def _check_cue_sheet(proj_dir: Path, ts_data: dict | None, errors: list[str], wa
             warnings.append(f"Seg {seg['id']:02d} ({seg['sceneKey']} {s:.2f}-{e:.2f}s) has no SFX cue")
 
 
+def _check_effects_hygiene(proj_dir: Path, warnings: list[str]) -> None:
+    dir_path = proj_dir / "scenes" / "director.js"
+    prop_path = proj_dir / "scenes" / "props_custom.js"
+    combined = ""
+    for p in (dir_path, prop_path):
+        if p.is_file():
+            combined += "\n" + p.read_text(encoding="utf-8")
+    if not combined.strip():
+        return
+
+    uses_effects_pkg = "assets/effects.js" in combined
+    has_weather_keywords = bool(
+        re.search(r"\b(rainIntensity|drawRainCurtain|floodH|drawFloodwater|drawRain)\b", combined)
+    )
+    if has_weather_keywords and not uses_effects_pkg:
+        warnings.append(
+            "scenes/: detected rain/flood rendering without importing shared helpers from ../../../src/assets/effects.js"
+        )
+
+    # Check drawRain calls always pass clipY and never hardcode rain during clear sky (overcast: 0)
+    for m in re.finditer(r"drawRain\s*\([^)]*\{([^}]*)\}", combined, re.S):
+        opts_body = m.group(1)
+        if "clipY" not in opts_body:
+            warnings.append(
+                "director.js: drawRain() called without explicit `clipY` — must clip rain at Math.min(waterTop, GROUND_Y)"
+            )
+
+    # Check final character block does not end in static `pose = "cheer"` (Anti-Static-Cheer-Ending rule)
+    if dir_path.is_file():
+        dir_src = dir_path.read_text(encoding="utf-8")
+        m_end = re.search(r"function\s+computeCharacters[\s\S]*else\s*\{([\s\S]{0,900})return\s*\{", dir_src)
+        if m_end and re.search(r'pose\s*=\s*["\']cheer["\']', m_end.group(1)):
+            warnings.append(
+                "director.js: final closing block uses static pose 'cheer' — use warm living activity (tea toast, meal, wave) instead"
+            )
+        # Check Act-5 cycle summary usage (recommend drawCycleDiagram for multi-step folk processes)
+        if "drawCycleDiagram" not in dir_src:
+            warnings.append(
+                "director.js: no drawCycleDiagram() detected — consider using drawCycleDiagram in early Act 5 to visualize the folk cycle cleanly"
+            )
+
+    # Check Canvas2D stroke-after-clip bug risk (`ctx.restore();` followed immediately by `ctx.stroke();` without `beginPath`/`trace`)
+    if prop_path.is_file():
+        prop_src = prop_path.read_text(encoding="utf-8")
+        if re.search(r"ctx\.clip\(\);[\s\S]{0,450}?ctx\.restore\(\);\s*ctx\.stroke\(\);", prop_src):
+            warnings.append(
+                "props_custom.js: ctx.stroke() called immediately after clip()+restore() without re-tracing outer path (causes stray diagonal stroke bug!)"
+            )
+
+
+def _check_qa_points(proj_dir: Path, warnings: list[str]) -> None:
+    qa_path = proj_dir / "scenes" / "qa_points.json"
+    if not qa_path.is_file():
+        warnings.append("scenes/qa_points.json missing — add QA checkpoints including 2+ Motion Mini-Bursts")
+        return
+    try:
+        data = json.loads(qa_path.read_text(encoding="utf-8"))
+    except Exception as exc:
+        warnings.append(f"scenes/qa_points.json invalid JSON: {exc}")
+        return
+    secs: list[float] = []
+    for sh in data.get("sheets") or []:
+        secs.extend(float(s) for s in (sh.get("secs") or []))
+    secs.sort()
+    burst_pairs = sum(1 for i in range(len(secs) - 1) if 0.15 <= (secs[i + 1] - secs[i]) <= 0.65)
+    if burst_pairs < 2:
+        warnings.append(
+            f"scenes/qa_points.json: only {burst_pairs} Motion Mini-Burst pair(s) (0.15s-0.65s apart) — add >= 2 mini-bursts to verify real motion & continuity!"
+        )
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="0-Token Static QA Linter")
     parser.add_argument("--project", type=str, default="projects/1")
@@ -397,6 +511,8 @@ def main() -> int:
     ts_data = _check_timestamps(proj_dir / "data" / "timestamps.json", errors, warnings)
     _check_camera(proj_dir / "scenes" / "camera.js", errors, warnings)
     _check_timeline_and_director(proj_dir, ts_data, errors, warnings)
+    _check_effects_hygiene(proj_dir, warnings)
+    _check_qa_points(proj_dir, warnings)
     _check_cue_sheet(proj_dir, ts_data, errors, warnings)
 
     print(f"=== QA LINT REPORT ({args.project}) ===")

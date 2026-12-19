@@ -1,0 +1,66 @@
+[
+  {
+    "sceneKey": "hook_carry_buckets",
+    "text": "Ruộng cao tít trên đồi, ông gánh nước từ suối lên mà thở muốn đứt hơi!"
+  },
+  {
+    "sceneKey": "hook_giant_wheel",
+    "text": "Ai ngờ bà chỉ xuống khe: cái bánh xe tre khổng lồ tự quay, bơm nước ngược lên ruộng!"
+  },
+  {
+    "sceneKey": "intro_con_nuoc",
+    "text": "Đây là cọn nước Tây Bắc, chạy ngày đêm không tốn giọt dầu nào."
+  },
+  {
+    "sceneKey": "stone_weir_rapids",
+    "text": "Đầu tiên, ông bà xếp đá chặn suối để dòng nước dồn chảy xiết hơn."
+  },
+  {
+    "sceneKey": "paddle_push_spin",
+    "text": "Nước xô vô mấy tấm phên tre, đẩy cả bánh xe to bằng mái nhà quay đều."
+  },
+  {
+    "sceneKey": "angled_bamboo_tubes",
+    "text": "Bí mật nằm ở chục ống tre vát miệng, buộc nghiêng bốn mươi lăm độ quanh vành."
+  },
+  {
+    "sceneKey": "scoop_bottom_lift",
+    "text": "Chìm xuống đáy, ống tự múc đầy nước rồi theo bánh đưa lên cao."
+  },
+  {
+    "sceneKey": "pour_top_trough",
+    "text": "Tới đỉnh, ống dốc xuống, trút sạch nước vô máng chảy thẳng về ruộng lúa!"
+  },
+  {
+    "sceneKey": "twist_straight_tubes",
+    "text": "Hồi trước ông tự làm, buộc ống tre thẳng đứng không chịu để nghiêng."
+  },
+  {
+    "sceneKey": "twist_splash_ong",
+    "text": "Quay lên đỉnh, ống đổ chậm rì, tạt nguyên ca nước ướt sũng đầu ông!"
+  },
+  {
+    "sceneKey": "no_iron_nails",
+    "text": "Hay nhất là bánh xe cao chục mét mà không đóng cây đinh sắt nào."
+  },
+  {
+    "sceneKey": "rattan_wood_joints",
+    "text": "Ông bà đục mộng gỗ, cột dây mây dẻo để ngâm nước quanh năm khỏi rỉ sét."
+  },
+  {
+    "sceneKey": "flood_lock_beam",
+    "text": "Mà tới mùa lũ suối chảy dữ, ông phải gài thanh gỗ khóa bánh xe lại."
+  },
+  {
+    "sceneKey": "flood_snap_warning",
+    "text": "Kẻo nước xiết quay điên cuồng là gãy sạch nan tre, trôi luôn cả cọn!"
+  },
+  {
+    "sceneKey": "closing_cycle_peace",
+    "text": "Suối lo sức đẩy, ống lo múc, máng lo dẫn đường, chẳng tốn đồng tiền điện nào."
+  },
+  {
+    "sceneKey": "closing_loop",
+    "text": "Nước cứ chảy là bánh cứ quay, bởi vậy..."
+  }
+]

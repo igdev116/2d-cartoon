@@ -796,3 +796,191 @@ export function drawProcessMagnifier(ctx, x, y, radius, opts = {}) {
 
   ctx.restore();
 }
+
+/**
+ * 8. Circular Process / Lifecycle Diagram (`drawCycleDiagram`)
+ * Signature Act-5 summary graphic: 3-4 circular icon nodes connected by smooth curved arc arrows
+ * with glowing traveling light beads, sequential `EASE_POP_IN`, and unified `EASE_POP_OUT` exit!
+ */
+export function drawCycleDiagram(ctx, cx, cy, radius = 135, opts = {}) {
+  const {
+    nodes = [],
+    activeCount = nodes.length,
+    progress = 1,
+    exitProgress = 0,
+    time = 0,
+    dimBackdrop = true,
+  } = opts;
+
+  const n = nodes.length;
+  if (n < 2) return;
+  const pEnter = clamp(progress, 0, 1);
+  const pExit = clamp(exitProgress, 0, 1);
+  if (pEnter <= 0.005 || pExit >= 0.995) return;
+
+  const groupScale = pExit > 0.005 ? Math.max(0.001, 1 - EASE_POP_OUT(pExit)) : 1;
+  const groupAlpha = clamp(pEnter * 3.5, 0, 1) * (1 - clamp((pExit - 0.65) / 0.35, 0, 1));
+
+  if (dimBackdrop) {
+    const dimLevel = typeof dimBackdrop === "number" ? dimBackdrop : 0.22;
+    applyMoodTint(ctx, "hud_dim", dimLevel * groupAlpha);
+  }
+
+  const nodeR = Math.max(42, Math.min(54, radius * 0.36));
+  const arcPad = Math.asin(clamp((nodeR + 14) / Math.max(radius, nodeR + 18), 0.15, 0.72));
+  const stepAng = (Math.PI * 2) / n;
+
+  // Compute node positions starting at 12 o'clock (-PI/2) moving clockwise
+  const nodePos = [];
+  for (let i = 0; i < n; i++) {
+    const ang = -Math.PI * 0.5 + i * stepAng;
+    nodePos.push({
+      ang,
+      x: Math.cos(ang) * radius,
+      y: Math.sin(ang) * radius,
+    });
+  }
+
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.scale(groupScale, groupScale);
+  ctx.globalAlpha = groupAlpha;
+
+  // Soft subtle circular halo backing behind the cycle ring
+  ctx.save();
+  ctx.strokeStyle = "rgba(255, 248, 225, 0.38)";
+  ctx.lineWidth = 18;
+  ctx.beginPath();
+  ctx.arc(0, 0, radius, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.restore();
+
+  // 1. Curved Arc Arrows connecting Node i -> Node (i+1)%n with traveling glowing light orbs!
+  for (let i = 0; i < n; i++) {
+    // Arrow i sweeps out right after Node i appears (smoothly from activeCount = i+0.25 -> i+0.95)
+    const arrowP = clamp((activeCount - (i + 0.22)) / 0.65, 0, 1);
+    if (arrowP <= 0.02) continue;
+
+    const a0 = nodePos[i].ang + arcPad;
+    const a1Full = nodePos[i].ang + stepAng - arcPad;
+    if (a1Full <= a0 + 0.08) continue;
+    const a1 = lerp(a0, a1Full, easeOutExpo(arrowP));
+    const col = nodes[i].color || "#FFB300";
+
+    ctx.save();
+    ctx.lineCap = "round";
+    // Crisp dark outline casing
+    ctx.strokeStyle = OUTLINE;
+    ctx.lineWidth = 12.5;
+    ctx.beginPath();
+    ctx.arc(0, 0, radius, a0, a1);
+    ctx.stroke();
+
+    // Vibrant golden/node-colored inner arc
+    ctx.strokeStyle = col;
+    ctx.lineWidth = 7.0;
+    ctx.beginPath();
+    ctx.arc(0, 0, radius, a0, a1);
+    ctx.stroke();
+
+    // Crisp filled triangular arrowhead aligned tangent to arc end
+    const tipX = Math.cos(a1) * radius;
+    const tipY = Math.sin(a1) * radius;
+    const tangent = a1 + Math.PI * 0.5;
+    ctx.save();
+    ctx.translate(tipX, tipY);
+    ctx.rotate(tangent);
+    ctx.fillStyle = col;
+    ctx.strokeStyle = OUTLINE;
+    ctx.lineWidth = 2.6;
+    ctx.beginPath();
+    ctx.moveTo(11, 0);
+    ctx.lineTo(-9, -9.5);
+    ctx.lineTo(-5, 0);
+    ctx.lineTo(-9, 9.5);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
+
+    // Traveling glowing light orb gliding smoothly along active curved arc!
+    if (arrowP > 0.75) {
+      const orbT = (time * 0.85 + i * 0.33) % 1;
+      const orbA = lerp(a0 + 0.06, a1 - 0.08, orbT);
+      const ox = Math.cos(orbA) * radius;
+      const oy = Math.sin(orbA) * radius;
+      ctx.fillStyle = "#FFFDE7";
+      ctx.beginPath();
+      ctx.arc(ox, oy, 5.2, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  // 2. Circular Icon Nodes popping in sequentially with EASE_POP_IN!
+  for (let i = 0; i < n; i++) {
+    const nodeP = clamp((activeCount - i) / 0.42, 0, 1);
+    if (nodeP <= 0.01) continue;
+
+    const sc = Math.max(0.01, EASE_POP_IN(nodeP));
+    const { x, y } = nodePos[i];
+    const nd = nodes[i];
+    const col = nd.color || "#FFB300";
+
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(sc, sc);
+
+    // Soft node drop shadow
+    ctx.fillStyle = "rgba(44, 34, 30, 0.24)";
+    ctx.beginPath();
+    ctx.arc(0, 6, nodeR + 2, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Colored ring + warm cream circle backing
+    ctx.fillStyle = col;
+    ctx.strokeStyle = OUTLINE;
+    ctx.lineWidth = STROKE_W + 0.5;
+    ctx.beginPath();
+    ctx.arc(0, 0, nodeR, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = CREAM_WHITE;
+    ctx.beginPath();
+    ctx.arc(0, 0, nodeR - 7, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    // Clipped custom illustration icon inside node circle
+    if (typeof nd.drawIconFn === "function") {
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(0, 0, nodeR - 8, 0, Math.PI * 2);
+      ctx.clip();
+      nd.drawIconFn(ctx, nodeR - 10, time);
+      ctx.restore();
+    }
+
+    // Crisp label pill below node, horizontally clamped inside safe 720px bounds!
+    if (nd.label) {
+      ctx.font = `800 18px ${FONT_FAMILY}`;
+      const halfW = ctx.measureText(nd.label).width * 0.5 + 16;
+      const worldX = cx + x;
+      let shiftX = 0;
+      if (worldX - halfW < 24) shiftX = 24 - (worldX - halfW);
+      if (worldX + halfW > 696) shiftX = 696 - (worldX + halfW);
+      drawPillBadge(ctx, shiftX, nodeR + 15, nd.label, {
+        bg: CREAM_WHITE,
+        fg: OUTLINE,
+        fontSize: 18,
+        padX: 14,
+        padY: 5,
+      });
+    }
+
+    ctx.restore();
+  }
+
+  ctx.restore();
+}

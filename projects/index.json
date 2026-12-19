@@ -81,6 +81,62 @@
       "topic": "Khoa học dân gian nồi bánh chưng đêm 30 Tết: diệp lục lá dong nhuộm xanh tự nhiên, mỡ tan giữ mềm, buộc lạt vừa tay, châm nước sôi chống lại gạo và ép tảng đá kiệt nước",
       "status": "done",
       "path": "projects/10-noi-banh-chung-dem-ba-muoi"
+    },
+    {
+      "id": 11,
+      "slug": "dua-hau-tet-mot-trai",
+      "title": "Muốn dưa hấu Tết bự ngọt, ông bà cắt sạch chừa đúng một trái!",
+      "topic": "Nghệ thuật trồng dưa hấu chưng Tết miền Tây: thụ phấn tay sáng sớm, tuyển đúng 1 trái giữa dây, kê rơm trở mặt, siết nước tuần cuối cho ruột đỏ cát và cú twist tưới đẫm làm nứt trái ngày 28 Tết",
+      "status": "done",
+      "path": "projects/11-dua-hau-tet-mot-trai"
+    },
+    {
+      "id": 12,
+      "slug": "cuc-mam-xoi-bam-ngon",
+      "title": "Muốn cúc mâm xôi Tết nở tròn như cái mâm, ông bà lại bấm cụt hết đọt non!",
+      "topic": "Nghệ thuật trồng cúc mâm xôi trên giàn tre ruộng nước Sa Đéc: cơi đọt phá ưu thế đỉnh tạo tán tròn trăm nụ, chong đèn vàng ban đêm canh ngày nở đúng Tết và cú twist ông lén bật đèn làm 29 Tết vẫn xanh um toàn lá",
+      "status": "done",
+      "path": "projects/12-cuc-mam-xoi-bam-ngon"
+    },
+    {
+      "id": 13,
+      "slug": "nha-phao-chong-lu-tan-hoa",
+      "title": "Lũ ngập tới nóc nhà mà dân làng Tân Hóa vẫn ngồi ung dung nấu cơm!",
+      "topic": "Nhà phao chống lũ Tân Hóa (Quảng Bình cũ): thung lũng núi đá vôi thoát nước qua 1 hang nhỏ, đại hồng thủy 2010, sáng kiến lót thùng phuy rỗng + 4 cột thép định vị trượt lên xuống và hơn 600 nhà phao kể cả căn riêng cho heo gà (remake nâng cấp ex1.mp4)",
+      "status": "done",
+      "path": "projects/13-nha-phao-chong-lu-tan-hoa"
+    },
+    {
+      "id": 14,
+      "slug": "con-nuoc-tre-tay-bac",
+      "title": "Không máy bơm, không giọt dầu nào — bánh xe tre khổng lồ tự bơm nước ngược lên ruộng cao!",
+      "topic": "Cọn nước (guồng nước) bằng tre vùng cao Tây Bắc: xếp đập đá tăng sức nước, phên tre đón dòng, ống tre vát miệng buộc nghiêng 45 độ tự múc & tự đổ vào máng, đục mộng gỗ cột dây mây không dùng đinh sắt và khóa bánh xe khi suối lũ",
+      "status": "done",
+      "path": "projects/14-con-nuoc-tre-tay-bac"
+    },
+    {
+      "id": 15,
+      "slug": "nuoc-mam-u-nang-ca-nam",
+      "title": "Cá tươi ủ ngoài nắng suốt cả năm không hư, lại thành nước mắm thơm lừng!",
+      "topic": "Khoa học dân gian nghề làm nước mắm chượp truyền thống (Phú Quốc / Phan Thiết / Nha Trang): tỷ lệ vàng 3 cá 1 muối biển để kho hết chát, muối khóa vi khuẩn thối để men bụng cá tự thủy phân đạm, gài vỉ tre đè đá phơi nắng 12 tháng, cú twist ông tiếc muối làm thùng nổi bọt hôi và bộ lọc trấu cái lù rút nước mắm nhĩ màu cánh gián",
+      "status": "done",
+      "path": "projects/15-nuoc-mam-u-nang-ca-nam"
+    },
+    {
+      "id": 16,
+      "slug": "gieng-da-ong-khong-xi-mang",
+      "title": "Giếng đá ong xếp chay không một giọt xi măng, đứng vững trăm năm nước vẫn mát ngọt!",
+      "topic": "Khoa học dân gian giếng khơi đá ong xứ Đoài (Đường Lâm / Sơn Tây): đào đá ong mềm như đất sét dễ xắn vuông, phơi nắng gió khoáng sắt hóa cứng, xếp vòng tròn không trát vữa để khe đá và lỗ xốp lọc mạch nước ngầm, cú twist ông trát kín xi măng làm giếng khô rang và tầng đất sâu giữ nhiệt mát hè ấm đông",
+      "status": "done",
+      "path": "projects/16-gieng-da-ong-khong-xi-mang"
+    },
+    {
+      "id": 17,
+      "slug": "gac-keo-ong-u-minh",
+      "title": "Ở rừng U Minh, muốn lấy mật ong rừng, ông bà chỉ gác một nhánh cây nghiêng!",
+      "topic": "Nghề gác kèo ong rừng tràm U Minh Hạ (Cà Mau — Di sản Văn hóa Phi vật thể Quốc gia): chọn trảng nắng, chặt nhánh tràm vót dẹp lột sạch vỏ chống kiến, gác nghiêng 30 độ hướng mặt trời mọc giúp đón nắng sớm & thoát nước mưa, ong khoái tự về xây tổ dài cả mét, đốt con cúi thổi khói trắng cắt riêng bầu mật chừa nguyên tàng nhộng và cú twist ông gác kèo ngang tham cắt sạch bị ong rượt nhảy tùm xuống mương",
+      "status": "done",
+      "path": "projects/17-gac-keo-ong-u-minh"
     }
   ],
   "existing_topics": [

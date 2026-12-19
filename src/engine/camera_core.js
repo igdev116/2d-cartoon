@@ -53,6 +53,7 @@ export function evaluateTrack(tracks, time) {
       const u = clamp((time - a[0]) / span, 0, 1);
       const easeName = typeof b[4] === "string" ? b[4] : "snap";
       if (easeName === "hold") {
+        // Rock-solid locked framing during Hold (ZERO camera sway/drift, ZERO C1 pop on transition!)
         return { x: a[1], y: a[2], zoom: a[3], shake: 0 };
       }
       const p = applyEase(u, easeName);

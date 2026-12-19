@@ -3,25 +3,27 @@
 Đường dẫn import từ `projects/{N}/scenes/*.js` dùng prefix `../../../src/`.
 
 ## 1. Theme & Engine (`src/theme/`, `src/engine/`)
-- `theme/palette.js`: `CANVAS_W (720)`, `CANVAS_H (1280)`, `WORLD_W (2600)` *(cỡ rộng cho sông/đầm dài; với bối cảnh sân nhà/vườn/xưởng hẹp nên gom các công trình chính trong bề ngang **`1100–1500px`** để khung Wide ôm trọn toàn cảnh)*, `GROUND_Y (740)`, `POND_BED_Y (930)`, `RIVER_BED_Y (950)`, `SAFE_ZONE`, `OUTLINE ("#2C221E")`, `STROKE_W (2.7)`, `CREAM_WHITE ("#FAF5EA")`, `CONTACT_SHADOW`, `CEL_SHADOW`, `getTheme(nightMix: 0..1)` *(gồm `skyTop/skyMid/skyHorizon`, `hillBack/hillFront`, `foliageBack/foliageFront`, `accentGold/accentCoral`, `soilTop/soilMid/soilDeep`, `waterPond/waterPondDeep/waterMurky/waterSheen`)*, `drawContactShadow(ctx, x, y, rx, ry?, alpha=0.22)`, `applyMoodTint(ctx, mood, intensity=1)` *(`"warm" | "danger" | "polluted" | "cool" | "hud_dim"`)*
+- `theme/palette.js`: `CANVAS_W (720)`, `CANVAS_H (1280)`, `WORLD_W (2600)` *(gom công trình chính trong **`1100–1450px`**)*, `GROUND_Y (860)` *(tối ưu không phụ đề đáy — đất chỉ chiếm ~32.8%)*, `POND_BED_Y (1040)`, `RIVER_BED_Y (1060)`, `SAFE_ZONE`, `OUTLINE ("#2C221E")`, `STROKE_W (2.7)`, `CREAM_WHITE ("#FAF5EA")`, `CONTACT_SHADOW`, `CEL_SHADOW`, `getTheme(nightMix: 0..1)` *(gồm `skyTop/skyMid/skyHorizon`, `hillBack/hillFront`, `foliageBack/foliageFront`, `accentGold/accentCoral`, `soilTop/soilMid/soilDeep`, `waterPond/waterPondDeep/waterMurky/waterSheen`)*, `drawContactShadow(ctx, x, y, rx, ry?, alpha=0.22)`, `applyMoodTint(ctx, mood, intensity=1)` *(`"warm" | "danger" | "polluted" | "cool" | "hud_dim"`)*
 - `engine/math.js`: `clamp`, `lerp`, `smoothstep`, `easeOutCubic`, `easeOutQuart`, `easeOutExpo`, `easeInOutCubic`, `easeInOutQuart`, `easeOutBack`, `easeInBack`, `dampedSettle`, `cubicBezier(x1,y1,x2,y2)`, `EASE_CAM_SNAP` (`0.22,1,0.36,1`), `EASE_CAM_WHIP` (`0.76,0,0.24,1`), `EASE_POP_IN`, `EASE_POP_OUT`, `EASE_IMPACT`, `squashStretch(t, amp=0.16) -> {sx, sy}`, `mulberry32(seed)`
-- `engine/camera_core.js`: `evaluateTrack(tracks, time) -> {x, y, zoom, shake: 0}` *(keyframe 5 phần tử `[t, x, y, zoom, easeName]` với `easeName`: `"snap"` mặc định | `"hold"` | `"whip"` | `"linear"` | `"outCubic"` | `"inOutQuart"`)*, `punchZoom(time, triggerTime, amount=0.06, dur=0.28)`, `applyCamera(ctx, cam, time)`
+- `engine/camera_core.js`: `evaluateTrack(tracks, time) -> {x, y, zoom, shake: 0}` *(keyframe 5 phần tử `[t, x, y, zoom, easeName]` với `"snap"` `(0.35,0,0.20,1)` | `"whip"` `(0.45,0,0.35,1)` mượt 2 đầu không giật ở 30fps | `"hold"` *(đứng im tuyệt đối — CẤM lắc/drift camera trong khung cố định!)* | `"linear"` | `"outCubic"` | `"inOutQuart"`)*, `punchZoom(time, triggerTime, amount=0.06, dur=0.28)`, `applyCamera(ctx, cam, time)`
 - `engine/timeline_core.js`: `BaseTimeline(data, buildTitleBeatsFn)`, `getWordTime(seg, keyword, fallbackFrac=0.5)`, `buildSubtitleChunks(seg, fps, chunkSize=4)`
-- `engine/typography.js`: `drawKineticTitle(ctx, titleObj, time, segEndSec)` *(Safe Horizontal Clamp tự bù overshoot `1.12` + `36px` biên, vào `EASE_POP_IN` `0.24s`, thoát `EASE_POP_OUT` `0.16s`, hỗ trợ `y`, `end`, `tilt`)*; `drawSubtitle(ctx, text)` *(ĐÃ TẮT MẶC ĐỊNH toàn kênh — không hiển thị phụ đề đáy!)*
+- `engine/typography.js`: `drawKineticTitle(ctx, titleObj, time, segEndSec)` *(Bottom Kinetic Hook mặc định `SAFE_ZONE.bottomHookY = 995`, cỡ chữ gọn `37–50px`, viền mảnh + bóng mềm nhẹ đỡ che hình, Safe Horizontal Clamp + `EASE_POP_IN`/`EASE_POP_OUT`; luôn đồng bộ `start` bằng `getWordTime`)*; `drawSubtitle(ctx, text)` *(ĐÃ TẮT MẶC ĐỊNH toàn kênh — không hiển thị phụ đề đáy!)*
 
 ## 2A. Universal Assets (Dùng Cho Mọi Tập)
 - `assets/world.js`:
-  - `drawSkyAndCelestial(ctx, theme, time, cam, {sunAlpha=1, overcast=0})`, `drawHills(ctx, theme, cam)`
+  - `drawSkyAndCelestial(ctx, theme, time, cam, {sunAlpha=1, overcast=0, birds=true, sunMotes=true})` *(tự động thở hào quang mặt trời, mây trôi nhanh, chim bay xa & bụi nắng)*, `drawHills(ctx, theme, cam)` *(đồi 2 lớp + rặng tre xa bám `GROUND_Y = 860`)*, `drawForegroundCornerFoliage(ctx, time, cam, {style="tropical"|"mai", alpha=0.88})` *(cành lá/hoa góc trên & cỏ mép đáy parallax, né sạch vùng Top Title)*
   - `drawHutBack(ctx, theme, {lanternGlow})`, `drawHutFront(ctx, {showNet, netDrop, netSettle, basketLeftVisible, basketRightVisible, basketLeftScale, basketRightScale, time})`
   - `drawWoodenSign(ctx, x, y, text, style)` *(`"wood" | "bubble_cream" | "bubble_blue" | "yellow_arrow"`)*
 - `assets/characters.js`:
-  - `drawGrandfather(ctx, x, footY, time, {pose, expression, facing, isSpeaking, hat})`
-    - `pose`: `"idle" | "walk" | "cheer" | "panic" | "sad" | "slump" | "crank" | "point_right" | "flashlight" | "windup_net" | "cast_net" | "set_net" | "pull_rope" | "climb" | "fall" | "sit_bridge" | "shovel" | "hoist" | "toss" | "hold_nose" | "think" | "hold_tool" | "custom_arms"`
-    - `expression`: `"happy" | "celebrate" | "panic" | "strain" | "sad"`
-  - `drawGrandmother(ctx, x, footY, time, {pose, expression, facing, isSpeaking})`
-    - `pose`: `"idle" | "sit_sort" | "sit_panic" | "point_left" | "point_right" | "cheer" | "clap" | "panic" | "sad" | "slump" | "toss" | "hold_nose" | "think" | "hold_tool" | "custom_arms"`
-  - `getOngHandPos(ong) -> {x, y}` & `getBaHandPos(ba) -> {x, y}` *(tọa độ bàn tay để gắn đạo cụ cầm tay cho `hold_tool` / `pull_rope`)*
-  - `drawBentArm(ctx, sx, sy, ex, ey, hx, hy, sleeveColor, longSleeve=false, maxArmLen=64)` *(tích hợp sẵn Arm Length Clamp chống tay cao su; dùng cùng `pose: "custom_arms"` cho bàn bếp/xưởng tách 2 lớp Z-order)*
+  - `DEFAULT_CHAR_SCALE (1.18)` — Living Idle Rig mặc định có thở `2.2–2.4px`, đung đưa tay `idle`, chớp mắt & gật/nghiêng đầu (`headTilt`).
+  - `drawGrandfather(ctx, x, footY, time, {pose, expression, facing, isSpeaking, hat, scale, bodyTilt, headTilt, lookAt, popTime, squashY, walkSpeed})`
+    - `pose`: `"idle" | "walk" | "run" | "crouch" | "crouch_custom" | "reach_help" | "cover_laugh" | "facepalm" | "hands_on_hips" | "wave_warn" | "cheer" | "panic" | "sad" | "slump" | "crank" | "point_right" | "flashlight" | "windup_net" | "cast_net" | "set_net" | "pull_rope" | "climb" | "fall" | "sit_bridge" | "shovel" | "hoist" | "toss" | "hold_nose" | "think" | "hold_tool" | "custom_arms"`
+    - `expression`: `"happy" | "celebrate" | "panic" | "strain" | "sad" | "exhausted" | "worried" | "laugh" | "exasperated" | "amazed" | "smug"`
+    - `lookAt`: `"camera" | "left" | "right" | "up" | "down"` *(dịch con ngươi mắt theo hướng thực tế)*; `popTime` *(nhún nảy `squashStretch` `0.32s` khi đổi phản ứng)*; `squashY` *(trọng lượng nén/giãn giữ thể tích)*; `walkSpeed` *(taper sải chân chống trượt)*
+  - `drawGrandmother(ctx, x, footY, time, {pose, expression, facing, isSpeaking, scale, bodyTilt, headTilt, lookAt, popTime, squashY, walkSpeed})`
+    - `pose`: `"idle" | "walk" | "run" | "crouch" | "crouch_custom" | "reach_help" | "cover_laugh" | "facepalm" | "hands_on_hips" | "wave_warn" | "sit_sort" | "sit_custom" | "sit_panic" | "point_left" | "point_right" | "cheer" | "clap" | "panic" | "sad" | "slump" | "toss" | "hold_nose" | "think" | "hold_tool" | "custom_arms"`
+  - `getOngHandPos(ong)` / `getBaHandPos(ba)` & `getOngShoulderPos(ong)` / `getBaShoulderPos(ba)` *(đã tự động trừ hạ vai cho `crouch`/`crouch_custom`/`sit_custom` để kết hợp `drawBentArm` chống tay cao su)*
+  - `drawBentArm(ctx, sx, sy, ex, ey, hx, hy, sleeveColor, longSleeve=false, maxArmLen=76)` *(tích hợp sẵn Arm Length Clamp chống tay cao su; dùng cùng `pose: "custom_arms"` / `"sit_custom"` cho mọi động từ tương tác trực tiếp)*
 - `assets/overlays.js`: `drawMoneyStack(ctx, x, bottomY, heightFrac, flyAwayT=0)`, `drawBanknotes(ctx, time, progress)`
 
 ## 2B. Water / Mangrove Pack (Chỉ Dùng Khi Tập Có Ao / Sông / Cống / Đước)
@@ -39,6 +41,7 @@
 - `drawStampBadge(ctx, x, y, {text, subtext, progress, color, angleDeg})` *(đóng mộc `CỘP!` — cấm lặp chữ với Top Title)*
 - `drawSplitRatioBar(ctx, x, y, {leftPct, leftLabel, rightLabel, leftColor, rightColor, progress, width})` *(thanh chia tỷ lệ)*
 - `drawProcessMagnifier(ctx, x, y, radius, {progress, exitProgress, titleTop, titleBottom, drawContentFn, dimBackdrop})` *(kính lúp vi mô)*
+- `drawCycleDiagram(ctx, cx, cy, radius, {nodes: [{label, color, drawIconFn}], activeCount, progress, exitProgress, time, dimBackdrop})` *(vòng tròn chu trình 3–4 mắt xích có icon & cung mũi tên cong + chấm sáng cho nhịp tóm tắt đầu Hồi 5)*
 
 ## 2D. Surface Textures & Organic Details (`src/assets/textures.js` — Bắt Buộc Dùng Cho Công Trình Custom)
 - `drawTiledRoof(ctx, x, y, w, h, {color, shadeColor, rows=4, slope=18, ridge=true})` *(mái ngói sóng vảy cá + nóc + bóng đổ dưới mái)*
@@ -48,6 +51,15 @@
 - `drawBackdropBananaAndFoliage(ctx, x, groundY, scale=1, seed=1, time=0)` *(bụi chuối tán cao + rặng cây trung cảnh xóa khoảng trời trống)*
 - `drawOrganicOdorWaves(ctx, x, y, time, {color, count=3, height=68, spread=46, alpha=0.78})` *(khói mùi Bezier mềm bán trong suốt)*
 - `drawMicrobe(ctx, x, y, radius, time, {type="bacteria"|"virus", color, phase=0})` *(vi khuẩn xanh có lông tơ + nhân tế bào hoặc virus tím gai — chấm dứt kiểu emoji)*
+- `drawDetailedRock(ctx, x, y, rx, ry, seed, {style="river"|"cliff"|"mossy", wet=false, rotation=0})` *(đá đa giác hữu cơ 7–10 đỉnh `mulberry32`, 3 sắc độ sáng–tối, gân nứt, rêu bám & bọt sóng nước — CẤM vẽ đá bằng `ellipse()` trơn!)*
+- `drawRockCluster(ctx, x, y, width, height, count=7, seed=1, {style="mossy", wet=false, visibleCount=count})` *(xếp chồng đá tảng lớn đáy → đá vừa → sỏi chèn khe tự nhiên cho đập đá, bờ suối, sườn núi)*
+
+## 2E. Weather, Water & Landscape Effects (`src/assets/effects.js` — Bắt Buộc Dùng Cho Mưa/Lũ/Núi Đá)
+- `drawRain(ctx, cam, time, {intensity=0.8, angleDeg=14, clipY=GROUND_Y, count=58, splash=true, seed=77})` *(hạt mưa tản đều `mulberry32`, tự `ctx.clip()` dừng ngay tại `clipY` kèm gợn sóng bắn lên; tắt sạch khi `overcast < 0.2`)*
+- `drawStormFlash(ctx, time, triggerTimes=[], maxAlpha=0.28)` *(chớp sáng giông bão ngắn `easeOutExpo`)*
+- `drawDynamicWaterSurface(ctx, startX, endX, surfaceY, bottomY, time, {mode="calm"|"flood"|"rapids", waveAmp=7, flowSpeed=120, foam=true})` *(nước lũ phù sa đục có vệt dòng chảy xiết + sóng cuộn + bọt trắng)*
+- `drawWaterSplash(ctx, x, y, progress, {dir=1, scale=1, color="#E6F7FF"})` *(nước & bọt trắng bắn parabol khi sóng đánh/vật rơi/đóng cọc)*
+- `drawLimestoneMountains(ctx, theme, cam, {seed=13, peaks=6, baseY=GROUND_Y+12})` *(núi đá vôi nhiều chóp góc cạnh phân mảng sáng–tối không viền đen)*
 
 ## 3. Shared Python Audio (`audio/` — gọi từ `projects/{N}/audio/cue_sheet.py`)
 - Import: `from audio.cue_sheet import SfxCue, find_word_time`

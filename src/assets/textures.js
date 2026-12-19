@@ -613,3 +613,222 @@ export function drawMicrobe(ctx, x, y, radius, time, opts = {}) {
   ctx.fill();
   ctx.restore();
 }
+
+const ROCK_PALETTES = [
+  { base: "#7E8B90", hi: "#A7B4B9", crack: "#515E63" }, // Cool stream slate-gray
+  { base: "#8F8579", hi: "#B5ABA0", crack: "#5F574E" }, // Warm earthen sandstone-gray
+  { base: "#6B7C7E", hi: "#92A5A7", crack: "#455456" }, // Mossy river-basalt gray-green
+];
+
+/**
+ * 9. Organic Faceted Natural Rock (`drawDetailedRock`) — NEVER plain ellipses!
+ * Generates a deterministic irregular 7-10 vertex polygon with 3-tone rock shading,
+ * sunlit top facet, cel shadow, fine surface cracks/speckles, optional moss & wet foam!
+ */
+export function drawDetailedRock(ctx, x, y, rx, ry, seed = 1, opts = {}) {
+  const { style = "river", wet = false, rotation = 0 } = opts;
+  const rng = mulberry32(Math.floor(seed * 997 + 13));
+  const pal = ROCK_PALETTES[Math.floor(rng() * ROCK_PALETTES.length)];
+  const n = 7 + Math.floor(rng() * 4); // 7..10 irregular vertices
+  const sharp = style === "cliff" ? 0.28 : 0.19;
+
+  // Build organic irregular rock vertices (slightly broader & flatter underside for weight)
+  const pts = [];
+  for (let i = 0; i < n; i++) {
+    const a = (i / n) * Math.PI * 2 + (rng() - 0.5) * (Math.PI / n) * 0.55;
+    const radialJitter = 1 - sharp * 0.5 + rng() * sharp;
+    let vx = Math.cos(a) * rx * radialJitter;
+    let vy = Math.sin(a) * ry * radialJitter;
+    if (vy > ry * 0.45) vy = ry * (0.58 + rng() * 0.28); // grounded stable bottom face
+    pts.push([vx, vy]);
+  }
+
+  const traceRock = () => {
+    ctx.beginPath();
+    for (let i = 0; i < pts.length; i++) {
+      const p0 = pts[i];
+      const p1 = pts[(i + 1) % pts.length];
+      const mx = (p0[0] + p1[0]) * 0.5;
+      const my = (p0[1] + p1[1]) * 0.5;
+      if (i === 0) {
+        const prev = pts[pts.length - 1];
+        ctx.moveTo((prev[0] + p0[0]) * 0.5, (prev[1] + p0[1]) * 0.5);
+      }
+      if (style === "cliff" && i % 2 === 0) {
+        // Crisp beveled cliff ridge corner
+        ctx.lineTo(p0[0], p0[1]);
+        ctx.lineTo(mx, my);
+      } else {
+        ctx.quadraticCurveTo(p0[0], p0[1], mx, my);
+      }
+    }
+    ctx.closePath();
+  };
+
+  ctx.save();
+  ctx.translate(x, y);
+  if (rotation) ctx.rotate(rotation);
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+
+  // 1. Base natural rock tone
+  traceRock();
+  ctx.fillStyle = pal.base;
+  ctx.fill();
+
+  // 2. Clipped interior 3-tone facets, cracks, mineral speckles & moss!
+  ctx.save();
+  traceRock();
+  ctx.clip();
+
+  // Sunlit beveled top facet highlight
+  ctx.fillStyle = pal.hi;
+  ctx.beginPath();
+  ctx.moveTo(-rx * 0.85, -ry * 0.15);
+  ctx.lineTo(-rx * 0.25, -ry * 1.05);
+  ctx.lineTo(rx * 0.65, -ry * 0.92);
+  ctx.lineTo(rx * 0.48, -ry * 0.18);
+  ctx.lineTo(-rx * 0.18, -ry * 0.04);
+  ctx.closePath();
+  ctx.fill();
+
+  // Angular cel-shading shadow across lower-right underside
+  ctx.fillStyle = CEL_SHADOW;
+  ctx.beginPath();
+  ctx.moveTo(-rx * 1.1, ry * 0.24);
+  ctx.lineTo(-rx * 0.15, ry * 0.12);
+  ctx.lineTo(rx * 0.42, -ry * 0.12);
+  ctx.lineTo(rx * 1.15, ry * 0.08);
+  ctx.lineTo(rx * 1.15, ry * 1.25);
+  ctx.lineTo(-rx * 1.15, ry * 1.25);
+  ctx.closePath();
+  ctx.fill();
+
+  // 1-2 fine rock cracks/veins in darker rock tone (NO harsh black ink!)
+  ctx.strokeStyle = pal.crack;
+  ctx.lineWidth = Math.max(1.2, Math.min(2.0, rx * 0.065));
+  const crackCount = rx >= 14 ? 2 : 1;
+  for (let c = 0; c < crackCount; c++) {
+    const cx0 = (rng() - 0.5) * rx * 0.85;
+    const cy0 = (rng() - 0.5) * ry * 0.65;
+    ctx.beginPath();
+    ctx.moveTo(cx0, cy0);
+    ctx.lineTo(cx0 + (rng() - 0.5) * rx * 0.55, cy0 + (rng() - 0.3) * ry * 0.5);
+    ctx.lineTo(cx0 + (rng() - 0.5) * rx * 0.8, cy0 + ry * (0.25 + rng() * 0.35));
+    ctx.stroke();
+  }
+
+  // Subtle mineral speckles
+  ctx.fillStyle = pal.crack;
+  ctx.globalAlpha = 0.45;
+  for (let d = 0; d < 4; d++) {
+    ctx.beginPath();
+    ctx.arc((rng() - 0.5) * rx * 1.1, (rng() - 0.5) * ry * 0.9, 1.1 + rng() * 1.3, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+
+  // Natural mossy patches hugging top crest (always on "mossy", occasional on "river")
+  if (style === "mossy" || (style === "river" && rng() > 0.5)) {
+    const mossShift = (rng() - 0.5) * rx * 0.35;
+    ctx.fillStyle = "#5F9E42";
+    ctx.beginPath();
+    ctx.moveTo(mossShift - rx * 0.58, -ry * 0.32);
+    ctx.quadraticCurveTo(mossShift - rx * 0.2, -ry * 1.05, mossShift + rx * 0.25, -ry * 0.98);
+    ctx.quadraticCurveTo(mossShift + rx * 0.58, -ry * 0.72, mossShift + rx * 0.45, -ry * 0.34);
+    ctx.quadraticCurveTo(mossShift + rx * 0.08, -ry * 0.16, mossShift - rx * 0.58, -ry * 0.32);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.fillStyle = "#81C752";
+    ctx.beginPath();
+    ctx.ellipse(mossShift - rx * 0.08, -ry * 0.62, rx * 0.30, ry * 0.16, -0.1, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // Wet water sheen along top edge when wet
+  if (wet) {
+    ctx.strokeStyle = "rgba(232, 249, 255, 0.55)";
+    ctx.lineWidth = Math.max(1.8, ry * 0.13);
+    ctx.beginPath();
+    ctx.moveTo(-rx * 0.42, -ry * 0.52);
+    ctx.quadraticCurveTo(-rx * 0.04, -ry * 0.70, rx * 0.32, -ry * 0.46);
+    ctx.stroke();
+  }
+  ctx.restore();
+
+  // 3. Crisp character-consistent outline
+  traceRock();
+  ctx.strokeStyle = OUTLINE;
+  ctx.lineWidth = Math.max(1.8, Math.min(STROKE_W, rx * 0.11));
+  ctx.stroke();
+
+  // 4. Delicate white splash foam hugging base where wet rock meets flowing water
+  if (wet) {
+    ctx.strokeStyle = "rgba(242, 252, 255, 0.86)";
+    ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    ctx.moveTo(-rx * 0.92, ry * 0.58);
+    ctx.quadraticCurveTo(-rx * 0.35, ry * 0.86, 0, ry * 0.72);
+    ctx.quadraticCurveTo(rx * 0.38, ry * 0.88, rx * 0.94, ry * 0.56);
+    ctx.stroke();
+  }
+
+  ctx.restore();
+}
+
+/**
+ * 10. Multi-Tier Natural Rock Cluster (`drawRockCluster`)
+ * Automatically stacks large angular base boulders -> medium interlocking rocks -> small gap pebbles
+ * anchored around center `(x, y)` (where `y` is the bottom base line of the cluster).
+ */
+export function drawRockCluster(ctx, x, y, width, height, count = 7, seed = 1, opts = {}) {
+  const { style = "mossy", wet = false, visibleCount = count } = opts;
+  if (visibleCount <= 0 || count <= 0) return;
+
+  const rng = mulberry32(Math.floor(seed * 313 + 7));
+  const rocks = [];
+
+  // Tier 1: Large angular base boulders (approx 45% of count, min 2)
+  const baseN = Math.max(2, Math.min(count, Math.round(count * 0.45)));
+  for (let i = 0; i < baseN; i++) {
+    const t = baseN === 1 ? 0.5 : i / (baseN - 1);
+    const rx = (width / Math.max(2.2, baseN * 1.45)) * (0.88 + rng() * 0.30);
+    const ry = height * (0.24 + rng() * 0.11);
+    const px = x - width * 0.38 + t * width * 0.76 + (rng() - 0.5) * 10;
+    const py = y - ry * 0.68 - rng() * 3;
+    rocks.push({ px, py, rx, ry, rot: (rng() - 0.5) * 0.22, s: seed * 100 + i + 1 });
+  }
+
+  // Tier 2: Medium interlocking middle rocks (approx 35% of count)
+  const midN = Math.max(0, Math.min(count - baseN, Math.round(count * 0.35)));
+  for (let i = 0; i < midN; i++) {
+    const t = midN === 1 ? 0.5 : i / (midN - 1);
+    const rx = (width / Math.max(2.8, midN * 1.9)) * (0.82 + rng() * 0.30);
+    const ry = height * (0.20 + rng() * 0.09);
+    const px = x - width * 0.26 + t * width * 0.52 + (rng() - 0.5) * 10;
+    const py = y - height * (0.44 + rng() * 0.14);
+    rocks.push({ px, py, rx, ry, rot: (rng() - 0.5) * 0.30, s: seed * 100 + 30 + i });
+  }
+
+  // Tier 3: Crown boulders & small gap-filling river pebbles (remaining count)
+  const topN = Math.max(0, count - baseN - midN);
+  for (let i = 0; i < topN; i++) {
+    const isPebble = i % 2 === 1;
+    const rx = isPebble ? Math.max(8, width * 0.11 + rng() * 5) : Math.max(12, width * 0.17 + rng() * 6);
+    const ry = isPebble ? Math.max(6, height * 0.11 + rng() * 4) : Math.max(9, height * 0.17 + rng() * 5);
+    const px = x + (rng() - 0.5) * width * (isPebble ? 0.65 : 0.34);
+    const py = isPebble ? y - ry * 0.7 - rng() * height * 0.32 : y - height * (0.74 + rng() * 0.14);
+    rocks.push({ px, py, rx, ry, rot: (rng() - 0.5) * 0.4, s: seed * 100 + 60 + i });
+  }
+
+  const drawN = Math.min(visibleCount, rocks.length);
+  for (let i = 0; i < drawN; i++) {
+    const r = rocks[i];
+    drawDetailedRock(ctx, r.px, r.py, r.rx, r.ry, r.s, {
+      style,
+      wet,
+      rotation: r.rot,
+    });
+  }
+}

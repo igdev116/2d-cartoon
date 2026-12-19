@@ -73,7 +73,7 @@ MOOD_INSTRUMENTS: dict[str, dict[str, str]] = {
         "comp": "acoustic_guitar_nylon",
     },
     "bright_country": {
-        "bass": "acoustic_bass",
+        "bass": "electric_bass_finger",
         "lead": "marimba",
         "accent": "pizzicato_strings",
         "comp": "acoustic_guitar_nylon",
@@ -159,19 +159,19 @@ def generate_bgm_midi(
     comp = pretty_midi.Instrument(program=GM[inst_map["comp"]], name="Comp")
     drums = pretty_midi.Instrument(program=0, is_drum=True, name="Drums")
 
-    lead_vel_scale = 0.84 if inst_map["lead"] == "clavinet" else 1.0
-    accent_vel_scale = 0.90 if inst_map["accent"] == "vibraphone" else 1.0
-    comp_vel_scale = 0.88 if inst_map["comp"] == "pizzicato_strings" else 1.0
+    lead_vel_scale = 0.94 if inst_map["lead"] == "clavinet" else 1.0
+    accent_vel_scale = 0.96 if inst_map["accent"] == "vibraphone" else 1.0
+    comp_vel_scale = 0.95 if inst_map["comp"] == "pizzicato_strings" else 1.0
 
     for bar_idx in range(total_bars):
         bar_t = bar_idx * bar_dur
         if bar_t >= sting_start - 0.15:
             break
 
-        # Section-aware arrangement (non-repetitive, airy hook in first 3-4s)
+        # Section-aware arrangement (lively & continuous on phone/laptop speakers from second 0!)
         is_hook = bar_t < s_hook
         seg_mood = None if is_hook else _get_mood_segment(bar_t, mood_segments)
-        is_tense = seg_mood == "tense_minor"
+        is_tense = seg_mood in ("tense_minor", "tense")
         is_daytime = (s_hook <= bar_t < s_mid1) and not is_tense
         is_night = (s_mid1 <= bar_t < s_mid2) and not is_tense
         is_payoff = (s_mid2 <= bar_t < s_payoff) and not is_tense
@@ -185,76 +185,72 @@ def generate_bgm_midi(
         root = base_root if semi_offset == 0 else 36 + ((base_root - 36 + semi_offset) % 12)
         triad = [p + semi_offset for p in base_triad]
 
-        # 1. Warm bouncy staccato bassline (airy in hook; sparse suspenseful pulse in tense_minor)
+        # 1. Warm bouncy bassline (controlled velocity so bass supports melody instead of hogging RMS!)
         if is_hook:
-            bass_pattern = [(0.0, 0, 80), (1.5, 7, 72), (2.5, 0, 76)]
+            bass_pattern = [(0.0, 0, 68), (1.5, 7, 62), (2.5, 0, 66), (3.5, 7, 60)]
         elif is_tense:
-            bass_pattern = [(0.0, 0, 82), (2.0, 7, 68), (3.0, 0, 74)]
+            bass_pattern = [(0.0, 0, 72), (1.5, 7, 64), (2.5, 0, 68), (3.5, 5, 62)]
         elif (bar_idx + seed_idx) % 2 == 0:
-            bass_pattern = [(0.0, 0, 86), (1.0, 7, 72), (1.5, 0, 80), (2.5, 7, 74), (3.5, 12, 76)]
+            bass_pattern = [(0.0, 0, 72), (1.0, 7, 64), (1.5, 0, 68), (2.5, 7, 66), (3.5, 12, 64)]
         else:
-            bass_pattern = [(0.0, 0, 88), (0.75, 12, 70), (1.5, 7, 78), (2.0, 0, 82), (3.0, 7, 74)]
+            bass_pattern = [(0.0, 0, 74), (0.75, 12, 62), (1.5, 7, 68), (2.0, 0, 70), (3.0, 7, 66)]
 
         for beat_off, semi, vel in bass_pattern:
             t0 = bar_t + beat_off * beat
             if t0 >= sting_start - 0.05:
                 continue
-            t1 = min(t0 + (0.34 if is_tense else 0.24) * beat, sting_start - 0.02)
+            t1 = min(t0 + (0.52 if is_tense else 0.44) * beat, sting_start - 0.02)
             bass.notes.append(pretty_midi.Note(velocity=vel, pitch=root + semi, start=t0, end=t1))
 
-        # 2. Sparse syncopated Lead voice (rests in hook, middle intrigue & tense_minor sections)
-        if not is_tense and (is_daytime or is_payoff or (bar_t >= s_payoff)):
-            if seed_idx % 2 == 0:
-                lead_beats = [0.5, 2.5] if bar_idx % 2 == 0 else [1.5, 2.75, 3.5]
-            else:
-                lead_beats = [0.5, 1.75, 3.0] if bar_idx % 2 == 0 else [1.0, 2.5]
-            for idx, b_off in enumerate(lead_beats):
-                t0 = bar_t + b_off * beat
-                if t0 >= sting_start - 0.05:
-                    continue
-                note_pitch = triad[(idx + seed_idx) % len(triad)]
-                vel = int((68 if idx % 2 == 0 else 58) * lead_vel_scale)
-                lead.notes.append(
-                    pretty_midi.Note(velocity=vel, pitch=note_pitch, start=t0, end=min(t0 + 0.22 * beat, sting_start))
-                )
+        # 2. Catchy continuous Folk Lead melody (clearly audible in EVERY section!)
+        if is_hook:
+            lead_beats = [(0.0, 0, 76), (1.0, 1, 74), (1.5, 2, 82), (2.5, 1, 76), (3.5, 2, 80)]
+        elif is_tense:
+            lead_beats = [(0.0, 0, 78), (1.0, 2, 74), (2.0, 1, 78), (3.0, 0, 74)]
+        elif (bar_idx + seed_idx) % 2 == 0:
+            lead_beats = [(0.0, 0, 88), (0.75, 1, 82), (1.5, 2, 92), (2.5, 1, 86), (3.25, 2, 84)]
+        else:
+            lead_beats = [(0.0, 2, 90), (1.0, 1, 84), (1.75, 0, 88), (2.5, 1, 86), (3.5, 2, 90)]
 
-        # 3. Gentle Accent voice (middle intrigue OR sparse minor plucks during tense_minor)
+        oct_up = 12 if (bar_t >= s_payoff and not is_tense) else 0
+        for b_off, deg, base_vel in lead_beats:
+            t0 = bar_t + b_off * beat
+            if t0 >= sting_start - 0.05:
+                continue
+            note_pitch = triad[(deg + (bar_idx % 2)) % len(triad)] + oct_up
+            vel = int(min(108, base_vel * lead_vel_scale))
+            lead.notes.append(
+                pretty_midi.Note(velocity=vel, pitch=note_pitch, start=t0, end=min(t0 + 0.45 * beat, sting_start))
+            )
+
+        # 3. Sparkling Accent voice (rhythmic marimba/vibraphone counter-melody!)
         if is_tense:
-            for idx, b_off in enumerate((0.5, 2.5)):
-                t0 = bar_t + b_off * beat
-                if t0 >= sting_start - 0.05:
-                    continue
-                pitch = triad[(idx + bar_idx) % len(triad)]
-                vel = int(54 * accent_vel_scale)
-                accent.notes.append(
-                    pretty_midi.Note(velocity=vel, pitch=pitch, start=t0, end=min(t0 + 0.24 * beat, sting_start))
-                )
-        elif is_night:
-            if seed_idx % 2 == 0:
-                accent_beats = [1.0, 2.5] if bar_idx % 2 == 0 else [0.5, 2.0, 3.5]
-            else:
-                accent_beats = [0.5, 2.25] if bar_idx % 2 == 0 else [1.0, 2.5, 3.5]
-            for idx, b_off in enumerate(accent_beats):
-                t0 = bar_t + b_off * beat
-                if t0 >= sting_start - 0.05:
-                    continue
-                pitch = triad[(idx + bar_idx + seed_idx) % len(triad)] + 12
-                vel = int(62 * accent_vel_scale)
-                accent.notes.append(
-                    pretty_midi.Note(velocity=vel, pitch=pitch, start=t0, end=min(t0 + 0.20 * beat, sting_start))
-                )
+            accent_beats = [0.5, 1.5, 2.5, 3.5]
+        elif is_night or is_payoff or bar_t >= s_payoff:
+            accent_beats = [0.5, 1.5, 2.5, 3.5]
+        else:
+            accent_beats = [1.0, 3.0]
+        for idx, b_off in enumerate(accent_beats):
+            t0 = bar_t + b_off * beat
+            if t0 >= sting_start - 0.05:
+                continue
+            pitch = triad[(idx + bar_idx + seed_idx) % len(triad)] + (0 if is_tense else 12)
+            vel = int((70 if is_hook else 80) * accent_vel_scale)
+            accent.notes.append(
+                pretty_midi.Note(velocity=vel, pitch=pitch, start=t0, end=min(t0 + 0.36 * beat, sting_start))
+            )
 
-        # 4. Light off-beat Comping (every 2nd bar in bright Daytime & Payoff; silent in tense_minor)
-        if not is_tense and (is_daytime or is_payoff) and bar_idx % 2 == 1:
-            for b_off in (1.5, 3.5):
-                t0 = bar_t + b_off * beat
-                if t0 >= sting_start - 0.05:
-                    continue
-                vel = int(48 * comp_vel_scale)
-                for p in triad:
-                    comp.notes.append(
-                        pretty_midi.Note(velocity=vel, pitch=p, start=t0, end=min(t0 + 0.18 * beat, sting_start))
-                    )
+        # 4. Warm continuous chord Comping EVERY bar (eliminates empty silent gaps!)
+        comp_beats = (0.5, 2.5) if is_hook else (0.5, 1.5, 2.5, 3.5)
+        for b_off in comp_beats:
+            t0 = bar_t + b_off * beat
+            if t0 >= sting_start - 0.05:
+                continue
+            vel = int((64 if is_hook else 74) * comp_vel_scale)
+            for p in triad:
+                comp.notes.append(
+                    pretty_midi.Note(velocity=vel, pitch=p, start=t0, end=min(t0 + 0.42 * beat, sting_start))
+                )
 
         # 5. Light groove drums (minimal Kick+Hat in hook, muted rim pulse in tense_minor, drops out in last 2 bars)
         if not is_ending_bars:

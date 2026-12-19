@@ -89,9 +89,9 @@ export function cubicBezier(x1, y1, x2, y2) {
   };
 }
 
-// Channel-wide Snappy Motion Presets
-export const EASE_CAM_SNAP = cubicBezier(0.22, 1.0, 0.36, 1.0);
-export const EASE_CAM_WHIP = cubicBezier(0.76, 0.0, 0.24, 1.0);
+// Channel-wide Smooth Snappy Motion Presets (30fps judder-free S-curves!)
+export const EASE_CAM_SNAP = cubicBezier(0.35, 0.0, 0.20, 1.0);
+export const EASE_CAM_WHIP = cubicBezier(0.45, 0.0, 0.35, 1.0);
 export const EASE_POP_IN = (t) => easeOutBack(t, 1.9);
 export const EASE_POP_OUT = (t) => easeInBack(t, 1.6);
 export const EASE_IMPACT = easeOutExpo;

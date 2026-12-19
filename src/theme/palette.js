@@ -1,13 +1,14 @@
 export const CANVAS_W = 720;
 export const CANVAS_H = 1280;
 export const WORLD_W = 2600;
-export const GROUND_Y = 740;
-export const POND_BED_Y = 930;
-export const RIVER_BED_Y = 950;
+export const GROUND_Y = 860;
+export const POND_BED_Y = 1040;
+export const RIVER_BED_Y = 1060;
 
 export const SAFE_ZONE = {
   topTitleY: 178,
-  bottomSubtitleY: 965,
+  bottomHookY: 995,
+  bottomSubtitleY: 995,
   leftPad: 44,
   rightPad: 620,
 };

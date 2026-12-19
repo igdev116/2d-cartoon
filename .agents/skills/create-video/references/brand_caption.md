@@ -1,6 +1,6 @@
 # Brand Caption & Gói Đăng Bài — Kênh "Ông Bà Mình" (`#OngBaMinh`)
 
-Mỗi khi tạo tập mới ở Bước 1, **bắt buộc** xuất mục `## Gói đăng bài #OngBaMinh` trong `projects/{N}/data/script.md` dưới dạng **đúng 1 khối văn bản thuần duy nhất nằm trong code block `text`** để user copy 1 lần là dán đăng bài được ngay.
+Mỗi khi tạo tập mới ở Bước 1, **bắt buộc** xuất gói đăng bài vào **`projects/{N}-{slug}/title.txt`** dưới dạng **đúng 1 khối văn bản thuần duy nhất** (và hiển thị trong 1 code block `text` khi trình bày cho user) để copy 1 lần (`Cmd+A` → `Cmd+C`) là dán đăng bài được ngay.
 
 ## Quy Tắc Định Dạng Bắt Buộc
 - **KHÔNG ghi nhãn mục** (`Tiêu đề:`, `Mô tả:`, `Câu hỏi tương tác:`, `Disclaimer & Nguồn:`, `Hashtag:`), **KHÔNG gạch đầu dòng**, **KHÔNG in đậm Markdown**, **KHÔNG bọc backtick** quanh hashtag.

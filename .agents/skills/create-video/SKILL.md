@@ -30,7 +30,7 @@ projects/{N}-{slug}/
 1. **KHÔNG mở đọc code trong các tập cũ** khi làm tập mới; chỉ tra cứu `projects/index.json` và các file ngắn trong `./references/`.
 2. **Đọc đúng file ở đúng bước** — không đọc trước toàn bộ `references/` hay mở source lớn trong `src/`/`audio/`.
 3. **Media Budget (`AGENTS.md`):** KHÔNG BAO GIỜ đọc trực tiếp ảnh > 500 KB, `.mp4`, `.wav`, `.mp3`. Mọi ảnh QA xuất từ `render_qa.mjs` đã nén `< 500 KB`.
-4. **Không gắn Subtitle đáy (No Bottom Subtitles):** Từ nay **KHÔNG render phụ đề đáy (`drawSubtitle` đã tắt mặc định trong `typography.js`)** — chỉ giữ **Top Kinetic Title / Hook** to, nổi khối, bật/tắt gọn bằng `EASE_POP_IN`/`EASE_POP_OUT`.
+4. **Không gắn Subtitle đáy (No Bottom Subtitles):** Từ nay **KHÔNG render phụ đề đáy (`drawSubtitle` đã tắt mặc định trong `typography.js`)** — chỉ giữ **Bottom Kinetic Hook / Title** gọn nhẹ ở đáy (`y = 995` mặc định, cỡ chữ vừa `37–50px`, bóng mờ nhẹ đỡ che hình) và **bắt buộc đồng bộ `start` bằng `getWordTime(seg, keyword)`** để chữ chỉ bật đúng lúc thoại nhắc tới ý đó (CẤM hiện sớm từ `seg.start`!).
 5. **macOS Runtime Rules:** Whisper chạy `-ng -mc 0`; Audio chạy `.venv_audio/bin/python -m audio.build_audio --project projects/{N}-{slug}`.
 
 ---
@@ -62,14 +62,14 @@ projects/{N}-{slug}/
    - Chỉ khi tập mới có đạo cụ/nhân vật phụ mới chưa có trong `src/assets/`: mở xem đúng 1 lần [style_bible.jpg](./resources/style_bible.jpg) (`241 KB`) và [character_sheet.jpg](./resources/character_sheet.jpg) (`183 KB`).
 3. **Lập `Action Beat Sheet` kèm `Asset Surface Plan` (BẮT BUỘC TRƯỚC KHI CODE):**
    - Tạo `projects/{N}-{slug}/data/beat_sheet.md` gồm:
-     - **Phần đầu (3 dòng `Asset Surface Plan`):** *(a) Công trình chính & hàm texture từ `src/assets/textures.js`*; *(b) Bề ngang gom gọn `1100–1500px`*; *(c) Thang cảm xúc (`slump` → `hold_nose`/`think` → `panic`, mỗi pose cao trào `panic`/`cheer` `<= 2` lần)*.
-     - **Bảng Action Beats (~22–32 dòng tách theo động từ):** hành động vật lý đinh kéo dài tối thiểu `0.9s–1.2s`, gồm 6 cột:
-       `| Mốc giây | Vế thoại & Động từ | Camera Move (Hold→Snap 0.4s / Zoom) | Quá trình chuyển đổi | Đạo cụ cầm tay & World State | Top Title (<= 3.5s) & Hero SFX |`
+     - **Phần đầu (`Asset Surface, 3-Zone Spatial Blueprint & FX Plan`):** *(a) **3-Zone Spatial Blueprint (chống đè hình & chống quanh quẩn 1 góc)**: chia bối cảnh thành 3 khu vực rõ rệt (Khu A nguồn nguyên liệu/kho · Khu B công trình lõi + cơ chế · Khu C không gian sinh hoạt/thành phẩm), khóa rõ tọa độ trái/phải của bục đứng, vòi/cửa, nhân vật sao cho **không khu vực nào chiếm > 55% thời lượng** và **không đặt thang/tay đè lên vòi hay đạo cụ***; *(b) Công trình chính, kết cấu kiến trúc-trọng lực thật (vòi cao hơn miệng chai, bục có bậc thang áp sát) & hàm `textures.js`, bề ngang `1100–1450px`*; *(c) Thang cảm xúc (`popTime` + micro-beat `<= 2.0s`, `panic`/`cheer` `<= 2` lần)*; *(d) **Hero Mechanism & Cycle Plan**: 1 cơ chế đinh nhận Snap Close-up (`1.50x–1.60x`), kế hoạch `drawCycleDiagram` ở đầu Hồi 5 và mốc `effects.js`*.
+     - **Bảng Action Beats (~22–32 dòng tách theo động từ):** hành động vật lý đinh kéo dài tối thiểu `0.9s–1.2s`, bắt buộc ghi rõ cặp tương tác **`Ông (Action/Expr/lookAt) ↔ Bà (Reaction/Expr/lookAt)`** (cấm nhân vật thứ 2 đứng `idle` trơ mặt nhìn camera), gồm 7 cột:
+       `| Mốc giây | Vế thoại & Động từ | Camera Move (Hold→Snap 0.4s / Zoom) | Ông (Action/Expr) ↔ Bà (Reaction/Expr) | Quá trình chuyển đổi | Đạo cụ & World State | Top Title (<= 3.5s) & Hero SFX |`
    - **Kiểm tra nhanh bảng:**
-     - (a) Không có đoạn `> 4.5s` khóa camera; mọi cú pan/zoom tách thành **`Hold → Snap (0.35s–0.65s)`** (cấm trôi `> 1.1s`); tối thiểu **4 pha Close-up thật (`zoom >= 1.45x`)**; `>= 2–3` mốc `Tape-Stop / Dropout`.
-     - (b) **State Continuity:** Đánh dấu rõ trạng thái vật thể sau mỗi beat.
+     - (a) Không có đoạn `> 4.5s` khóa camera; mọi cú pan/zoom tách thành **`Hold (cố định tuyệt đối, CẤM lắc) → Smooth Snap/Whip (0.50s–0.72s)`** (cấm trôi `> 1.1s`, pan xa `> 300px` dùng `0.62s–0.72s` để mượt 30fps); tối thiểu **4 pha Close-up vừa mắt (`zoom 1.42x–1.58x`, tránh zoom quá sát `>= 1.8x`)**; đất chỉ chiếm `~28–32%` trừ khi khoe rễ/hầm; `>= 2–3` mốc `Tape-Stop / Dropout`.
+     - (b) **Real Hand Contact & State Continuity:** Mọi động từ vật lý đinh dùng `custom_arms`/`sit_custom` + `drawBentArm` chạm trực tiếp đạo cụ; cấm kết bằng 3–4 pill chữ tĩnh (kết bằng cảnh sinh hoạt ấm áp sống động).
      - (c) **Prop-driven Storytelling:** Chỉ dùng `infographics.js` khi có số liệu/đo lường/chứng nhận thật sự; gag hài ưu tiên đạo cụ cầm tay & không đóng mộc lặp chữ Top Title.
-     - (d) Không render subtitle đáy; Top Kinetic Title mỗi beat `<= 3.5s` (tuyệt đối `<= 4.2s`).
+     - (d) Không render subtitle đáy; Bottom Kinetic Hook mỗi beat `<= 3.5s` (tuyệt đối `<= 4.2s`), **đồng bộ `start` theo `getWordTime(seg, keyword)`** đúng lúc thoại đọc tới, bỏ `y` để dùng mặc định đáy `995` (`37–50px`, bóng mờ nhẹ).
 4. Chỉ viết các file riêng của tập trong `projects/{N}-{slug}/` (`scenes/camera.js` dùng keyframe 5 phần tử `[t, x, y, zoom, easeName]` với `"hold"`/`"snap"`/`"whip"`, `scenes/timeline.js`, `scenes/props_custom.js`, `scenes/director.js`, `scenes/qa_points.json`, `audio/cue_sheet.py`).
 
 ---
@@ -77,17 +77,19 @@ projects/{N}-{slug}/
 ## Bước 3 — QA 0-Token + Contact Sheet Nén Nhẹ → HARD GATE 2 (DỪNG DUYỆT)
 1. **Chạy QA 0-token trước:**
    `.venv_audio/bin/python scripts/qa_lint.py --project projects/{N}-{slug}`
-   Sửa sạch 100% `[ERROR]` (khóa camera `> 4.5s`, pan/zoom chậm `> 1.1s`, thiếu 4 Close-up `>= 1.45x`, Title treo `> 4.2s`, broken imports, thiếu SFX).
+   Sửa sạch 100% `[ERROR]` (khóa camera `> 4.5s`, pan/zoom chậm `> 1.1s`, thiếu 4 Close-up `>= 1.42x`, Title treo `> 4.2s`, broken imports, thiếu SFX).
 2. **Sinh & đo đạc Audio 100% Python:**
    `.venv_audio/bin/python -m audio.build_audio --project projects/{N}-{slug}`
    *(Xuất `build/audio_preview.wav` & `build/final_audio.wav`; kiểm tra `Voice ~ -14.0 LUFS`, `BGM -15..-17 dB`, `Peak <= -1.5 dBFS`.)*
-3. **Xuất tối đa 2 Contact Sheet đã nén `< 500 KB/sheet`:**
-   `node scripts/render_qa.mjs --project projects/{N}-{slug}`
-4. Mở đọc `qa_sheet_01.jpg` & `qa_sheet_02.jpg`, **đối chiếu 4 tiêu chí bắt buộc**:
-   1. *Tỷ lệ khung & Động từ:* Wide `>= 32%` chiều cao, Close-up `55%–70%`; không sót động từ; không có subtitle đáy; không cắt mép chữ Top Title/nhãn ngang.
-   2. *Vật liệu & Chống lặp chữ:* Đầy đủ texture từ `textures.js`; không lặp chữ Title↔Stamp.
-   3. *Rigging, Nhịp Snap & State Continuity:* Không tay cao su; mini-burst xác nhận đường cong `Hold → Snap` sắc nét; trạng thái nhất quán.
-   4. *Đa dạng cảm xúc:* `panic` / `cheer` không lặp quá 2 lần.
+3. **Xuất tối đa 2 Contact Sheet đã nén `< 500 KB/sheet` (BẮT BUỘC có `>= 2` cụm Motion Mini-Burst):**
+   - Trong `scenes/qa_points.json` phải chọn ít nhất **2 cụm Mini-Burst (`2–3` mốc cách nhau `0.3s–0.5s`)** ngay tại các hành động đinh (đặt vật, chạy trốn, đổ nước, rót đầy chai) để soi thật chuyển động đầu–giữa–cuối chứ không chỉ lấy 1 ảnh tĩnh/cảnh.
+   - Chạy `node scripts/render_qa.mjs --project projects/{N}-{slug}`.
+4. Mở đọc `qa_sheet_01.jpg` & `qa_sheet_02.jpg`, **tự phản biện 5 câu hỏi Đạo Diễn Hình Ảnh** *(nếu bất kỳ câu nào "Không" → sửa & render lại QA trước khi gửi Gate 2)*:
+   1. *Đa dạng góc nhìn & Bố cục 3 vùng:* Có chuyển đều giữa 3 khu vực sân khấu (không quanh quẩn 1 tâm `> 55%`), không subtitle đáy, Top Title `<= 28` ký tự thoáng mép `720px`?
+   2. *Kiến trúc, Trọng lực & Tỷ lệ thật:* Bục/thang dựa vững không lơ lửng; vòi rót cao hơn miệng chai; bọt/hạt/đá vẽ đúng tỷ lệ nhỏ–vừa bằng `drawDetailedRock`/`drawRockCluster` (cấm 4–6 bóng tròn khổng lồ); không có nét đen chéo thừa sau `clip()`?
+   3. *Chống Diễn Giả (Mini-Burst Motion):* Qua cụm Mini-Burst, mọi động từ đinh diễn vật lý thật (tay rút nút gỗ, cầm gáo đổ dòng nước thật, chai dâng mực, chạy vọt khỏi khung tung khói bụi; không teleport, không tự mọc/tự lành/tự bay, không đóng băng `> 2.5s`)?
+   4. *Cơ chế đinh, Hiệu ứng & Chu trình Hồi 5:* Có Snap Close-up (`1.50x–1.60x`) vào cơ chế cốt lõi, mưa/lũ dùng `effects.js` không xuyên đất/không rơi khi nắng, và có `drawCycleDiagram` ở nhịp tóm tắt đầu Hồi 5?
+   5. *Tương tác đôi & Hồi kết:* 100% khung 2 nhân vật có cặp Action–Reaction + `lookAt` (không đứng `idle` trơ mặt, không đè tay qua bụng nhau); kết bằng cảnh sinh hoạt ấm áp (cấm `cheer` đứng cứng)?
 5. **DỪNG LẠI** gửi link clickable tới Contact Sheets và `projects/{N}-{slug}/build/audio_preview.wav` cho người dùng duyệt trước khi render full.
 
 ---

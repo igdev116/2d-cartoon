@@ -1,0 +1,66 @@
+[
+  {
+    "sceneKey": "hook_no_cement_well",
+    "text": "Giếng sâu cả chục mét mà ông bà mình xây không dùng giọt xi măng nào."
+  },
+  {
+    "sceneKey": "hook_century_cool_water",
+    "text": "Vậy mà giếng đá ong đứng vững trăm năm, nước lúc nào cũng mát ngọt!"
+  },
+  {
+    "sceneKey": "laterite_intro_xu_doai",
+    "text": "Bí mật nằm ở thứ đá đỏ lỗ chỗ như tổ ong vùng xứ Đoài."
+  },
+  {
+    "sceneKey": "soft_clay_cutting",
+    "text": "Mới đào lên, đá ong mềm như đất sét, ông xắn vuông vức dễ ợt."
+  },
+  {
+    "sceneKey": "sun_iron_hardening",
+    "text": "Phơi nắng gió vài hôm, chất sắt gặp khí trời liền cứng như đá thật."
+  },
+  {
+    "sceneKey": "dry_stack_ring",
+    "text": "Xây giếng, ông bà xếp đá vòng tròn ôm khít nhau, chẳng cần trát vữa."
+  },
+  {
+    "sceneKey": "porous_vein_seepage",
+    "text": "Khe đá cùng ngàn lỗ xốp giúp mạch nước ngầm thấm đều vào lòng giếng."
+  },
+  {
+    "sceneKey": "natural_gravel_filter",
+    "text": "Nước chảy qua vách đá ong và cát sỏi đáy, tự lọc trong veo."
+  },
+  {
+    "sceneKey": "twist_cement_plaster",
+    "text": "Hồi xưa ông sợ sập, lén trát xi măng kín mít thành giếng, bà cản không kịp."
+  },
+  {
+    "sceneKey": "twist_dry_bucket_clunk",
+    "text": "Hôm sau thả gầu nghe cộp một tiếng, giếng khô rang vì bịt sạch mạch nước!"
+  },
+  {
+    "sceneKey": "twist_chip_cement_off",
+    "text": "Bà cười ngất, bắt ông đục bỏ xi măng cho giếng thở lại như xưa."
+  },
+  {
+    "sceneKey": "deep_earth_insulation",
+    "text": "Nằm sâu dưới tầng đất dày, nước giếng giữ nhiệt ổn định quanh năm."
+  },
+  {
+    "sceneKey": "summer_cool_winter_warm",
+    "text": "Mùa hè nắng gắt múc lên mát lạnh, mùa đông gió lạnh lại ấm tay."
+  },
+  {
+    "sceneKey": "closing_cycle_summary",
+    "text": "Đá ong giữ thành, lỗ xốp lọc nước, lòng đất giữ mát quanh năm."
+  },
+  {
+    "sceneKey": "closing_village_legacy",
+    "text": "Chẳng cần máy lọc, cả xóm vẫn có gầu nước sạch dùng từ đời này sang đời khác."
+  },
+  {
+    "sceneKey": "closing_loop",
+    "text": "Bởi vậy, thuận theo mạch đất mới thấy lạ chuyện..."
+  }
+]

@@ -50,14 +50,15 @@ export function drawSkyAndCelestial(ctx, theme, time, cam, opts = {}) {
     ctx.restore();
   }
 
-  // Soft glowing Sun or Moon in top-right safe area (NO black outline; fades cleanly when overcast/raining)
+  // Soft glowing Sun or Moon in top-right safe area (breathing halo + gentle sunrays, NO black outline)
   const cx = 642;
   const cy = 92;
   if (effSunAlpha > 0.01) {
     ctx.save();
     ctx.globalAlpha *= effSunAlpha;
-    const haloR = theme.nightMix > 0.4 ? 86 : 96;
-    const haloAlpha = theme.nightMix > 0.4 ? 0.36 * theme.nightMix : 0.38 * (1 - theme.nightMix * 0.5);
+    const breathR = Math.sin(time * 1.5) * 6.5;
+    const haloR = (theme.nightMix > 0.4 ? 86 : 102) + breathR;
+    const haloAlpha = theme.nightMix > 0.4 ? 0.36 * theme.nightMix : 0.42 * (1 - theme.nightMix * 0.5);
     const g = ctx.createRadialGradient(cx, cy, 22, cx, cy, haloR);
     g.addColorStop(0, theme.nightMix > 0.4 ? `rgba(252,239,181,${haloAlpha})` : `rgba(252,228,148,${haloAlpha})`);
     g.addColorStop(0.55, theme.nightMix > 0.4 ? `rgba(252,239,181,${haloAlpha * 0.35})` : `rgba(252,228,148,${haloAlpha * 0.32})`);
@@ -66,6 +67,26 @@ export function drawSkyAndCelestial(ctx, theme, time, cam, opts = {}) {
     ctx.beginPath();
     ctx.arc(cx, cy, haloR, 0, Math.PI * 2);
     ctx.fill();
+
+    // Subtle slowly rotating sunbeams in daytime
+    if (theme.nightMix < 0.35) {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(time * 0.14);
+      ctx.strokeStyle = "rgba(255, 236, 158, 0.34)";
+      ctx.lineWidth = 4.5;
+      ctx.lineCap = "round";
+      for (let r = 0; r < 8; r++) {
+        const a = (r / 8) * Math.PI * 2;
+        const r1 = 42;
+        const r2 = 58 + (r % 2) * 10 + breathR * 0.6;
+        ctx.beginPath();
+        ctx.moveTo(Math.cos(a) * r1, Math.sin(a) * r1);
+        ctx.lineTo(Math.cos(a) * r2, Math.sin(a) * r2);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
 
     ctx.fillStyle = theme.celestial;
     ctx.beginPath();
@@ -82,16 +103,63 @@ export function drawSkyAndCelestial(ctx, theme, time, cam, opts = {}) {
     ctx.restore();
   }
 
-  // Drifting clouds (NO black outline; shifts smoothly to storm-grey under overcast)
+  // Lively drifting clouds (22px/s + subtle float bob, NO black outline)
   const clouds = [
-    { x: 140, y: 120, s: 1.0 },
-    { x: 420, y: 88, s: 0.78 },
-    { x: 760, y: 140, s: 0.9 },
-    { x: 1080, y: 100, s: 1.05 },
+    { x: 110, y: 112, s: 1.05, spd: 22 },
+    { x: 390, y: 76, s: 0.80, spd: 16 },
+    { x: 690, y: 132, s: 0.92, spd: 25 },
+    { x: 980, y: 95, s: 1.08, spd: 19 },
+    { x: 1240, y: 146, s: 0.72, spd: 14 },
   ];
-  for (const c of clouds) {
-    const px = ((c.x - cam.x * 0.15 + time * 8) % (CANVAS_W + 260)) - 130;
-    drawCloud(ctx, px, c.y, c.s, theme.cloud, ov);
+  for (let i = 0; i < clouds.length; i++) {
+    const c = clouds[i];
+    const span = CANVAS_W + 320;
+    const raw = (c.x - cam.x * 0.16 + time * c.spd) % span;
+    const px = (raw < 0 ? raw + span : raw) - 160;
+    const py = c.y + Math.sin(time * 0.9 + i * 1.4) * 3.5;
+    drawCloud(ctx, px, py, c.s, theme.cloud, ov);
+  }
+
+  // Distant soaring silhouette birds (ambient life in clear daytime sky, safely outside Top Title center)
+  if (ov < 0.45 && theme.nightMix < 0.35 && opts.birds !== false) {
+    ctx.save();
+    ctx.strokeStyle = "rgba(52, 86, 102, 0.42)";
+    ctx.lineWidth = 2.0;
+    ctx.lineCap = "round";
+    const birdFlock = [
+      { bx: 180, by: 315, spd: 34, ph: 0.0, sc: 1.0 },
+      { bx: 215, by: 332, spd: 34, ph: 0.9, sc: 0.85 },
+      { bx: 152, by: 336, spd: 34, ph: 1.7, sc: 0.78 },
+      { bx: 560, by: 365, spd: 26, ph: 2.3, sc: 0.72 },
+    ];
+    for (const b of birdFlock) {
+      const span = CANVAS_W + 180;
+      const raw = (b.bx + time * b.spd) % span;
+      const x = raw - 90;
+      const y = b.by + Math.sin(time * 2.1 + b.ph) * 6;
+      const wing = Math.sin(time * 7.5 + b.ph) * 5.5 * b.sc;
+      ctx.beginPath();
+      ctx.moveTo(x - 10 * b.sc, y + wing);
+      ctx.quadraticCurveTo(x - 4 * b.sc, y - 4 * b.sc, x, y);
+      ctx.quadraticCurveTo(x + 4 * b.sc, y - 4 * b.sc, x + 10 * b.sc, y + wing);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  // Subtle floating sunlit motes (adds warmth & motion without cluttering Top Title)
+  if (ov < 0.35 && theme.nightMix < 0.35 && opts.sunMotes !== false) {
+    ctx.save();
+    ctx.fillStyle = "rgba(255, 248, 200, 0.45)";
+    for (let i = 0; i < 10; i++) {
+      const mx = ((i * 97 + time * (10 + (i % 3) * 5)) % (CANVAS_W + 40)) - 20;
+      const my = 290 + ((i * 73) % 340) + Math.sin(time * 1.4 + i) * 14;
+      const mr = 2.0 + (i % 3) * 0.9;
+      ctx.beginPath();
+      ctx.arc(mx, my, mr, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
   }
 }
 
@@ -166,8 +234,32 @@ export function drawHills(ctx, theme, cam) {
     ctx.restore();
   };
 
-  drawDomeLayer(GROUND_Y - 34, 165, 44, 88, theme.hillBack, 0.07, 101, false);
-  drawDomeLayer(GROUND_Y - 26, 122, 30, 64, theme.hillFront, 0.03, 202, true);
+  drawDomeLayer(GROUND_Y - 36, 175, 76, 148, theme.hillBack, 0.08, 101, false);
+  drawDomeLayer(GROUND_Y - 26, 128, 48, 98, theme.hillFront, 0.04, 202, true);
+
+  // Subtle distant bamboo silhouettes along the near hill ridge (tonal, fills middle horizon naturally)
+  ctx.save();
+  ctx.strokeStyle = theme.foliageBack || theme.hillFront;
+  ctx.globalAlpha = 0.28;
+  ctx.lineWidth = 2.4;
+  ctx.lineCap = "round";
+  const rngB = mulberry32(311);
+  for (let i = 0; i < 24; i++) {
+    const bx = 40 + i * 95 + (rngB() - 0.5) * 35 - (cam.x * 0.04) % 95;
+    const h = 48 + rngB() * 44;
+    const bend = (rngB() - 0.5) * 18;
+    const baseY = GROUND_Y - 34;
+    ctx.beginPath();
+    ctx.moveTo(bx, baseY);
+    ctx.quadraticCurveTo(bx + bend * 0.5, baseY - h * 0.5, bx + bend, baseY - h);
+    ctx.stroke();
+    ctx.fillStyle = theme.foliageBack || theme.hillFront;
+    ctx.beginPath();
+    ctx.ellipse(bx + bend, baseY - h, 10, 4, 0.3, 0, Math.PI * 2);
+    ctx.ellipse(bx + bend - 7, baseY - h + 8, 8, 3.5, -0.4, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.restore();
 
   // Continuous background meadow strip behind pond & river (tonal edge, no thick black outline)
   ctx.save();
@@ -198,6 +290,99 @@ export function drawHills(ctx, theme, cam) {
     ctx.lineTo(gx + 6 * hScale, ty - 10 * hScale);
     ctx.stroke();
   }
+  ctx.restore();
+}
+
+/**
+ * Lightweight screen-space parallax corner foliage (top-left sprig + bottom corners)
+ * Adds 2.5D depth & wind sway while keeping Top Title center (y: 145-270) 100% clear!
+ */
+export function drawForegroundCornerFoliage(ctx, time, cam, opts = {}) {
+  const { style = "tropical", alpha = 0.88 } = opts;
+  const sway = Math.sin(time * 2.1) * 5.5;
+  const px = -((cam.x || 0) * 0.04) % 18;
+
+  ctx.save();
+  ctx.globalAlpha = alpha;
+
+  // Top-left overhanging branch (stays strictly inside x < 155, y < 125 — NEVER touches Top Title!)
+  ctx.save();
+  ctx.translate(-12 + px * 0.4, -8);
+  ctx.rotate(sway * 0.008);
+  ctx.strokeStyle = style === "mai" ? "#5D3A24" : "#357A38";
+  ctx.lineWidth = style === "mai" ? 5.5 : 4.2;
+  ctx.lineCap = "round";
+  ctx.beginPath();
+  ctx.moveTo(0, 26);
+  ctx.quadraticCurveTo(64, 42, 134, 74);
+  ctx.moveTo(46, 38);
+  ctx.quadraticCurveTo(78, 72, 104, 104);
+  ctx.stroke();
+
+  if (style === "mai") {
+    // Festive golden Tet Mai blossoms overhanging top-left corner
+    const blooms = [
+      [54, 42, 11],
+      [96, 56, 13],
+      [130, 72, 11],
+      [78, 76, 10],
+      [104, 100, 12],
+      [34, 52, 9],
+    ];
+    for (let i = 0; i < blooms.length; i++) {
+      const [bx, by, br] = blooms[i];
+      ctx.fillStyle = i % 2 === 0 ? "#FFCA28" : "#FFD54F";
+      ctx.beginPath();
+      ctx.arc(bx, by, br, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "#E65100";
+      ctx.beginPath();
+      ctx.arc(bx, by, br * 0.25, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  } else {
+    // Soft green tropical leaves overhanging top-left corner
+    const leaves = [
+      [48, 40, 0.35],
+      [88, 56, 0.55],
+      [124, 72, 0.45],
+      [74, 78, 0.9],
+      [102, 102, 0.75],
+    ];
+    for (let i = 0; i < leaves.length; i++) {
+      const [lx, ly, rot] = leaves[i];
+      ctx.save();
+      ctx.translate(lx, ly);
+      ctx.rotate(rot + sway * 0.01);
+      ctx.fillStyle = i % 2 === 0 ? "#4CAF50" : "#66BB6A";
+      ctx.beginPath();
+      ctx.ellipse(0, 0, 22, 8.5, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+  }
+  ctx.restore();
+
+  // Subtle dark-earth foreground grass silhouettes at very bottom corners (y > 1200)
+  for (const side of [-1, 1]) {
+    ctx.save();
+    ctx.translate(side < 0 ? 14 : CANVAS_W - 14, CANVAS_H + 6);
+    ctx.scale(side, 1);
+    ctx.fillStyle = "rgba(44, 30, 20, 0.26)";
+    for (let b = 0; b < 4; b++) {
+      const bx = b * 18;
+      const bh = 46 - b * 6;
+      const lean = 14 + sway * (0.4 + b * 0.15);
+      ctx.beginPath();
+      ctx.moveTo(bx - 6, 0);
+      ctx.quadraticCurveTo(bx + lean * 0.5, -bh * 0.55, bx + lean, -bh);
+      ctx.quadraticCurveTo(bx + 10, -bh * 0.45, bx + 6, 0);
+      ctx.closePath();
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
   ctx.restore();
 }
 
