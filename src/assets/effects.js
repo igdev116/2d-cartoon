@@ -403,3 +403,48 @@ export function drawLimestoneMountains(ctx, theme, cam, opts = {}) {
 
   ctx.restore();
 }
+
+/**
+ * Vintage Sepia Flashback Overlay (screen-space):
+ * - Warm sepia film wash + soft dark corner vignette + 3 flickering vertical film scratches & dust specks!
+ */
+export function applySepiaFlashback(ctx, time, intensity = 1) {
+  const a = clamp(intensity, 0, 1);
+  if (a <= 0.01) return;
+
+  ctx.save();
+  ctx.fillStyle = `rgba(146, 98, 42, ${(0.34 * a).toFixed(3)})`;
+  ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
+
+  const grad = ctx.createRadialGradient(
+    CANVAS_W * 0.5,
+    CANVAS_H * 0.48,
+    CANVAS_W * 0.28,
+    CANVAS_W * 0.5,
+    CANVAS_H * 0.5,
+    CANVAS_H * 0.66
+  );
+  grad.addColorStop(0, "rgba(70, 42, 16, 0)");
+  grad.addColorStop(1, `rgba(48, 28, 10, ${(0.52 * a).toFixed(3)})`);
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
+
+  const tick = Math.floor(time * 12);
+  const rng = mulberry32(tick * 97 + 1954);
+  ctx.strokeStyle = `rgba(255, 240, 200, ${(0.24 * a).toFixed(3)})`;
+  for (let i = 0; i < 3; i++) {
+    const sx = 45 + rng() * (CANVAS_W - 90);
+    ctx.lineWidth = 1.0 + rng() * 1.1;
+    ctx.beginPath();
+    ctx.moveTo(sx, 0);
+    ctx.lineTo(sx + (rng() - 0.5) * 6, CANVAS_H);
+    ctx.stroke();
+  }
+  ctx.fillStyle = `rgba(60, 36, 16, ${(0.28 * a).toFixed(3)})`;
+  for (let d = 0; d < 14; d++) {
+    ctx.beginPath();
+    ctx.arc(rng() * CANVAS_W, rng() * CANVAS_H, 1.2 + rng() * 2.2, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.restore();
+}
