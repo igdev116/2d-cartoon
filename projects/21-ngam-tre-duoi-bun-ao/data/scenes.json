@@ -1,0 +1,67 @@
+[
+  {
+    "id": 0,
+    "sceneKey": "hook_sink_bamboo_mud_pond",
+    "text": "Muốn cây tre bền trăm năm không mối mọt, ông bà lại đem dìm xuống đáy ao bùn!"
+  },
+  {
+    "id": 1,
+    "sceneKey": "cut_mature_winter_bamboo",
+    "text": "Đầu tiên, ông chọn chặt đúng bụi tre già cuối đông, lúc thân tre còn ít đường nhất."
+  },
+  {
+    "id": 2,
+    "sceneKey": "bundle_weight_stones_pond",
+    "text": "Chặt xong, ông bà bó lại, đẩy xuống ao bùn rồi chèn đá nặng cho chìm hẳn."
+  },
+  {
+    "id": 3,
+    "sceneKey": "macro_bacteria_enter_fibers",
+    "text": "Dưới đáy bùn kín gió, bầy vi khuẩn nhỏ xíu bắt đầu chui vô từng thớ tre."
+  },
+  {
+    "id": 4,
+    "sceneKey": "macro_bacteria_eat_starch",
+    "text": "Chúng ăn sạch lớp tinh bột ngọt lịm mà đám mối mọt mê tít."
+  },
+  {
+    "id": 5,
+    "sceneKey": "pond_bubbles_months_pass",
+    "text": "Suốt mấy tháng trời, bọt khí sủi đều lên mặt ao tới khi rút sạch đường."
+  },
+  {
+    "id": 6,
+    "sceneKey": "haul_wash_shade_dry_golden",
+    "text": "Vớt lên rửa sạch rồi phơi râm vài tuần, thân tre chuyển vàng óng, cứng đanh như sắt."
+  },
+  {
+    "id": 7,
+    "sceneKey": "macro_termites_break_teeth",
+    "text": "Đám mối mọt bay tới định mở tiệc, vừa cắn một cái liền gãy răng bỏ chạy mất dép!"
+  },
+  {
+    "id": 8,
+    "sceneKey": "sturdy_house_rafters_decades",
+    "text": "Nhờ vậy, kèo cột tre ngâm gác lên nhà đứng vững hàng chục năm chẳng hề hấn gì."
+  },
+  {
+    "id": 9,
+    "sceneKey": "twist_impatient_fresh_bamboo_coop",
+    "text": "Nhưng có bữa ông nôn nóng, vác cây tre tươi chưa ngâm đem gác luôn lên mái chòi gà."
+  },
+  {
+    "id": 10,
+    "sceneKey": "twist_termites_hollow_coop_collapse",
+    "text": "Ít tháng sau, đàn mọt kéo tới gặm rỗng ruột, làm cả mái chòi sập cái rầm!"
+  },
+  {
+    "id": 11,
+    "sceneKey": "twist_ong_crouch_neighbors_laugh",
+    "text": "Ông ngồi thụp giữa đống tre gãy tiếc hùi hụi, còn bà với hàng xóm ôm bụng cười ngặt nghẽo."
+  },
+  {
+    "id": 12,
+    "sceneKey": "closing_cycle_seamless_loop",
+    "text": "Chọn tre già, ngâm bùn rút đường, phơi khô cứng đanh... bởi vậy mới nói..."
+  }
+]

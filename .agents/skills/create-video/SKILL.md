@@ -22,14 +22,14 @@ projects/{N}-{slug}/
 ├── audio/              # cue_sheet.py
 ├── build/              # voice_tight.wav, bgm_raw.wav, audio_preview.wav, final_audio.wav
 ├── data/               # scenes.json, timestamps.json, beat_sheet.md
-├── qa/                 # qa_sheet_01.jpg, qa_sheet_02.jpg
+├── qa/                 # qa_sheet_01.jpg, qa_sheet_02.jpg, motion_preview.mp4 (~1 MB @ 8fps)
 └── scenes/             # camera.js, timeline.js, director.js, props_custom.js, cutaway_stages.js (tùy chọn), qa_points.json
 ```
 
 ## Luật Tiết Kiệm Token & Runtime (Bắt Buộc)
 1. **KHÔNG mở đọc code tập cũ** khi làm tập mới; chỉ tra cứu `projects/index.json` và các file ngắn trong `./references/`.
 2. **Đọc đúng file ở đúng bước** — không đọc trước toàn bộ `references/` hay mở source lớn trong `src/`/`audio/`.
-3. **Media Budget (`AGENTS.md`):** KHÔNG BAO GIỜ đọc trực tiếp ảnh > 500 KB, `.mp4`, `.wav`, `.mp3`. Ảnh QA xuất từ `render_qa.mjs` luôn `< 500 KB`.
+3. **Media Budget (`AGENTS.md`):** KHÔNG BAO GIỜ đọc trực tiếp ảnh > 500 KB, `.mp4` gốc, `.wav`, `.mp3`. Chỉ đọc ảnh QA từ `render_qa.mjs` (`< 500 KB`) và bản nháp siêu nhẹ `qa/motion_preview.mp4` từ `render_preview.mjs` (`< 1.8 MB`, `360x640 @ 8fps`).
 4. **KHÔNG Subtitle Đáy — Giữ Bottom Kinetic Hook (`y = 1070`):** Toàn kênh tắt `drawSubtitle`; chỉ giữ Bottom Kinetic Hook gọn nhẹ ở vùng đất đáy sâu (`y = 1070` mặc định, `37–50px`, bóng mờ nhẹ không đè hình) và **bắt buộc đồng bộ `start` theo `getWordTime(seg, keyword)`** (CẤM bật sớm trước lời thoại!).
 5. **macOS Runtime:** Whisper chạy `-ng -mc 0`; Audio chạy `.venv_audio/bin/python -m audio.build_audio --project projects/{N}-{slug}`.
 
@@ -67,17 +67,21 @@ projects/{N}-{slug}/
 
 ---
 
-## Bước 3 — QA 0-Token + Contact Sheets Nén Nhẹ → HARD GATE 2 (DỪNG DUYỆT)
+## Bước 3 — QA 0-Token + Tự Xem Motion Preview & Phản Biện Khó Tính → HARD GATE 2 (DỪNG DUYỆT)
 1. **Chạy QA 0-token:** `.venv_audio/bin/python scripts/qa_lint.py --project projects/{N}-{slug}` — sửa sạch 100% `[ERROR]`.
 2. **Sinh & đo đạc Audio Python:** `.venv_audio/bin/python -m audio.build_audio --project projects/{N}-{slug}` (`Voice ~ -14.0 LUFS`, `BGM -15..-17 dB`, `Peak <= -1.5 dBFS`).
-3. **Xuất 2 Contact Sheets `< 500 KB/sheet` (có `>= 2` cụm Motion Mini-Burst):** chạy `node scripts/render_qa.mjs --project projects/{N}-{slug}`.
-4. Mở đọc `qa_sheet_01.jpg` & `qa_sheet_02.jpg`, **tự phản biện 5 câu hỏi Đạo Diễn Hình Ảnh** *(nếu bất kỳ câu nào "Không" → sửa & render lại QA trước Gate 2)*:
-   1. *Multi-Stage & Bottom Hook:* Đã đa dạng bối cảnh (Main Outdoor + Dedicated Cutaways), không subtitle đáy, Bottom Hook `<= 28` ký tự ở `y = 1070` đồng bộ đúng `getWordTime`?
-   2. *Kiến trúc, Lửa thật & Chống đè hình:* Bục/thang vững; lửa đỏ/xanh cháy **bên trong cửa lò**; không biển bị cắt chữ, không mây/khói dính đầu nhân vật, không nét đen chéo sau `clip()`?
-   3. *Mandatory Script Cast & State Continuity:* Đủ 100% nhân vật phụ lời thoại nhắc tới? Chuồng thật sự trống/bóng ma khi bán hoặc dịch tả? Ban ngày tắt sạch `Zzz` đêm?
-   4. *Mô phỏng khoa học, Mini-Burst & Hồi 5:* Có Macro cơ chế chuyển pha thật, gag thành ngữ rõ ràng, Mini-Burst chứng minh chuyển động thật, `drawCycleDiagram` (`r = 148`) đầu Hồi 5?
-   5. *Tương tác đôi & Seamless Loop:* 100% khung 2 nhân vật có cặp Action–Reaction + `lookAt` (không `idle` trơ mặt); kết ấm áp khớp mượt `00:00` (cấm `cheer` cứng)?
-5. **DỪNG LẠI** gửi link clickable tới Contact Sheets và `build/audio_preview.wav` cho người dùng duyệt trước khi render full.
+3. **Xuất Contact Sheets + Motion Preview siêu nhẹ (`< 1.8 MB`):**
+   - `node scripts/render_qa.mjs --project projects/{N}-{slug}` (2 tờ `< 500 KB`, có `>= 2` cụm Motion Mini-Burst).
+   - `node scripts/render_preview.mjs --project projects/{N}-{slug}` (xuất `qa/motion_preview.mp4` `360x640 @ 8fps` có burn-in timestamp để **tự xem nguyên video chuyển động**!).
+4. **Vòng Tự Phản Biện Khó Tính (Adversarial Critic Pass — BẮT BUỘC TRƯỚC GATE 2):**
+   - Đọc `qa/motion_preview.mp4` (xem chuyển động toàn tập) VÀ `qa_sheet_01.jpg` / `qa_sheet_02.jpg`, đóng vai người xem ngoài khó tính để **soi và sửa dứt điểm ngay từ bản V1** theo 6 tiêu chí bắt buộc *(nếu còn bất kỳ lỗi nào → sửa code, re-render preview/QA và kiểm tra lại trước khi gửi user)*:
+     1. *Chuyển động thật & Chống đóng băng (`motion_preview.mp4`):* Có đoạn nào nhân vật đứng tượng `> 1.5s`, đồ vật tự bay không ai cầm, tay duỗi cao su, hoặc thành quả hiện sẵn trước khi hoàn tất thao tác (chưa chuyển pha)?
+     2. *Khớp Động Từ Thoại & Tỷ Lệ Đời Thực:* Thoại nói *"ngồi"* có ngồi trên ghế/xổm thật? *"kéo bạt"* có tấm bạt lớn căng phủ thật? Cảnh bếp/bàn screen-space Bà/Ông có tỷ lệ chuẩn (`scale ~ 2.1–2.4`) đứng SAU mặt bàn thay vì bé như búp bê?
+     3. *Kiến Trúc Chạm Đất, Thực Vật Vùng Miền & Thời Tiết:* Mọi nhà/chòi/hải đăng/hộp lọc đều có chân/móng/bãi đá chạm `GROUND_Y` (không bay)? Cây cối đúng vùng miền (không cây thông Noel ở biển/đồng bằng)? Mặt trời không viền đen, mây bão là **1 khối liền opaque** (không chồng vòng tròn `rgba`)?
+     4. *Multi-Stage, Bottom Hook & Chống Đè Hình:* Đã có Main Outdoor + `2–3` Cutaways, không subtitle đáy, Bottom Hook `<= 28` ký tự ở `y = 1070` khớp `getWordTime`? Không chữ tràn khung badge, không tay/thuyền/khói dính tangent?
+     5. *Mandatory Script Cast & State Continuity:* Đủ 100% nhân vật phụ lời thoại nhắc tới, không bị cắt mép? Chuồng/ô phơi thật sự trống/tan sạch sau twist? Ban ngày tắt sạch `Zzz` đêm?
+     6. *Tương Tác Đôi, Hồi 5 & Seamless Loop:* 100% khung 2 người có cặp Action–Reaction + `lookAt` + `>= 4` cú Close-up (`>= 1.42x`); `drawCycleDiagram` (`r = 148`) rõ ở Hồi 5; kết ấm áp khớp mượt `00:00`?
+5. **DỪNG LẠI** gửi link clickable tới Contact Sheets (`qa_sheet_01.jpg`, `qa_sheet_02.jpg`), `qa/motion_preview.mp4` và `build/audio_preview.wav` cho người dùng duyệt trước khi render full.
 
 ---
 
