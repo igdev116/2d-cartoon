@@ -7,8 +7,8 @@ export const RIVER_BED_Y = 1060;
 
 export const SAFE_ZONE = {
   topTitleY: 178,
-  bottomHookY: 995,
-  bottomSubtitleY: 995,
+  bottomHookY: 1070,
+  bottomSubtitleY: 1070,
   leftPad: 44,
   rightPad: 620,
 };

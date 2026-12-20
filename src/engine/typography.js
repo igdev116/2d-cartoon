@@ -19,7 +19,7 @@ export function drawKineticTitle(ctx, titleObj, time, segEndSec) {
   if (timeToEnd < 0.16) {
     const outU = clamp(1 - timeToEnd / 0.16, 0, 1); // 0 -> 1 as exiting
     exitScale = Math.max(0, 1 - EASE_POP_OUT(outU));
-    exitAlpha = clamp(1 - outU * 1.15, 0, 1);
+    exitAlpha = outU > 0.72 ? clamp(1 - (outU - 0.72) / 0.28, 0, 1) : 1;
   }
 
   const scale = enter * exitScale;

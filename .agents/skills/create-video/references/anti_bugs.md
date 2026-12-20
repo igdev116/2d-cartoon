@@ -30,7 +30,7 @@ Nguyên tắc cốt lõi cho mọi tập `#OngBaMinh`. **Tuyệt đối không l
 - **Nhân vật thương hiệu:** Tái dùng `drawGrandfather` & `drawGrandmother` (`src/assets/characters.js`). Nhân vật phụ giữ chung tỷ lệ bầu bĩnh, cổ nối liền thân–đầu, `OUTLINE`, `CEL_SHADOW`, `drawContactShadow`.
 
 ## Luật 6 — Bottom Kinetic Hook (KHÔNG Subtitle Đáy) & Đồng Bộ Đúng Từ Thoại
-- **KHÔNG gắn Subtitle đáy:** Toàn kênh tắt `drawSubtitle` — chỉ giữ **Bottom Kinetic Hook / Title** (`<= 28` ký tự, `1.5s–3.5s / beat`, tuyệt đối `<= 4.2s`) đặt gọn ở đáy (**bỏ `y` để dùng mặc định `SAFE_ZONE.bottomHookY = 995`** — nằm dưới chân nhân vật, trên thanh UI đáy, mắt không phải ngước lên trời; cỡ chữ gọn `37–50px`, viền mảnh & bóng mờ nhẹ để không che hình).
+- **KHÔNG gắn Subtitle đáy:** Toàn kênh tắt `drawSubtitle` — chỉ giữ **Bottom Kinetic Hook / Title** (`<= 28` ký tự, `1.5s–3.5s / beat`, tuyệt đối `<= 4.2s`) đặt gọn ở vùng đất đáy sâu (**bỏ `y` để dùng mặc định `SAFE_ZONE.bottomHookY = 1070`** — nằm sâu dưới chân nhân vật & chân lưới/cành chà, trên thanh UI đáy, mắt không phải ngước lên trời; cỡ chữ gọn `37–50px`, viền mảnh & bóng mờ nhẹ để không che hình).
 - **Bắt buộc đồng bộ đúng từ thoại (`getWordTime`):** `start` của mỗi Hook phải gọi `getWordTime(seg, keyword)` đúng thời điểm giọng đọc nhắc tới vế tương ứng (**CẤM bật sớm từ `seg.start` khi thoại chưa đọc tới!**).
 - **HUD & Nhãn Ngang:** Overlay lớn dùng `applyMoodTint(ctx, "hud_dim", p)`; nhãn ngang kẹp trong `[28, 692]` hoặc chia 2 hàng chống cắt mép `720px`.
 

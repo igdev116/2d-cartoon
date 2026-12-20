@@ -964,18 +964,19 @@ export function drawCycleDiagram(ctx, cx, cy, radius = 135, opts = {}) {
 
     // Crisp label pill below node, horizontally clamped inside safe 720px bounds!
     if (nd.label) {
-      ctx.font = `800 18px ${FONT_FAMILY}`;
+      const lblSize = opts.labelFontSize || 21;
+      ctx.font = `800 ${lblSize}px ${FONT_FAMILY}`;
       const halfW = ctx.measureText(nd.label).width * 0.5 + 16;
       const worldX = cx + x;
       let shiftX = 0;
-      if (worldX - halfW < 24) shiftX = 24 - (worldX - halfW);
-      if (worldX + halfW > 696) shiftX = 696 - (worldX + halfW);
-      drawPillBadge(ctx, shiftX, nodeR + 15, nd.label, {
+      if (worldX - halfW < 20) shiftX = 20 - (worldX - halfW);
+      if (worldX + halfW > 700) shiftX = 700 - (worldX + halfW);
+      drawPillBadge(ctx, shiftX, nodeR + 18, nd.label, {
         bg: CREAM_WHITE,
         fg: OUTLINE,
-        fontSize: 18,
+        fontSize: lblSize,
         padX: 14,
-        padY: 5,
+        padY: 6,
       });
     }
 

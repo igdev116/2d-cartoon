@@ -30,7 +30,7 @@ projects/{N}-{slug}/
 1. **KHÔNG mở đọc code trong các tập cũ** khi làm tập mới; chỉ tra cứu `projects/index.json` và các file ngắn trong `./references/`.
 2. **Đọc đúng file ở đúng bước** — không đọc trước toàn bộ `references/` hay mở source lớn trong `src/`/`audio/`.
 3. **Media Budget (`AGENTS.md`):** KHÔNG BAO GIỜ đọc trực tiếp ảnh > 500 KB, `.mp4`, `.wav`, `.mp3`. Mọi ảnh QA xuất từ `render_qa.mjs` đã nén `< 500 KB`.
-4. **Không gắn Subtitle đáy (No Bottom Subtitles):** Từ nay **KHÔNG render phụ đề đáy (`drawSubtitle` đã tắt mặc định trong `typography.js`)** — chỉ giữ **Bottom Kinetic Hook / Title** gọn nhẹ ở đáy (`y = 995` mặc định, cỡ chữ vừa `37–50px`, bóng mờ nhẹ đỡ che hình) và **bắt buộc đồng bộ `start` bằng `getWordTime(seg, keyword)`** để chữ chỉ bật đúng lúc thoại nhắc tới ý đó (CẤM hiện sớm từ `seg.start`!).
+4. **Không gắn Subtitle đáy (No Bottom Subtitles):** Từ nay **KHÔNG render phụ đề đáy (`drawSubtitle` đã tắt mặc định trong `typography.js`)** — chỉ giữ **Bottom Kinetic Hook / Title** gọn nhẹ ở vùng đất đáy sâu (`y = 1070` mặc định, cỡ chữ vừa `37–50px`, bóng mờ nhẹ tuyệt đối không đè công trình/chân lưới) và **bắt buộc đồng bộ `start` bằng `getWordTime(seg, keyword)`** để chữ chỉ bật đúng lúc thoại nhắc tới ý đó (CẤM hiện sớm từ `seg.start`!).
 5. **macOS Runtime Rules:** Whisper chạy `-ng -mc 0`; Audio chạy `.venv_audio/bin/python -m audio.build_audio --project projects/{N}-{slug}`.
 
 ---
@@ -69,7 +69,7 @@ projects/{N}-{slug}/
      - (a) Không có đoạn `> 4.5s` khóa camera; mọi cú pan/zoom tách thành **`Hold (cố định tuyệt đối, CẤM lắc) → Smooth Snap/Whip (0.50s–0.72s)`** (cấm trôi `> 1.1s`, pan xa `> 300px` dùng `0.62s–0.72s` để mượt 30fps); tối thiểu **4 pha Close-up vừa mắt (`zoom 1.42x–1.58x`, tránh zoom quá sát `>= 1.8x`)**; đất chỉ chiếm `~28–32%` trừ khi khoe rễ/hầm; `>= 2–3` mốc `Tape-Stop / Dropout`.
      - (b) **Real Hand Contact & State Continuity:** Mọi động từ vật lý đinh dùng `custom_arms`/`sit_custom` + `drawBentArm` chạm trực tiếp đạo cụ; cấm kết bằng 3–4 pill chữ tĩnh (kết bằng cảnh sinh hoạt ấm áp sống động).
      - (c) **Prop-driven Storytelling:** Chỉ dùng `infographics.js` khi có số liệu/đo lường/chứng nhận thật sự; gag hài ưu tiên đạo cụ cầm tay & không đóng mộc lặp chữ Top Title.
-     - (d) Không render subtitle đáy; Bottom Kinetic Hook mỗi beat `<= 3.5s` (tuyệt đối `<= 4.2s`), **đồng bộ `start` theo `getWordTime(seg, keyword)`** đúng lúc thoại đọc tới, bỏ `y` để dùng mặc định đáy `995` (`37–50px`, bóng mờ nhẹ).
+     - (d) Không render subtitle đáy; Bottom Kinetic Hook mỗi beat `<= 3.5s` (tuyệt đối `<= 4.2s`), **đồng bộ `start` theo `getWordTime(seg, keyword)`** đúng lúc thoại đọc tới, bỏ `y` để dùng mặc định đáy sâu `1070` (`37–50px`, bóng mờ nhẹ).
 4. Chỉ viết các file riêng của tập trong `projects/{N}-{slug}/` (`scenes/camera.js` dùng keyframe 5 phần tử `[t, x, y, zoom, easeName]` với `"hold"`/`"snap"`/`"whip"`, `scenes/timeline.js`, `scenes/props_custom.js`, `scenes/director.js`, `scenes/qa_points.json`, `audio/cue_sheet.py`).
 
 ---
